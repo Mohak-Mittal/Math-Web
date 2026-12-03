@@ -1,4 +1,25 @@
-# MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.
+<div align="center">
+
+# MathVerse
+
+**Understand Mathematics. Visualize Everything. Build Intelligence.**
+
+An interactive 3D mathematics lab for **AI, Machine Learning and Data Science**.
+
+![Lessons](https://img.shields.io/badge/lessons-255-d4af37) ![Labs](https://img.shields.io/badge/interactive%20labs-158-d4af37) ![Quiz](https://img.shields.io/badge/quiz%20questions-1%2C020-d4af37) ![Backend](https://img.shields.io/badge/backend-none-2ea44f) ![License](https://img.shields.io/badge/license-MIT-blue)
+
+<img src="assets/screenshots/home.png" alt="MathVerse home page" width="860">
+
+</div>
+
+<table>
+<tr>
+<td><img src="assets/screenshots/lesson.png" alt="Lesson page"></td>
+<td><img src="assets/screenshots/mobile.png" alt="Mobile layout" width="220"></td>
+</tr>
+</table>
+
+---
 
 A premium, interactive 3D mathematics learning platform preparing learners for
 **AI, Machine Learning and Data Science**. Every lesson follows a 12-part
@@ -102,6 +123,10 @@ MathVerse/
 │                               # + concept-index.json (search index)
 └── assets/                     # icons / images / textures / models / fonts
 ```
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Please keep lessons in the 12-part structure, keep every page working offline, and run a quick browser check for console errors before opening a PR.
 
 ## 🛠 Tech
 

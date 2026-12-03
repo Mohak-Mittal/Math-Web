@@ -73,3 +73,19 @@
   body::before, body::after { display: none; }
   .viz-box { border: 1px solid #ccc; }
 }
+
+/* ---- Mobile polish: compact header search + calmer hero background ---- */
+@media (max-width: 640px) {
+  .mv-header-right .mv-search { max-width: 42px !important; min-width: 0; transition: max-width 0.2s ease; }
+  .mv-header-right .mv-search input { padding-left: 38px; padding-right: 0; color: transparent; }
+  .mv-header-right .mv-search input::placeholder { color: transparent; }
+  .mv-header-right .mv-search:focus-within {
+    position: absolute; left: 12px; right: 12px; top: 8px; max-width: none !important; z-index: 60;
+  }
+  .mv-header-right .mv-search:focus-within input { color: var(--tx-1); padding-right: 12px; }
+  .mv-header-right .mv-search:focus-within input::placeholder { color: var(--tx-3); }
+  .hero #hero-canvas { opacity: 0.28; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
