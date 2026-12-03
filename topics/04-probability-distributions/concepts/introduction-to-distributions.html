@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Distributions — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/introduction-to-distributions","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Introduction to Distributions","summary":"A distribution is the shape of randomness: a complete rule for which values a random variable takes and how much probability lives on each.","n":1,"total":25,"minutes":18,"definition":"A <strong>probability distribution<\/strong> is a rule that assigns probabilities to the values of a random variable — the full portrait of its randomness. For discrete variables it is a set of point masses (the PMF \\( p(x) \\)); for continuous ones a density curve (the PDF \\( f(x) \\)); and the <strong>CDF<\/strong> \\( F(x) = P(X \\le x) \\) stacks up probability from the left and works for both. A distribution is pinned down by two things: its <strong>family<\/strong> (the shape template) and its <strong>parameters<\/strong> (the dials that move, stretch, or bend that template).","analogy":"Think of a census of randomness. Instead of asking “what number will I get?”, a distribution maps every neighborhood of values and reports how many residents (how much probability) live there. A fair die spreads its residents evenly across 1 to 6; human heights crowd into the middle of the range and thin out toward the extremes; a rare-event count piles up at 0 and fades away fast.","why":"Machine learning is, at its core, learning distributions from data. The noise you assume decides your loss function; the family you pick decides what your model can even express; a generative model's whole job is to reproduce a distribution. Pick the wrong family and even perfectly estimated parameters give wrong answers — the shape assumption comes first.","when":"Whenever uncertainty must be described completely rather than by a single number: simulating a system before it exists, forecasting demand, modeling measurement noise, setting a Bayesian prior, or stress-testing a portfolio against the tails.","applications":["Monte Carlo simulation: generate realistic fake data from a chosen distribution","Noise modeling: the Gaussian assumption behind least squares and Kalman filters","Demand and queueing: arrivals per minute modeled with the Poisson family","Generative AI: diffusion and VAE models learn to reproduce data distributions"],"how":["Ask first: are the outcomes countable (discrete) or intervals (continuous)?","Shortlist a family from the data type: yes/no → Bernoulli; counts → Poisson; waiting times → exponential; symmetric measurements → normal.","Write the PMF \\( p(x) \\) or PDF \\( f(x) \\) and set its parameters from theory or data.","Check normalization: \\( \\sum_x p(x) = 1 \\) or \\( \\int f(x)\\,dx = 1 \\) — a distribution must exhaust all probability.","Use the CDF \\( F(x) = P(X \\le x) \\) to price any interval, and the mean and variance to summarize its center and spread."],"math":[{"f":"$$\\sum_{x} p(x) = 1 \\; \\text{(discrete: total mass is one)}$$","e":"Normalization for discrete variables. Every point mass must be between 0 and 1, and together they exhaust all probability — something has to happen. Any proposed model that fails this check is not a distribution."},{"f":"$$\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1 \\; \\text{(continuous: total area is one)}$$","e":"Normalization for continuous variables: the area under the whole density curve is exactly 1. This forces a trade-off — a narrower support needs a taller density (the uniform on \\([0, 0.5]\\) has height 2)."},{"f":"$$F(x) = P(X \\le x)$$","e":"The CDF: the running total of probability up to \\( x \\). It starts at 0, ends at 1, never decreases, and answers every question of the form “probability of being at most …”. For discrete variables it climbs in jumps; for continuous ones it rises smoothly — one definition, two appearances."}],"params":[["\\( p(x) \\)","PMF: mass sitting on each countable value; sums to 1"],["\\( f(x) \\)","PDF: height of the density curve — not itself a probability"],["\\( F(x) \\)","CDF: accumulated probability up to x; ranges over [0, 1], never decreasing"],["support","where probability actually lives: \\( \\{1, ..., 6\\} \\), \\( [0, 1] \\), \\( x > 0 \\), ..."],["parameters","the dials (\\( \\mu \\), \\( \\sigma \\), \\( \\lambda \\), ...) that move, stretch, or reshape the family"]],"examples":[{"q":"A fair die. What is its distribution, and its mean?","a":"Discrete uniform on \\(\\{1, ..., 6\\}\\): \\(p(x) = 1/6\\) each, mean \\(3.5\\). Flat shape, symmetric center — the simplest discrete portrait."},{"q":"Two fair dice: what does the sum's distribution look like, and what is \\(P(\\text{sum} = 7)\\)?","a":"Triangular: sums near 7 are common. \\(P(7) = 6/36 \\approx 0.167\\) (six ways: 1-6, 2-5, 3-4, 4-3, 5-2, 6-1). Adding two uniforms already builds a hump."},{"q":"\\(X\\) uniform on \\([0, 1]\\): find \\(P(X \\le 0.3)\\).","a":"\\(f(x) = 1\\) on the interval, so \\(P(X \\le 0.3) = 0.3 \\times 1 = 0.3\\) — probability equals area, and for a flat density, width."},{"q":"Heights in a class are roughly normal with \\(\\mu = 170\\) cm, \\(\\sigma = 10\\) cm. What range holds about 95% of students?","a":"The 95% rule: \\(\\mu \\pm 2\\sigma\\) = 150 to 190 cm. The bell shape lets two numbers describe everything."}],"mistakes":[{"w":"Reading the PDF height \\( f(x) \\) as a probability.","r":"\\( f(x) \\) is a density: probability is AREA over an interval. Densities can even exceed 1 (uniform on \\([0, 0.5]\\) has height 2)."},{"w":"Confusing one random outcome with the distribution.","r":"A single draw is one sample; the distribution is the long-run shape built from many draws. One head proves nothing about \\(p\\)."},{"w":"Inventing probabilities that do not sum to 1.","r":"Always renormalize: divide each weight by the total. An unnormalized “distribution” silently double-counts or loses mass."}],"edge":["Real data often mixes regimes: insurance claims have a point mass at 0 (no claim) plus a continuous size — mixed distributions are legal and handled piecewise.","Some shapes are so heavy-tailed that the mean does not even exist (the Cauchy). “The average” is not a universal luxury — check before you lean on it."],"related":["t03/random-variables","t03/pmf-pdf-and-cdf","t04/discrete-and-continuous-distributions","t04/distribution-parameters"],"checklist":["I can explain what a distribution adds beyond a single probability.","I can match a data type to a sensible candidate family.","I can verify normalization for a PMF and for a PDF.","I can use the CDF to answer an “at most” question.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Two fair dice: \\(P(\\text{sum} = 7) = \\) ? (round to 4 decimals)","a":0.1667,"tol":0.02,"s":"6 of the 36 equally likely pairs give 7: \\(6/36 \\approx 0.167\\)."},{"t":"num","q":"\\(X\\) uniform on \\([0, 1]\\). \\(P(X \\le 0.3) = \\) ?","a":0.3,"tol":0.01,"s":"Flat density of height 1: probability = width \\( = 0.3\\)."},{"t":"mcq","q":"For a continuous variable, \\( f(5) = 0.9 \\) means:","o":["The probability of exactly 5 is 0.9","The density height at 5 is 0.9 — probability needs an interval","The CDF at 5 equals 0.9","Values above 5 are impossible"],"c":1,"s":"Density height is not probability; area is. \\(F(5)\\) would be a probability — \\(f(5)\\) is not."},{"t":"mcq","q":"Which property must EVERY PMF satisfy?","o":["It is symmetric","Its values sum to 1","Every value is below 0.5","It increases with x"],"c":1,"s":"Normalization: the masses exhaust all probability. Symmetry and monotonicity are optional."}],"viz":"mv-shape-gallery","viz_params":{},"prev":null,"next":{"title":"Discrete and Continuous Distributions","file":"discrete-and-continuous-distributions.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

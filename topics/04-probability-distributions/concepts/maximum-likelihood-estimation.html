@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum Likelihood Estimation — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/maximum-likelihood-estimation","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Maximum Likelihood Estimation","summary":"Choose the parameter that makes your data LEAST surprising: maximize the likelihood — the master principle behind most estimation and most ML losses.","n":24,"total":25,"minutes":22,"definition":"The <strong>likelihood<\/strong> \\( L(\\theta) = \\prod_{i=1}^{n} f(x_i; \\theta) \\) treats the observed data as fixed and asks: which parameter \\( \\theta \\) would have made this data most probable? The <strong>MLE<\/strong> \\( \\hat{\\theta} \\) maximizes \\( L \\) — in practice the <strong>log-likelihood<\/strong> \\( \\ell(\\theta) = \\sum_{i=1}^{n} \\ln f(x_i; \\theta) \\), because logs turn products into sums without moving the maximum. Closed-form classics: Bernoulli \\( \\hat{p} = k/n \\), Poisson \\( \\hat{\\lambda} = \\bar{x} \\), Normal \\( \\hat{\\mu} = \\bar{x} \\).","analogy":"A detective reasoning backwards: the evidence (data) is fixed, and the suspects are parameters. Line up each \\( \\theta \\), ask “how probable is my evidence under this suspect?”, and arrest the maximizer. The likelihood curve is the lineup, its peak is the estimate, and the steepness around the peak measures how confident the arrest should be.","why":"MLE is the engine of statistics AND machine learning: least squares is MLE under Gaussian noise; logistic regression's cross-entropy is Bernoulli MLE; language-model training maximizes the likelihood of text. Once you see losses as negative log-likelihoods, the “arbitrary recipes” of deep learning become probability statements — and choosing a new loss means choosing a new distributional assumption.","when":"Any parametric estimation; designing or interpreting loss functions; the starting point for Bayesian methods (MAP adds a log-prior term to \\( \\ell \\)); fitting the topic's families to real data.","applications":["Logistic regression: Bernoulli MLE optimized via cross-entropy","Least-squares regression: Gaussian-noise MLE","Language models: maximizing the likelihood of text corpora","Reliability: Weibull parameters fitted from failure logs"],"how":["Write the per-observation density or PMF \\( f(x_i; \\theta) \\) for your chosen family.","Multiply over independent observations to form \\( L(\\theta) \\) — independence is what makes the product legal.","Take logs: \\( \\ell(\\theta) = \\sum \\ln f \\) — stable sums, easy derivatives.","Differentiate \\( \\ell \\), set the score to zero, and solve; if no closed form, climb numerically.","Sanity-check \\( \\hat{\\theta} \\) against the moments (Poisson: does \\( \\hat{\\lambda} \\) equal \\( \\bar{x} \\)?) and confirm the point is a maximum, not a dip."],"math":[{"f":"$$L(\\theta) = \\prod_{i=1}^{n} f(x_i; \\theta), \\;\\; \\ell(\\theta) = \\sum_{i=1}^{n} \\ln f(x_i; \\theta)$$","e":"The data is held fixed while \\( \\theta \\) varies — so \\( L \\) is a function of \\( \\theta \\), NOT a probability over \\( \\theta \\) (that would be the Bayesian posterior). The log turn is cosmetic for the location of the maximum and priceless for computation."},{"f":"$$\\hat{p} = \\frac{k}{n} \\;\\; \\text{(Bernoulli MLE)}$$","e":"\\( k \\) heads in \\( n \\) flips: \\( \\ell(p) = k \\ln p + (n - k) \\ln(1 - p) \\), and \\( \\ell'(p) = k/p - (n - k)/(1 - p) = 0 \\) solves to \\( p = k/n \\) — the sample proportion, no more no less."},{"f":"$$\\hat{\\lambda} = \\bar{x} \\;\\; \\text{(Poisson MLE)}$$","e":"\\( \\ell(\\lambda) = \\sum (x_i \\ln \\lambda - \\lambda - \\ln x_i!) \\); setting \\( \\ell'(\\lambda) = \\sum x_i / \\lambda - n = 0 \\) gives \\( \\lambda = \\bar{x} \\). The mean of the data IS the fitted rate."}],"params":[["\\( L(\\theta) \\)","likelihood: the probability of the data as a function of θ (data fixed)"],["\\( \\ell(\\theta) \\)","log-likelihood: the practical playground for derivatives"],["\\( \\hat{\\theta} \\)","the argmax — the estimate itself"],["\\( \\ell'(\\theta) \\)","score function: zero at the peak, the estimating equation"],["\\( -\\ell(\\theta) \\)","negative log-likelihood: the training loss used across ML"]],"examples":[{"q":"3 successes in 12 flips: the Bernoulli MLE?","a":"\\( \\hat{p} = 3/12 = 0.25 \\) — the observed success rate, exactly."},{"q":"Poisson data with \\( \\bar{x} = 4 \\): the MLE of \\( \\lambda \\)?","a":"\\( \\hat{\\lambda} = 4 \\): the likelihood peaks where the rate equals the sample mean."},{"q":"Normal data: what are \\( \\hat{\\mu} \\) and \\( \\hat{\\sigma}^2 \\)?","a":"\\( \\hat{\\mu} = \\bar{x} \\); \\( \\hat{\\sigma}^2 = \\) the average squared deviation about \\( \\bar{x} \\) — note it divides by \\( n \\), making it slightly biased versus the \\( n - 1 \\) version."},{"q":"Why does the Bernoulli log-likelihood peak at \\( p = k/n \\)?","a":"Its slope \\( k/p - (n-k)/(1-p) \\) balances exactly there: the rate of heads-arguments equals the rate of tails-arguments. Tilt \\( p \\) either way and the data becomes less probable."}],"mistakes":[{"w":"Interpreting \\( L(\\theta) \\) as a probability distribution over \\( \\theta \\).","r":"The likelihood is a function of \\( \\theta \\) with data fixed; it need not integrate to 1. Probabilities over parameters belong to the Bayesian posterior."},{"w":"Multiplying densities for dependent observations.","r":"The product form assumes independence. For dependent data (time series), the likelihood needs conditional densities."},{"w":"Stopping at any stationary point.","r":"Likelihoods can have several local maxima — plot \\( \\ell \\) or rely on convexity before trusting the answer."}],"edge":["MLE can fail to have a tidy derivative: Uniform(0, \\( \\theta \\)) has \\( \\hat{\\theta} = \\max_i x_i \\) — the likelihood rises until the boundary, no zero-slope anywhere.","Small samples bias MLEs (the normal \\( \\hat{\\sigma}^2 \\) divides by \\( n \\)); the \\( n-1 \\) correction trades a bias term for stability — a recurring theme in estimation theory."],"related":["t04/distribution-fitting","t04/distribution-parameters","t02/derivatives","t04/distributions-in-machine-learning"],"checklist":["I can build a likelihood as a product of densities.","I can maximize Bernoulli and Poisson log-likelihoods by hand.","I can explain why the log turn preserves the maximum.","I can connect negative log-likelihood to ML loss functions.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"3 successes in 12 flips: \\( \\hat{p} = \\) ?","a":0.25,"tol":0.01,"s":"\\( 3/12 = 0.25 \\) — the sample proportion."},{"t":"num","q":"Poisson data with \\( \\bar{x} = 4 \\): \\( \\hat{\\lambda} = \\) ?","a":4,"tol":0.01,"s":"The Poisson MLE equals the sample mean."},{"t":"mcq","q":"The likelihood function treats:","o":["θ as fixed and data as the variable","Data as fixed and θ as the variable","Both as random variables","Neither — it is a constant"],"c":1,"s":"Inversion of viewpoint: the evidence is frozen, the parameter varies."},{"t":"mcq","q":"Why maximize the log-likelihood instead of the likelihood?","o":["It gives a different answer","Logs turn products into sums without moving the maximum","Logs make all numbers positive","It avoids calculus"],"c":1,"s":"The log is monotone: same peak, vastly easier arithmetic and derivatives."}],"viz":"mv-mle-curve","viz_params":{},"prev":{"title":"Distribution Fitting","file":"distribution-fitting.html"},"next":{"title":"Distributions in Machine Learning","file":"distributions-in-machine-learning.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

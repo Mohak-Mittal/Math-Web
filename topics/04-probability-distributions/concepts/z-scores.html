@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z-Scores — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/z-scores","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Z-Scores","summary":"The great translator: \\( z = (x - \\mu)/\\sigma \\) measures any value in standard deviations, making wildly different scales comparable.","n":11,"total":25,"minutes":18,"definition":"The <strong>z-score<\/strong> \\( z = \\frac{x - \\mu}{\\sigma} \\) states how many standard deviations a value sits from its mean: positive above average, negative below, zero exactly at the center. Under a normal model, \\( z \\) converts straight into a percentile through the standard normal CDF. In ML, z-scoring (standardization) rescales every feature to mean 0 and variance 1 so that no variable's units dominate the others.","analogy":"A 15 cm snowfall means something different in Tokyo and in Montreal. A z-score is the exchange rate of rarity: convert each measurement into “how many usual-widths away from normal?”, and suddenly a snowfall, an exam score, and a blood pressure can compete on the same board. It does not change the shape of anything — it just re-rulers the axis.","why":"Gradient descent converges poorly when features live on different scales; distance-based methods (kNN, k-means, PCA, SVM) are scale-blind without it; anomaly thresholds are phrased as \\( |z| > 3 \\). Standardization appears in virtually every preprocessing pipeline, and batch normalization embeds it inside the network itself.","when":"Comparing values from different units or populations; preprocessing features before scale-sensitive algorithms; flagging outliers; converting raw scores into percentiles.","applications":["Feature standardization before gradient descent, PCA, kNN, and k-means","Anomaly detection: flagging \\( |z| > 3 \\) observations","Comparing test scores across different exams and cohorts","Batch normalization: z-scoring activations within the network"],"how":["Compute the reference statistics \\( \\mu \\) and \\( \\sigma \\) (from the population, or the training set only).","Subtract \\( \\mu \\): recenter so the average becomes 0.","Divide by \\( \\sigma \\): rescale so one unit now equals one standard deviation.","Interpret: \\( z = 1.5 \\) means “1.5 usual widths above average”; look up \\( P(Z \\le z) \\) for the percentile.","Invert when needed: \\( x = \\mu + z\\sigma \\) carries a z-value back to raw units."],"math":[{"f":"$$z = \\frac{x - \\mu}{\\sigma}$$","e":"Two operations, two meanings: subtraction re-centers, division re-rulers. The result is unit-free — centimeters and inches produce the same z for the same person."},{"f":"$$P(Z \\le z) = \\text{percentile of} \\; x \\; \\text{(under a normal model)}$$","e":"The lookup table's job: the standard normal CDF converts a z-score into a percentile. \\( z = 1.5 \\) gives about the 93rd percentile; \\( z = -2 \\) about the 2.3rd."},{"f":"$$x = \\mu + z \\sigma$$","e":"The inverse trip: from standard units back to raw units. Useful when a report says “1.5σ below target” and you need the actual measurement."}],"params":[["\\( \\mu \\)","reference mean — subtracted away during recentering"],["\\( \\sigma \\)","reference deviation — the ruler that defines “one unit of typical”"],["\\( z \\)","signed distance in σ units; zero at the mean"],["\\( |z| > 3 \\)","common outlier threshold (two-sided chance ≈ 0.3% under normality)"],["\\( \\mu + z\\sigma \\)","inverse transform back to raw units"]],"examples":[{"q":"Exam score 85 in a class with \\( \\mu = 70 \\), \\( \\sigma = 10 \\): find z.","a":"\\( z = (85 - 70)/10 = 1.5 \\) — one and a half standard deviations above the class average."},{"q":"SAT 650 with \\( \\mu = 500 \\), \\( \\sigma = 100 \\): find z and compare with the exam above.","a":"\\( z = (650 - 500)/100 = 1.5 \\) — identical rarity. The two raw scores are incomparable; their z-scores are twins."},{"q":"A measurement has \\( z = -2 \\). Roughly what percentile is that?","a":"\\( P(Z \\le -2) \\approx 0.023 \\): about the 2.3rd percentile — unusual, two widths below the mean."},{"q":"Given \\( z = -1.5 \\), \\( \\mu = 100 \\), \\( \\sigma = 8 \\): recover the raw value.","a":"\\( x = 100 + (-1.5)(8) = 88 \\). The inverse transform lands back on the original scale."}],"mistakes":[{"w":"Using z-scores on tiny samples as if the normal applied.","r":"With few observations and an estimated \\( \\sigma \\), uncertainty is larger than the normal admits — the t-distribution is the honest yardstick (next sections)."},{"w":"Standardizing with statistics computed on the test set.","r":"Fit \\( \\mu \\), \\( \\sigma \\) on training data only, then apply them everywhere. Peeking at test data is leakage and inflates accuracy."},{"w":"Expecting z-scoring to fix skew or outliers.","r":"Standardization shifts and stretches, never bends: a skewed variable keeps its skew, just re-rulered. Log-transform first if shape is the problem."}],"edge":["z-scores inherit fragility from \\( \\mu \\) and \\( \\sigma \\): one outlier drags both. Robust variants use median and IQR or MAD instead.","Tree-based models (random forests, gradient boosting) are indifferent to monotone rescaling — standardization is for distance/gradient methods, not trees."],"related":["t04/normal-and-standard-normal-distribution","t04/students-t-distribution","t01/principal-component-analysis","t04/distributions-in-machine-learning"],"checklist":["I can compute a z-score and interpret its sign and size.","I can convert a z-score into a percentile under a normal model.","I can invert \\( x = \\mu + z\\sigma \\).","I can explain why features are standardized before k-means or PCA.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( x = 90 \\), \\( \\mu = 80 \\), \\( \\sigma = 5 \\): \\( z = \\) ?","a":2,"tol":0.01,"s":"\\( (90 - 80)/5 = 2 \\) standard deviations above the mean."},{"t":"num","q":"\\( z = -1.5 \\), \\( \\mu = 100 \\), \\( \\sigma = 8 \\): raw \\( x = \\) ?","a":88,"tol":0.01,"s":"\\( 100 - 12 = 88 \\)."},{"t":"mcq","q":"A z-score of exactly 0 means:","o":["The value is impossible","The value sits exactly at the mean","σ must be zero","The data is normal"],"c":1,"s":"Zero deviations from the center — nothing more exotic than that."},{"t":"mcq","q":"Why standardize features before k-means clustering?","o":["To shrink the dataset","So large-scale features do not dominate the distances","To remove outliers","To make the data normal"],"c":1,"s":"k-means measures Euclidean distances: a feature measured in thousands would drown out one measured in fractions."}],"viz":"mv-z-score-transform","viz_params":{},"prev":{"title":"Normal and Standard Normal Distribution","file":"normal-and-standard-normal-distribution.html"},"next":{"title":"Exponential Distribution","file":"exponential-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

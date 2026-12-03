@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trees and Binary Trees — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/trees-and-binary-trees","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Trees and Binary Trees","summary":"A tree is a graph with no wasted motion: connected, no cycles, exactly \\( n - 1 \\) edges — the skeleton of file systems, org charts and expressions. Binary trees cap each node at two children.","n":26,"total":33,"minutes":22,"definition":"A <strong>tree<\/strong> is a connected graph with NO cycles. For a tree on n vertices this forces exactly \\( n - 1 \\) edges, and between any two vertices runs EXACTLY ONE path — both directions of the theorem hold. A <strong>rooted<\/strong> tree points the hierarchy downward: root at top, each node has children below, leaves at the bottom. A <strong>binary tree<\/strong> allows at most 2 children per node; its <strong>height<\/strong> \\(h\\) (longest root-to-leaf edge count) caps the node total at \\( 2^{h+1} - 1 \\): height 3 holds at most \\( 2^4 - 1 = 15 \\) nodes. In a FULL binary tree, leaves = internal nodes + 1.","analogy":"A family clan chart drawn without any loops — marrying a cousin would create a cycle and break the tree (which is why genealogy software refuses such entries). Or a filing system: one root folder, subfolders below, files at the leaves; two routes to the same folder would mean a loop and duplicated storage.","why":"Trees are the minimal connected structure — \\( n - 1 \\) edges is the cheapest way to keep everything reachable — which makes them the answer to every “connect it all as cheaply as possible” problem (spanning trees, next lesson). Binary trees specifically are how computers store searchable data (binary search trees: each comparison halves the candidates) and parse expressions ((2 + 3) × 4 becomes a tree whose leaves are numbers).","when":"Used for hierarchies anywhere: file systems, company org charts, DOM trees in web pages, decision trees in machine learning, expression parsing in compilers, and efficient search via binary search trees.","applications":["Binary search trees: O(log n) search by halving at each level (when balanced)","File systems and DOM: hierarchies are rooted trees by nature","Expression parsing: compilers evaluate via expression trees","Decision trees and random forests: ML models ARE trees"],"how":["Check the two tree conditions: connected AND acyclic — together they imply \\( n - 1 \\) edges.","Verify the edge count: \\( |E| = n - 1 \\) confirms treehood; more edges hides a cycle, fewer disconnects.","For rooted trees, fix the root and compute levels: root at level 0, children one below their parent.","For binary trees, cap children at 2 and read the height bound \\( \\le 2^{h+1} - 1 \\) nodes.","For full binary trees use leaves = internal + 1 as a quick consistency check."],"math":[{"f":"$$\\text{tree} \\; \\Rightarrow \\; |E| = n - 1$$","e":"Start with one vertex (0 edges); each vertex added to a connected acyclic graph needs exactly one new edge. So n vertices force \\( n - 1 \\) edges — and conversely a connected graph WITH \\( n - 1 \\) edges must be a tree (any extra edge would complete a cycle)."},{"f":"$$\\text{unique path between any two vertices}$$","e":"Two different paths between the same pair would glue into a cycle — banned. This uniqueness is why trees have no redundancy (every edge is a bridge) and why “the route” in a hierarchy is well-defined."},{"f":"$$\\text{binary tree of height } h \\text{ holds at most } 2^{h+1} - 1 \\text{ nodes}$$","e":"Level \\( i \\) holds at most \\( 2^i \\) nodes (each level at most doubles); summing levels \\( 0 \\) through \\( h \\): \\( 1 + 2 + 4 + ... + 2^h = 2^{h+1} - 1 \\) — the geometric series from the sequences lesson. Height 3: \\( 15 \\) max. Search cost grows like the height: doubling the data adds ONE level."}],"params":[["tree","connected + acyclic: forces \\( n - 1 \\) edges and unique paths"],["root","the chosen top node; defines parent, child, leaf and level"],["leaf","a node with no children (degree 1 in a rooted tree, except a lone root)"],["height \\(h\\)","longest root-to-leaf path length; caps nodes at \\( 2^{h+1} - 1 \\)"],["full binary tree","every node has 0 or 2 children: leaves = internal nodes + 1"]],"examples":[{"q":"A tree has 10 vertices. How many edges?","a":"\\( 10 - 1 = 9 \\). If it had 10 edges a cycle would hide inside; with 8 it would be split in two pieces."},{"q":"What is the maximum node count of a binary tree of height 3? Sketch the levels.","a":"Levels hold up to \\( 1, 2, 4, 8 \\) nodes: total \\( 1 + 2 + 4 + 8 = 15 = 2^4 - 1 \\). The perfect binary tree fills every level completely."},{"q":"The tree with edges A-B, A-C, B-D, B-E, C-F: which nodes are leaves, what is the height (root A)?","a":"Leaves: D, E, F (no children). Levels: A at 0, B and C at 1, D, E, F at 2 — height 2, and 6 nodes \\( \\le 2^3 - 1 = 7 \\) ✓."},{"q":"A full binary tree has 6 internal nodes. How many leaves?","a":"Leaves = internal + 1 = 7, total \\( 13 \\) nodes. Quick check: 6 internals each with 2 children = 12 child-slots; 6 of them are internal children, leaving 6... plus the convention counts the root: the identity gives 7 leaves and it always works."}],"mistakes":[{"w":"Calling any disconnected acyclic graph a tree.","r":"Both conditions are required: connected AND acyclic. A disjoint pair of edges is acyclic but is a FOREST (several trees), not a tree — connectivity is what makes “the path between” well-defined."},{"w":"Confusing height with node count.","r":"Height counts LEVELS on the longest root-to-leaf route; a height-3 tree can hold from 4 nodes (one chain) to 15 (perfect). The \\( 2^{h+1} - 1 \\) figure is a CAP, not a count."},{"w":"Assuming binary trees are balanced.","r":"A binary tree may degenerate into a chain (every node one child) — height \\( n - 1 \\), search \\( O(n) \\). The \\( O(\\log n) \\) promise of binary search trees holds only when the tree stays BALANCED."}],"edge":["A single vertex is a tree (\\( n = 1 \\), \\( 0 \\) edges); the empty graph usually is not — conventions matter in proofs by induction over tree size.","Parent-child pointers make trees the natural recursive data structure: every subtree of a tree is itself a tree — recursion and trees mirror each other."],"related":["t08/spanning-trees","t08/bfs-and-dfs","t08/recurrence-relations","t08/adjacency-matrices-and-lists"],"checklist":["I can verify a graph is a tree via connected + acyclic (or \\( n - 1 \\) edges).","I can compute the max node count \\( 2^{h+1} - 1 \\) for a given height.","I can identify root, leaves and height of a small rooted tree.","I can explain why unique paths and zero redundancy go together in trees.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"A tree has 10 vertices. How many edges?","a":9,"tol":0.01,"s":"\\( n - 1 = 9 \\) — the minimal connected count."},{"t":"num","q":"Maximum number of nodes in a binary tree of height 3?","a":15,"tol":0.01,"s":"\\( 1 + 2 + 4 + 8 = 15 = 2^4 - 1 \\) — the perfect tree."},{"t":"mcq","q":"Which MUST be true of every tree?","o":["Connected and acyclic","Every node has 2 children","It has a cycle","It has \\( n \\) edges"],"c":0,"s":"Both conditions define treehood; \\( n - 1 \\) edges follow from them. Binary branching is an extra restriction, not a tree property."},{"t":"mcq","q":"In a tree, the path between any two vertices is:","o":["Unique — exactly one path","One of many equal-length options","Always length 2","Undefined"],"c":0,"s":"Two distinct paths would form a cycle, which trees forbid. Uniqueness is the tree's signature property."}],"viz":"mv-t08-tree-bin","viz_params":{},"prev":{"title":"Connected Graphs","file":"connected-graphs.html"},"next":{"title":"Spanning Trees","file":"spanning-trees.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

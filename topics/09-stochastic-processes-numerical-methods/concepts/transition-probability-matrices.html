@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transition Probability Matrices — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t09/transition-probability-matrices","topicId":"t09","topicShort":"Stochastic & Numerical","topicTitle":"Stochastic Processes and Numerical Methods","title":"Transition Probability Matrices","summary":"One square table, rows summing to 1, holds the entire one-step law of the chain — and its powers hold every multi-step law.","n":8,"total":40,"minutes":21,"definition":"For a Markov chain with states \\( 1, \\ldots, k \\), the <strong>transition probability matrix<\/strong> \\( P \\) has entries \\( P_{ij} = P(X_{n+1} = j \\mid X_n = i) \\). It is a <strong>stochastic matrix<\/strong>: every entry lies in \\( [0, 1] \\) and every ROW sums to 1 (from each state, something must happen next). Powers of \\( P \\) are themselves stochastic matrices, with \\( (P^n)_{ij} \\) the probability of going from \\( i \\) to \\( j \\) in exactly \\( n \\) steps.","analogy":"A subway map as a timetable: from each station (row), the fraction of trains heading to each other station (columns). The timetable for “two rides” is not a new map — it is the OLD timetable multiplied by itself: ride twice, and the combined chances follow automatically.","why":"The matrix turns a verbal model into computable algebra: one-step statements become entries, multi-step statements become matrix powers, long-run behavior becomes limits of powers. Nearly every Markov-chain result in ML (PageRank, MCMC convergence, HMM inference) is stated as an operation on this matrix — mastering its arithmetic is mastering the machinery.","when":"Whenever a Markov model is built: estimating \\( P \\) from observed transition counts (row-normalize), composing multi-step forecasts, checking reachability between states, or feeding \\( P \\) into power iteration for stationary distributions.","applications":["Estimating \\( P \\) from clickstream data: count transitions, divide by row totals","PageRank: the web's hyperlink matrix (modified to be stochastic) is the algorithm's entire input","Multi-step planning: \\( P^n \\) powers give n-day-ahead weather or equipment-failure probabilities","MCMC diagnostics: entries of \\( P \\) determine how fast the sampler mixes"],"how":["Order the states and write \\( P \\) with rows = current state, columns = next state.","Verify stochasticity: \\( 0 \\le P_{ij} \\le 1 \\) and every row sums to 1 (within rounding).","Multiply for two steps: \\( (P^2)_{ij} = \\sum_l P_{il} P_{lj} \\) — every intermediate stop \\( l \\) counted.","Generalize: \\( (P^n)_{ij} \\) is the n-step transition probability; compute \\( P^n \\) by repeated multiplication or squaring.","Interpret diagonals: \\( P_{ii} \\) is the self-loop probability of staying put — a large diagonal means a sluggish chain."],"math":[{"f":"$$\\sum_{j} P_{ij} = 1 \\text{ for every row } i$$","e":"The defining property (row-stochastic). It encodes total probability: from state \\( i \\) the chain lands SOMEWHERE, and the row lists all the wheres with their chances. Columns have no such constraint in general."},{"f":"$$(P^2)_{ij} = \\sum_{l} P_{il}\\,P_{lj}$$","e":"Two-step entries via total probability over the intermediate state \\( l \\). For the weather chain, \\( (P^2)_{11} = 0.7 \\cdot 0.7 + 0.3 \\cdot 0.4 = 0.61 \\): Sunny to Sunny in two days. Matrix multiplication IS the law-of-total-probability computation, batched."},{"f":"$$(P^n)_{ij} = P(X_{n} = j \\mid X_0 = i), \\quad (P^m)(P^n) = P^{m+n}$$","e":"Powers compose like steps: an m-step hop then an n-step hop is an (m+n)-step hop (Chapman–Kolmogorov). Also: every \\( P^n \\) is again row-stochastic — the family of multi-step laws is closed and self-consistent."}],"params":[["\\( P_{ij} \\)","one-step probability from state \\( i \\) to state \\( j \\)"],["row-stochastic","property: each row sums to 1, entries in \\( [0, 1] \\)"],["\\( P^n \\)","n-step transition matrix: \\( (P^n)_{ij} \\) is the n-step hop probability"],["\\( P_{ii} \\)","self-loop probability: chance of staying in the same state"],["Chapman–Kolmogorov","identity \\( P^{m+n} = P^m P^n \\): steps compose multiplicatively"]],"examples":[{"q":"Weather chain \\( P = \\begin{bmatrix} 0.7 & 0.3 \\\\ 0.4 & 0.6 \\end{bmatrix} \\). Check stochasticity.","a":"Row 1: \\( 0.7 + 0.3 = 1 \\). Row 2: \\( 0.4 + 0.6 = 1 \\). All entries in \\( [0,1] \\) — a valid stochastic matrix. (Column sums are 1.1 and 0.9: unconstrained, as expected.)"},{"q":"Compute \\( (P^2)_{22} \\): Rain to Rain in two days.","a":"Intermediate stops: via Rain \\( 0.6 \\times 0.6 = 0.36 \\); via Sunny \\( 0.4 \\times 0.3 = 0.12 \\). Total \\( 0.48 \\)."},{"q":"Estimate \\( P \\) from a clickstream: from Page A there were 60 clicks to B and 40 to C. Row for A?","a":"\\( (0.6, 0.4) \\) — counts divided by the row total. This maximum-likelihood row (Topic 04) is exactly how empirical chains are built."},{"q":"Why are powers of \\( P \\) again stochastic?","a":"Each row of \\( P^2 \\) is a total-probability sum over intermediates: \\( \\sum_j \\sum_l P_{il} P_{lj} = \\sum_l P_{il} \\cdot 1 = 1 \\) — using that rows of \\( P \\) sum to 1. Stochasticity is preserved by multiplication."}],"mistakes":[{"w":"Normalizing columns instead of rows.","r":"Rows carry the FROM-state's outgoing chances. Column normalization answers a different question (“given landing in \\( j \\), where from?”) and breaks every forward forecast."},{"w":"Assuming \\( P \\) must be symmetric (\\( P_{ij} = P_{ji} \\)).","r":"Transitions are directional: Rain → Sunny at 0.4 does not force Sunny → Rain at 0.4. Symmetry would make the matrix doubly stochastic — a special case, not a rule."},{"w":"Reading \\( P^n \\) entry-by-entry as “exactly \\( n \\) steps” versus “within \\( n \\) steps”.","r":"\\( (P^n)_{ij} \\) counts paths of EXACTLY \\( n \\) hops — including self-loops that make an \\( i \\to i \\) visit possible in between. “Within \\( n \\)” is a different, cumulative quantity."}],"edge":["Doubly stochastic matrices (rows AND columns sum to 1) have stationary distribution uniform — a quick check for special chains.","If a row is entirely zero except \\( P_{ii} = 1 \\), state \\( i \\) is absorbing: that row's shape is the whole definition of an absorbing state (next lessons)."],"related":["t09/markov-chains","t09/state-transition-diagrams","t09/stationary-distributions","t01/matrix-multiplication"],"checklist":["I can verify a matrix is row-stochastic.","I can compute a two-step entry by summing over intermediates.","I can estimate \\( P \\) from observed transition counts.","I can explain why \\( P^n \\) is again row-stochastic.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( P = \\begin{bmatrix} 0.7 & 0.3 \\\\ 0.4 & 0.6 \\end{bmatrix} \\). \\( (P^2)_{22} \\) (Rain to Rain in 2 days) = ?","a":0.48,"tol":0.01,"s":"\\( 0.6 \\times 0.6 + 0.4 \\times 0.3 = 0.36 + 0.12 = 0.48 \\)."},{"t":"num","q":"Same \\( P \\): \\( (P^2)_{11} \\) (Sunny to Sunny in 2 days) = ?","a":0.61,"tol":0.01,"s":"\\( 0.7 \\times 0.7 + 0.3 \\times 0.4 = 0.61 \\)."},{"t":"mcq","q":"A transition matrix must satisfy:","o":["Each row sums to 1","Each column sums to 1","It must be symmetric","Its diagonal must be zero"],"c":0,"s":"Row sums = total probability from each current state. Columns, symmetry and diagonals are all optional."},{"t":"mcq","q":"A large diagonal \\( P_{ii} \\) (say 0.95) means the chain:","o":["Tends to stay put — slow movement between states","Moves quickly","Has an error","Converges instantly"],"c":0,"s":"\\( P_{ii} \\) is the self-loop chance: 0.95 means the chain leaves state \\( i \\) only 5 percent of the time — a sluggish chain that mixes slowly."}],"viz":"mv-stoch-weather","viz_params":{},"prev":{"title":"Markov Chains","file":"markov-chains.html"},"next":{"title":"State Transition Diagrams","file":"state-transition-diagrams.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/stochastic.js?v=2"></script>
+<script src="../visualizations/numerical.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

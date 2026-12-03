@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector Addition and Subtraction — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t01/vector-addition-and-subtraction","topicId":"t01","topicShort":"Linear Algebra","topicTitle":"Linear Algebra","title":"Vector Addition and Subtraction","summary":"Combine vectors component-by-component — geometrically the tip-to-tail walk, algebraically matching entries.","n":4,"total":31,"minutes":20,"definition":"To <strong>add<\/strong> two vectors of the same size, add their components one pair at a time: the result is a new vector representing the combined effect of both. To <strong>subtract<\/strong>, subtract component pairs. Geometrically, addition is “walk the first arrow, then walk the second from where you landed” (tip-to-tail); subtraction is “walk the second backwards”.","analogy":"Two errands: 3 km east then 2 km east ends 5 km east; 3 km east then 2 km north ends somewhere diagonal. Your legs don’t care in which order you walk — vector addition likewise never depends on order.","why":"Combining effects is the core of modeling: total force = sum of forces, final position = start + sum of movements, next-day forecast = today + trend + noise. In ML, gradient updates add vectors to parameter vectors; text embeddings are averaged (added and scaled) to summarize documents.","when":"Used in physics (resultant forces), graphics (movement), finance (portfolio returns across assets) and everywhere in ML: parameter updates \\(\\vec{w}_{new} = \\vec{w} + \\Delta\\vec{w}\\), averaging word embeddings, combining latent directions in generative models.","applications":["Gradient descent: parameter vector += gradient vector every step","Averaging embeddings: the sum of many word vectors approximates document meaning","Robotics: chaining movements tip-to-tail to plan a path","Games and animation: position += velocity each frame"],"how":["Check the vectors have the <strong>same dimension<\/strong> — you cannot add [1,2] to [1,2,3].","Add <strong>component-wise<\/strong>: first with first, second with second, …","Draw it tip-to-tail: place the tail of \\(\\vec{u}+\\vec{v}\\)’s second arrow at the tip of the first; the sum runs start→finish.","For subtraction, reverse \\(\\vec{v}\\) to \\(\\vec{-v}\\) (flip all signs) and add — or use the parallelogram: the diagonal from \\(\\vec{v}\\)’s tip to \\(\\vec{u}\\)’s tip is \\(\\vec{u}-\\vec{v}\\).","Note two laws: order never matters \\(\\vec{u}+\\vec{v}=\\vec{v}+\\vec{u}\\) (commutative) and grouping never matters (associative)."],"math":[{"f":"$$\\begin{bmatrix} u_1 \\\\ u_2 \\end{bmatrix} + \\begin{bmatrix} v_1 \\\\ v_2 \\end{bmatrix} = \\begin{bmatrix} u_1 + v_1 \\\\ u_2 + v_2 \\end{bmatrix}$$","e":"Addition is defined component-wise: \\(u_i + v_i\\) for every position \\(i\\). There is no interaction between different positions — axis 1 never mixes with axis 2."},{"f":"$$\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v}), \\qquad \\vec{d}_{P\\to Q} = \\vec{q} - \\vec{p}$$","e":"Subtraction adds the negated vector (all signs flipped). A key use: the difference of two <strong>position<\/strong> vectors gives the <strong>displacement<\/strong> from one point to the other — “destination minus start”."}],"params":[["\\(\\vec{u}, \\vec{v}\\)","the two vectors being combined; must have equal dimension"],["\\(\\vec{u}+\\vec{v}\\)","the resultant — the single vector with the same net effect as both together"],["\\(-\\vec{v}\\)","the negation: same length as \\(\\vec{v}\\), opposite direction"],["\\(\\vec{0}\\)","the additive identity: \\(\\vec{v}+\\vec{0}=\\vec{v}\\); all components are 0"],["tip-to-tail","the geometric construction: each new arrow starts where the previous one ended"]],"examples":[{"q":"Compute \\(\\begin{bmatrix}3\\\\-1\\\\2\\end{bmatrix} + \\begin{bmatrix}-2\\\\4\\\\1\\end{bmatrix}\\).","a":"Component-wise: 3+(−2)=1, −1+4=3, 2+1=3. Result: \\(\\begin{bmatrix}1\\\\3\\\\3\\end{bmatrix}\\)."},{"q":"A plane flies with velocity [400, 0] km/h (east) while wind blows [−60, 30] km/h. What is the plane’s motion relative to the ground?","a":"Add: [400−60, 0+30] = [340, 30] km/h. It drifts east-southeast at reduced speed — the wind vector bent the resultant. This is the classic navigation use of vector addition."},{"q":"Person A is at [2, 1], person B at [5, 5]. What displacement takes A to B?","a":"Displacement = B − A = [5−2, 5−1] = [3, 4]. Walk 3 right, 4 up. Its length \\(\\sqrt{3^2+4^2}=5\\) is the straight-line distance — connecting subtraction to magnitude."},{"q":"Show with numbers that \\(\\vec{u}+\\vec{v} = \\vec{v}+\\vec{u}\\) for \\(\\vec{u}=[1,5], \\vec{v}=[2,-3]\\).","a":"\\(\\vec{u}+\\vec{v}=[3,2]\\) and \\(\\vec{v}+\\vec{u}=[3,2]\\) — identical, since integer addition is commutative component-wise. Geometrically: walking east-then-north lands you in the same place as north-then-east."}],"mistakes":[{"w":"Adding vectors of different lengths/dimensions component-wise anyway.","r":"Addition is undefined unless dimensions match. In code this silently “broadcasts” sometimes and errors other times — always check shapes."},{"w":"Adding the magnitudes instead of the components (thinking |u|+|v| = |u+v|).","r":"Lengths don’t add: two vectors of length 5 can sum to anything from 0 (opposite directions) to 10 (same direction). Only components add."}],"edge":["Adding very large and very small vectors on computers can lose precision — order of summation matters numerically.","For vectors of angles or circular quantities (like clock positions) plain addition is not meaningful without special handling."],"related":["t01/scalars-and-vectors","t01/scalar-multiplication","t01/vector-magnitude-and-norms","t03/random-variables"],"checklist":["I can add and subtract vectors component-wise without hesitation.","I can draw the tip-to-tail construction and the parallelogram rule.","I can compute a displacement between two position vectors.","I can explain why u+v = v+u geometrically.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"mcq","q":"Geometrically, adding vectors \\\\(\\vec{u}+\\vec{v}\\\\) corresponds to:","o":["Placing \\(\\vec{v}\\)’s tail at \\(\\vec{u}\\)’s tip; the sum runs from \\(\\vec{u}\\)’s tail to \\(\\vec{v}\\)’s tip","Adding the two lengths together","Drawing both arrows from the origin and taking the longer one","Rotating \\(\\vec{u}\\) by \\(\\vec{v}\\)’s angle"],"c":0,"s":"Tip-to-tail: walking \\\\(\\vec{u}\\\\) then \\\\(\\vec{v}\\\\) equals walking their sum in one straight stride."},{"t":"num","q":"Compute the first component of \\\\(\\begin{bmatrix}7\\\\-2\\\\4\\end{bmatrix} - \\begin{bmatrix}3\\\\5\\\\1\\end{bmatrix}\\\\).","a":4,"tol":0.01,"s":"Component-wise subtraction: 7 − 3 = 4 (the full vector is [4, −7, 3])."},{"t":"mcq","q":"Two vectors of length 5 each are added. Their sum’s length can be:","o":["Anything from 0 to 10, depending on the angle between them","Exactly 10 always","Exactly 5 always","At most 5"],"c":0,"s":"Opposite directions cancel (0); same directions reinforce (10); anything between is possible. This is why lengths don’t add."},{"t":"mcq","q":"Why must vectors have the same dimension to be added?","o":["Because addition pairs each component with a matching one","Because longer vectors are invalid","Because computers can’t store them otherwise","Because addition rotates vectors"],"c":0,"s":"The definition pairs component \\\\(i\\) with component \\\\(i\\); without a match for every position the operation has no meaning."}],"viz":"mv-vector-ops-2d","viz_params":{},"prev":{"title":"Vector Representation","file":"vector-representation.html"},"next":{"title":"Scalar Multiplication","file":"scalar-multiplication.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/vectors.js?v=2"></script>
+<script src="../visualizations/matrices.js?v=2"></script>
+<script src="../visualizations/transformations.js?v=2"></script>
+<script src="../visualizations/pca.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete and Continuous Distributions — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/discrete-and-continuous-distributions","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Discrete and Continuous Distributions","summary":"Two regimes of randomness: countable values summed as point masses, or continuous ranges measured as areas under a density.","n":2,"total":25,"minutes":17,"definition":"A <strong>discrete<\/strong> distribution lives on countable values (0, 1, 2, ...): probability sits in point masses \\( p(x) \\), and any total comes from a sum \\( \\sum p(x) \\). A <strong>continuous<\/strong> distribution lives on an interval: probability spreads out as a density \\( f(x) \\), every single point gets exactly zero, and totals come from areas \\( P(a \\le X \\le b) = \\int_a^b f(x)\\,dx \\). Both are unified by the CDF \\( F(x) = P(X \\le x) \\): a staircase for the discrete case, a smooth climb for the continuous one.","analogy":"Coins versus water. Coin outcomes are grains — countable, each one individually addressable. Water in a tub has no individual drop you can point to and ask “what is the probability of THIS drop?”; you measure it by volume over ranges. Ask a continuous variable for the probability of landing exactly on 3.14159... and the answer is always zero: a slice with no width holds no area.","why":"ML works in both regimes every day: classification outputs are discrete (which class?), while pixel intensities, residuals, and timestamps are continuous. And the mathematics is the same story in two dialects — expectation is \\( \\sum x\\,p(x) \\) or \\( \\int x\\,f(x)\\,dx \\), normalization is a sum or an integral. Learn the dictionary once and both halves of probability open.","when":"Counts and categories (defects, clicks, messages, classes) → discrete. Measurements (time, weight, temperature, log-returns) → continuous. When a variable has both a spike and a spread (zero claims plus claim sizes), use a mixed model.","applications":["Click and conversion models: Bernoulli/Binomial over discrete trials","Sensor and error modeling: continuous Gaussian densities over measurements","Mixed models in insurance: a point mass at zero claims plus continuous claim sizes","Digitizing signals: continuous quantities rounded into discrete bins (ADC, quantization)"],"how":["List the possible values. Countable → discrete; an unbroken interval → continuous.","Discrete: assign masses \\( p(x) \\ge 0 \\) with \\( \\sum_x p(x) = 1 \\); every probability is a sum of masses.","Continuous: choose a density \\( f(x) \\ge 0 \\) with \\( \\int f = 1 \\); every probability is an area.","Build the CDF either way: \\( F(x) = P(X \\le x) \\) — staircase or smooth curve, but always non-decreasing from 0 to 1.","Compute expectations with the matching operation: \\( \\sum x\\,p(x) \\) for discrete, \\( \\int x\\,f(x)\\,dx \\) for continuous."],"math":[{"f":"$$\\sum_{x} p(x) = 1, \\; P(a \\le X \\le b) = \\sum_{x=a}^{b} p(x)$$","e":"The discrete toolkit: masses add. Probabilities of unions of values are plain sums — no calculus required."},{"f":"$$P(a \\le X \\le b) = \\int_{a}^{b} f(x)\\,dx$$","e":"The continuous toolkit: probability is area. The single point \\( P(X = a) = \\int_a^a f = 0 \\) — which is why \\( P(a \\le X \\le b) = P(a < X < b) \\) here, a strict/non-strict distinction the discrete world lacks."},{"f":"$$F(x) = P(X \\le x)$$","e":"The universal translator. Both regimes produce a CDF with the same legal properties (starts at 0, ends at 1, non-decreasing), and the inverse trick \\( x = F^{-1}(u) \\) for \\( u \\sim \\text{Uniform}(0,1) \\) is how every random number generator builds both kinds of variables."}],"params":[["\\( p(x) \\)","discrete mass: \\( P(X = x) \\), can be read off directly"],["\\( f(x) \\)","continuous density: only areas \\( \\int_a^b f \\) are probabilities"],["\\( F(x) \\)","CDF shared by both: staircase (discrete) or smooth (continuous)"],["\\( P(X = x) = 0 \\)","for continuous variables — every exact value has zero probability"],["support","countable set for discrete, interval for continuous (mixed: both)"]],"examples":[{"q":"A fair die. What is \\( P(X \\ge 5) \\)?","a":"Discrete sum: \\( p(5) + p(6) = 1/6 + 1/6 = 1/3 \\approx 0.333 \\). Count the favorable masses and add."},{"q":"\\( X \\sim \\text{Uniform}(0, 2) \\): what is \\( P(0.5 \\le X \\le 1.5) \\)?","a":"\\( f(x) = 1/2 \\) on \\([0,2]\\), so the area over a width-1 interval is \\( 1 \\times 0.5 = 0.5 \\). Probability = width × height."},{"q":"For the same uniform \\( X \\), what is \\( P(X = 1) \\)?","a":"Exactly 0. A single point has no width, so no area. Yet \\( X = 1 \\) is still possible — zero probability does not mean impossible (it means “measure zero”)."},{"q":"An insurer sees: 90% of clients file no claim; those who do average \\( \\$2{,}000 \\). What kind of model is this?","a":"A mixed distribution: a point mass of 0.9 at \\( x = 0 \\) plus a continuous density on \\( x > 0 \\). Model it piecewise — neither pure regime alone fits."}],"mistakes":[{"w":"Summing densities or integrating PMFs — using the wrong operation.","r":"Match the regime: sums with \\( p(x) \\), integrals with \\( f(x) \\). Mixing them produces numbers with no meaning."},{"w":"Believing \\( P(X = x) > 0 \\) for continuous \\( x \\).","r":"It is exactly 0. Work with intervals; simulation software never “hits” an exact value either."},{"w":"Rejecting a density because its height exceeds 1.","r":"Heights may exceed 1 when the support is narrow — only the TOTAL area must equal 1. Uniform\\((0, 0.5)\\) legitimately has \\( f = 2 \\)."}],"edge":["Zero-inflated counts (most users click nothing, some click a lot) are neither purely discrete in spirit nor continuous — mixture models handle the spike-plus-spread.","Histograms are the bridge: bin a continuous distribution finely and its bar heights approach the density — which is why data scientists read densities as “smoothed histograms”."],"related":["t03/discrete-and-continuous-random-variables","t03/pmf-pdf-and-cdf","t04/bernoulli-distribution","t04/uniform-distribution"],"checklist":["I can decide whether a variable is discrete or continuous.","I can compute a probability by summing masses or by integrating a density.","I can explain why \\( P(X = x) = 0 \\) for continuous variables.","I can describe the CDF in both regimes and its shared properties.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( X \\sim \\text{Uniform}(0, 2) \\). \\( P(0.5 \\le X \\le 1.5) = \\) ?","a":0.5,"tol":0.01,"s":"Density \\( 1/2 \\) over width 1: area \\( = 0.5 \\)."},{"t":"num","q":"Fair die: \\( P(X \\ge 5) = \\) ? (round to 3 decimals)","a":0.333,"tol":0.01,"s":"\\( 2/6 = 1/3 \\): two favorable masses."},{"t":"mcq","q":"The CDF of a purely discrete distribution looks like:","o":["A smooth S-curve","A staircase that jumps at each value","A straight line","A bell shape"],"c":1,"s":"Masses make it jump: flat between values, vertical steps of size \\( p(x) \\) at each."},{"t":"mcq","q":"For a continuous random variable \\( X \\), \\( P(X = 2.5) \\) equals:","o":["A positive but tiny number","Exactly 0","The density \\( f(2.5) \\)","Undefined"],"c":1,"s":"A point has no width, so no area. \\( f(2.5) \\) is a height, not a probability."}],"viz":"mv-disc-vs-cont","viz_params":{},"prev":{"title":"Introduction to Distributions","file":"introduction-to-distributions.html"},"next":{"title":"Bernoulli Distribution","file":"bernoulli-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

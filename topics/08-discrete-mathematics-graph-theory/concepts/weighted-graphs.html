@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Graphs — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/weighted-graphs","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Weighted Graphs","summary":"Put numbers on the edges — kilometers, prices, minutes — and every question becomes “cheapest how?”. A path's weight is the sum of its edges, and the shortest path minimizes that sum.","n":23,"total":33,"minutes":16,"definition":"A <strong>weighted graph<\/strong> attaches a number \\( w(e) \\ge 0 \\) (usually) to each edge: distance, cost, time, capacity. The <strong>weight of a path<\/strong> is the sum of its edges' weights, and the <strong>shortest path<\/strong> between two vertices is the path of minimum total weight — which is NOT necessarily the path with fewest edges. Example: edges A-B = 4, B-C = 3, A-C = 8. The two-edge route A-B-C weighs \\( 4 + 3 = 7 \\) and beats the one-edge direct route (8): fewer hops can cost more. Algorithms that exploit weights: Dijkstra (non-negative weights) and Kruskal for minimum spanning trees.","analogy":"Two routes to the airport: the direct highway (8 km) and the shortcut through town (4 km + 3 km = 7 km). A map without numbers cannot tell you which is shorter; the weights are the whole point. GPS navigation is weighted shortest-path computation, run billions of times a day.","why":"Unweighted graphs answer “is there a route?”; weighted graphs answer “which route is BEST?” — the question that actually gets asked in logistics, routing, networking and scheduling. Weights also separate algorithms: BFS solves the unweighted case, Dijkstra the non-negative case, Bellman-Ford survives negative weights. The weight convention (non-negative or not) is a correctness condition, not a detail.","when":"Used in every cost-sensitive network: road and flight networks, network packet routing (latency weights), pipeline and circuit design, project scheduling (task durations), and as input to Dijkstra, Bellman-Ford, A* and MST algorithms.","applications":["GPS navigation: roads weighted by time, shortest path recomputed constantly","Network routing: routers weight links by latency and congestion","Flight search engines: weights are prices; the query is cheapest itinerary","Project planning: edges weighted by durations give critical-path analysis"],"how":["Decide what the weight MEANS (distance? minutes? money?) — mixing units in one graph is a modeling bug.","Write the weight on each edge; a missing weight is either 1 (unweighted convention) or an error, depending on the model.","To evaluate a path, ADD its edge weights — not count edges.","Compare candidate paths by total weight; the minimum is the shortest path (fewest-edges wins only when all weights are equal).","Note the weight regime: all non-negative (Dijkstra applies) or with negatives (Bellman-Ford) — it changes the algorithm, not the definition."],"math":[{"f":"$$w(\\text{path } v_0 \\to v_1 \\to ... \\to v_k) = \\sum_{i=1}^{k} w(v_{i-1}, v_i)$$","e":"Path weight = sum of edge weights along it. Route A-B-C with weights 4 and 3 weighs \\( 4 + 3 = 7 \\); the direct edge A-C with weight 8 weighs 8 — the LONGER path (more edges) is SHORTER (less weight)."},{"f":"$$d(u, v) = \\min \\{ w(P) : P \\text{ a path from } u \\text{ to } v \\}$$","e":"The shortest-path distance: the minimum path weight. It generalizes edge-count distance (which is this definition with all weights = 1) — BFS is the special case, Dijkstra the general one."},{"f":"$$\\text{Dijkstra requires } w(e) \\ge 0 \\text{ for every edge}$$","e":"Non-negativity is a correctness condition: the algorithm settles vertices in increasing distance order, and a negative edge could still improve a settled node — breaking the invariant. With negatives, switch to Bellman-Ford."}],"params":[["\\(w(e)\\)","the weight of edge e: distance, cost, time — one consistent unit per graph"],["path weight","sum of the weights on the path's edges — edges are counted, hops are not"],["\\(d(u, v)\\)","shortest-path distance: the minimum total weight over all u-to-v paths"],["non-negative weights","\\( w(e) \\ge 0 \\): the regime where Dijkstra is correct"],["fewest edges ≠ cheapest","with unequal weights, more hops can total less — the defining surprise"]],"examples":[{"q":"Edges: A-B = 4, B-C = 3, A-C = 8. Which A-to-C route is shorter?","a":"A-B-C weighs \\( 4 + 3 = 7 \\), the direct edge weighs 8. The two-hop route wins by 1: weights, not hop counts, decide."},{"q":"Route A→B→C→D with weights 4, 3, 5: total weight?","a":"\\( 4 + 3 + 5 = 12 \\). Add the edges; count hops only for the unweighted case."},{"q":"All weights on a graph equal 1. What does shortest path become?","a":"Fewest EDGES — the weights add 1 per edge, so minimizing the sum minimizes the hop count: BFS territory. Weighted algorithms still work (uniform weights are non-negative), just with extra machinery."},{"q":"A network edge has weight -5. Which standard algorithm breaks, and why?","a":"Dijkstra: it settles a vertex when its tentative distance is smallest and never revisits, but a negative edge arriving later could STILL improve that settled distance — the invariant collapses. Bellman-Ford handles negatives by re-relaxing for \\( |V| - 1 \\) rounds."}],"mistakes":[{"w":"Assuming fewer hops means cheaper.","r":"The A-B-C = 7 versus direct = 8 example kills it. Weights SUM; hop counts only matter when all weights are equal. Always compare totals."},{"w":"Mixing units in one graph.","r":"Weighting some edges in kilometers and others in minutes produces a meaningless sum (7 what?). Pick one unit per graph, or convert before weighting."},{"w":"Treating a missing weight as zero.","r":"Zero-weight edges are FREE routes — a modeling disaster in cost networks. The standard convention is: missing weight = 1 (unweighted) or missing edge entirely; decide and state it."}],"edge":["Weights need not be symmetric: the flight from X to Y can cost more than Y to X — weighted DIGRAPHS are the general home of shortest paths.","Minimum spanning tree (later lesson) also minimizes a weight sum, but with a different goal: connect ALL vertices cheaply, not reach one target optimally."],"related":["t08/shortest-path-algorithms","t08/dijkstras-algorithm","t08/spanning-trees","t07/gradient-descent"],"checklist":["I can compute a path's weight by summing its edge weights.","I can explain why more hops can cost less, with the 4 + 3 versus 8 example.","I can state the non-negative weight requirement of Dijkstra.","I can recognize the unweighted case as all-weights-equal-1 (BFS territory).","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Path A→B→C→D with edge weights 4, 3, 5. Total weight?","a":12,"tol":0.01,"s":"\\( 4 + 3 + 5 = 12 \\) — path weight is the sum of its edges."},{"t":"mcq","q":"Edges A-B = 4, B-C = 3, A-C = 8. The shortest A-to-C route is:","o":["A-B-C with weight 7","The direct edge with weight 8","Both equal","Undefined"],"c":0,"s":"Two hops weighing 7 beat one hop weighing 8 — weights sum, hops do not decide."},{"t":"mcq","q":"Dijkstra's algorithm is guaranteed correct only when:","o":["All edge weights are non-negative","The graph is undirected","The graph is a tree","All weights equal 1"],"c":0,"s":"Non-negativity protects the settle-in-order invariant. Negative edges require Bellman-Ford."},{"t":"num","q":"A path uses edges of weight 2, 2 and 1. Its weight is:","a":5,"tol":0.01,"s":"\\( 2 + 2 + 1 = 5 \\) — always sum the edges along the path."}],"viz":"mv-t08-graph-basics","viz_params":{},"prev":{"title":"Directed and Undirected Graphs","file":"directed-and-undirected-graphs.html"},"next":{"title":"Degree, Paths and Cycles","file":"degree-paths-and-cycles.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

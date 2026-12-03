@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lossless and Lossy Compression — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t06/lossless-and-lossy-compression","topicId":"t06","topicShort":"Info Theory","topicTitle":"Information Theory","title":"Lossless and Lossy Compression","summary":"Lossless rebuilds the original bit-for-bit at the entropy price; lossy throws away what eyes and ears barely notice, buying much smaller files.","n":19,"total":22,"minutes":20,"definition":"<strong>Lossless compression<\/strong> reconstructs the exact original (ZIP, PNG, FLAC): its floor is the entropy \\( H \\) bits per symbol. <strong>Lossy compression<\/strong> (JPEG, MP3, H.264) deliberately discards information a receiver barely notices, trading a <strong>distortion<\/strong> measure (like mean squared error) for far fewer bits. Quantization is the canonical lossy step: map continuous values to \\( k \\) levels, spending \\( \\log_2 k \\) bits per sample and accepting an error of order \\( 1/k^2 \\). The rate-distortion trade-off is the theory of this exchange.","analogy":"Shipping furniture: lossless is packing every screw in labeled bags — complete but bulky. Lossy is sending an IKEA-style summary: brackets and panels, a diagram instead of the originals — far smaller, and the recipient rebuilds something visually identical but not bit-identical. What you may throw away depends on who is looking.","why":"Human perception is the license for lossy coding: eyes ignore fine chroma detail, ears mask quiet tones near loud ones, and exploiting those blind spots saves 10x or more over lossless. The quantization error formula \\( \\text{MSE} \\approx \\Delta^2 / 12 \\) makes the trade-off computable: doubling the levels cuts error by 4x at a cost of 1 bit per sample.","when":"Choosing a codec class: lossless for text, code, medical and legal data; lossy for media where small perceptual errors are free. Tuning quality settings: each quality slider is a point on the rate-distortion curve.","applications":["JPEG and WebP images: chroma subsampling plus DCT quantization","MP3, AAC, Opus audio: psychoacoustic masking decides what to drop","Video: H.264/HEVC combine prediction, transforms and quantization","ML model compression: quantizing weights from 32 bits to 8 or fewer"],"how":["Classify the data: exact reconstruction required (lossless) or perceptually acceptable (lossy).","For lossless, apply modeling plus entropy coding and expect to land near \\( H \\) bits per symbol — no further.","For lossy, choose a quantizer: \\( k \\) levels spaced \\( \\Delta \\) apart over the value range.","Compute the cost and the damage: \\( \\log_2 k \\) bits per sample and \\( \\text{MSE} = \\Delta^2 / 12 \\) for a uniform source (step \\( \\Delta = 1/k \\) on \\( [0, 1] \\): \\( k = 4 \\) gives \\( 1/192 \\approx 0.0052 \\), \\( k = 8 \\) gives \\( 1/768 \\approx 0.0013 \\)).","Compare points on the trade-off: each extra bit of rate quarters the error — the shape of the rate-distortion curve that all lossy codecs slide along."],"math":[{"f":"$$\\text{MSE} = \\frac{\\Delta^2}{12} \\qquad \\text{(uniform quantization error)}$$","e":"A rounding error uniformly spread over one step \\( \\Delta \\) has variance \\( \\Delta^2 / 12 \\). With \\( k \\) equal levels on \\( [0, 1] \\), \\( \\Delta = 1/k \\): \\( k = 4 \\) gives \\( 1/192 \\approx 0.00521 \\); \\( k = 8 \\) gives \\( 1/768 \\approx 0.00130 \\) — four times better for one more bit per sample."},{"f":"$$R = \\log_2 k \\text{ bits per sample}$$","e":"The rate side of the trade: \\( k \\) levels need \\( \\log_2 k \\) bits (2 bits for 4 levels, 3 for 8, 4 for 16). Halving the MSE by squaring k costs exactly 1 extra bit — the exchange rate of lossy coding."},{"f":"$$\\text{lossless floor: } R \\ge H \\text{ bits per symbol}$$","e":"The boundary between the two worlds: no lossless method goes below \\( H \\). Lossy methods cross it by dropping information — the distortion is the price of violating the entropy bound."}],"params":[["\\( k \\)","number of quantization levels: the fidelity dial"],["\\( \\Delta = 1/k \\)","quantization step size on \\( [0, 1] \\): coarser means more error"],["\\( \\text{MSE} = \\Delta^2/12 \\)","expected squared error of uniform rounding"],["\\( R = \\log_2 k \\)","bits per sample spent by the quantizer"],["rate-distortion curve","the full trade-off frontier between bits and distortion"]],"examples":[{"q":"Quantize a \\( [0, 1] \\) signal to k = 4 levels. MSE?","a":"\\( \\Delta = 0.25 \\): \\( \\text{MSE} = 0.25^2 / 12 = 1/192 \\approx 0.00521 \\) at 2 bits per sample."},{"q":"Same signal at k = 8 levels. MSE and bits?","a":"\\( \\Delta = 0.125 \\): \\( \\text{MSE} = 1/768 \\approx 0.00130 \\) at 3 bits per sample — one bit quarters the error."},{"q":"Why is PNG lossless and JPEG lossy?","a":"PNG stores exact pixel values with entropy coding; JPEG transforms, QUANTIZES (irreversible rounding) and only then entropy-codes — the quantized values cannot rebuild the original."},{"q":"Why do MP3 files sound fine despite discarding data?","a":"Psychoacoustic masking: quiet sounds next to loud ones are literally inaudible, so dropping them costs no perceived quality — the receiver's limitations set the distortion budget."}],"mistakes":[{"w":"Assuming lossy compression can be reversed with the right tool.","r":"Quantization destroys information: infinitely many inputs map to one output, and no algorithm can know which was real. Lossy means lossy — keep the original if you may need it."},{"w":"Judging codecs by MSE alone for media.","r":"MSE mis-ranks perceptual quality: a large but masked error beats a small but visible one. Perceptual metrics (SSIM, PSNR's limits, listening tests) exist because MSE is not the ear or the eye."},{"w":"Quantizing without checking the data range.","r":"The \\( \\Delta^2/12 \\) formula assumes values fill the range uniformly; skewed or outlier-heavy data needs clipping or companding first, or the error concentrates where you least expect."}],"edge":["Repeated lossy recompression compounds damage: each generation re-quantizes already-quantized data (generation loss) — always keep a lossless master.","At the extreme k = 1 level (everything becomes one value), the rate is 0 bits but the distortion is maximal: the rate-distortion curve starts at total loss and approaches the entropy floor as distortion goes to 0."],"related":["t06/data-compression","t06/coding-theory","t06/entropy-and-shannon-entropy","t06/bits-and-information-units"],"checklist":["I can state what lossless and lossy compression each guarantee.","I can compute quantization MSE \\( \\Delta^2/12 \\) and rate \\( \\log_2 k \\).","I can explain the one-bit-per-4x-error exchange rate.","I can name which applications demand lossless coding.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Quantize \\( [0, 1] \\) uniformly to k = 4 levels: MSE (4 decimals)?","a":0.0052,"tol":0.001,"s":"\\( \\Delta = 0.25 \\), \\( \\text{MSE} = \\Delta^2/12 = 1/192 \\approx 0.00521 \\)."},{"t":"num","q":"k = 8 levels: how many bits per sample does the quantizer spend?","a":3,"tol":0.01,"s":"\\( \\log_2 8 = 3 \\)."},{"t":"mcq","q":"Which codec class can reconstruct the EXACT original?","o":["lossless (ZIP, PNG, FLAC)","JPEG","MP3","H.264"],"c":0,"s":"Only lossless coding guarantees bit-exact reconstruction; the others quantize irreversibly."},{"t":"mcq","q":"Going from k = 4 to k = 8 quantization levels:","o":["adds 1 bit per sample and quarters the MSE","adds 2 bits and halves the MSE","leaves MSE unchanged","quarters the bit rate"],"c":0,"s":"\\( \\log_2 8 - \\log_2 4 = 1 \\) bit; \\( \\text{MSE} \\propto 1/k^2 \\) shrinks by 4."}],"viz":"mv-lossy-quantization","viz_params":{},"prev":{"title":"Data Compression","file":"data-compression.html"},"next":{"title":"Maximum Entropy Principle","file":"maximum-entropy-principle.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/entropy.js?v=2"></script>
+<script src="../visualizations/coding.js?v=2"></script>
+<script src="../visualizations/apps.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

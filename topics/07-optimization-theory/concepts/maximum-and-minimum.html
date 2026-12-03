@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum and Minimum — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t07/maximum-and-minimum","topicId":"t07","topicShort":"Optimization","topicTitle":"Optimization Theory","title":"Maximum and Minimum","summary":"Maxima and minima are the peaks and pits of a function. Finding them is a two-step dance: go flat (first derivative zero), then classify (second derivative sign) — and never forget the domain edges.","n":6,"total":29,"minutes":16,"definition":"A maximum of \\(f\\) is a point where \\(f\\) peaks; a minimum is where it pits. For a smooth function on an open interval, interior extrema require \\(f'(x) = 0\\) (critical points). The second derivative sorts them: \\(f'' > 0\\) bowls down to a minimum, \\(f'' < 0\\) domes up to a maximum. On closed intervals, endpoints can also be extrema even though the slope there is nonzero.","analogy":"Rolling a marble on a track: it rests where the track is level. A level spot shaped like a valley bottom is a minimum; shaped like a hilltop, a maximum; shaped like a saddle, it rolls away sideways. At the very ends of the track the marble rests against a wall — an extremum with a slope, thanks to the boundary.","why":"Extrema answer the practical questions: max profit, min cost, min error, max speed. The derivative toolkit turns “search everywhere” into “check a short list of critical points plus endpoints” — a finite procedure that scales to functions of many variables.","when":"Used in every applied model: optimal pricing, projectile range, least-squares fitting, minimizing material in a design, and finding where a loss surface bottoms out.","applications":["Revenue optimization: choose price where marginal revenue crosses zero","Physics: projectile peaks (max height) and turning points (min speed)","Statistics: maximum likelihood — maximize the likelihood function","Engineering: minimize deflection or weight subject to constraints"],"how":["Differentiate: compute \\(f'(x)\\) — it measures instantaneous slope everywhere.","Solve \\(f'(x) = 0\\): the roots are the critical (flat) candidates inside the domain.","Add boundary candidates: on a closed interval, include both endpoints — slopes there need not vanish.","Classify with \\(f''\\): positive curvature ⇒ minimum, negative ⇒ maximum, zero ⇒ test nearby values directly.","Compare values: plug all candidates into \\(f\\) and keep the largest (for max) or smallest (for min); report point AND value."],"math":[{"f":"$$f'(x^{*}) = 0 \\quad \\text{(necessary for an interior extremum)}$$","e":"Fermat's theorem: at a smooth interior peak or pit the slope must be zero — otherwise a tiny step in the downhill direction would increase height on one side, contradiction. This gives the candidate list."},{"f":"$$f''(x^{*}) > 0 \\Rightarrow \\text{minimum};\\ \\ f''(x^{*}) < 0 \\Rightarrow \\text{maximum}$$","e":"Curvature is the shape witness: \\(f'' > 0\\) means slopes increase left-to-right (a valley), \\(f'' < 0\\) means they decrease (a dome). Example: \\(f(x) = x^{3} - 3x\\) has \\(f'' = 6x\\), so \\(x = 1\\) is a minimum (\\(f = -2\\)) and \\(x = -1\\) a maximum (\\(f = 2\\))."},{"f":"$$\\max_{x \\in D} f(x) = -\\min_{x \\in D} (-f(x))$$","e":"One machine, both jobs: to maximize, minimize the negated function — the location is identical, the value flips sign. Every minimization algorithm therefore solves maximization problems for free."}],"params":[["\\(f'(x)\\)","first derivative: slope; zero marks critical points"],["\\(f''(x)\\)","second derivative: curvature; its sign classifies the point"],["critical point","any interior point with \\(f' = 0\\) (or undefined slope)"],["endpoint","domain edge: can be an extremum with nonzero slope"],["\\(-f\\)","the negated objective: minimization of \\(-f\\) equals maximization of \\(f\\)"]],"examples":[{"q":"Find the extrema of \\(f(x) = x^{3} - 3x\\) on \\([-2, 2]\\).","a":"\\(f'(x) = 3x^{2} - 3 = 0\\) ⇒ \\(x = \\pm 1\\). \\(f'' = 6x\\): at \\(x = 1\\), minimum \\(f = -2\\); at \\(x = -1\\), maximum \\(f = 2\\). Endpoints: \\(f(-2) = -2\\), \\(f(2) = 2\\) — ties, so the max value 2 occurs at \\(x = -1\\) AND \\(x = 2\\)."},{"q":"Maximize \\(R(p) = -3p^{2} + 120p\\) over \\(p \\ge 0\\).","a":"\\(R'(p) = -6p + 120 = 0\\) ⇒ \\(p = 20\\), \\(R'' = -6 < 0\\) confirms a maximum: revenue 1200. On the unbounded domain the boundary \\(p = 0\\) gives 0 — no competition."},{"q":"Minimize \\(f(x) = |x - 2|\\) on \\(\\mathbb{R}\\). Why does calculus struggle?","a":"The minimum is \\(f = 0\\) at \\(x = 2\\), but \\(|x-2|\\) has a KINK: no derivative exists there, so \\(f'(x) = 0\\) never happens (slope is \\(-1\\) then \\(+1\\)). Subgradient methods handle kinks; smoothing does too."},{"q":"On \\([0, 4]\\), where are the extrema of \\(f(x) = x\\)?","a":"No critical points (\\(f' = 1\\) everywhere) — both extrema sit on the boundary: minimum 0 at \\(x = 0\\), maximum 4 at \\(x = 4\\). Monotone functions keep all action at the edges."}],"mistakes":[{"w":"Forgetting endpoints on closed intervals.","r":"The global extreme on \\([a, b]\\) is often AT \\(a\\) or \\(b\\) (monotone or boundary-hugging functions). Always append endpoints to the candidate list."},{"w":"Assuming \\(f'(x^{*}) = 0\\) alone proves an extremum.","r":"\\(x^{3}\\) at 0 is flat yet neither max nor min. Confirm with the second derivative or a sign chart of \\(f'\\) before labeling."},{"w":"Mixing up the extreme POINT with the extreme VALUE.","r":"“Maximum at \\(x = 1\\)” names the location; “maximum is \\(f(1) = -2\\)” names the height. State both — graders, clients and plots need the pair."}],"edge":["Non-differentiable kinks can be extrema: \\(|x|\\) bottoms at \\(x = 0\\) where the slope jumps from \\(-1\\) to \\(+1\\) — subgradients generalize derivatives to cover these.","A function on an OPEN interval may have neither: \\(f(x) = x\\) on \\((0, 1)\\) never attains 0 or 1 — it approaches them. Extrema are guaranteed on closed bounded intervals, not open ones."],"related":["t07/local-and-global-optima","t07/gradient-based-optimization","t07/objective-functions","t02/power-product-quotient-chain-rules"],"checklist":["I can find critical points by solving \\(f'(x) = 0\\).","I can classify them as max or min using \\(f''\\).","I can include endpoints and pick the true global extreme on an interval.","I can convert any maximization into a minimization of \\(-f\\).","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\(f(x) = x^{3} - 3x\\). The local MINIMUM value (at \\(x = 1\\)) is ?","a":-2,"tol":0.01,"s":"\\(f(1) = 1 - 3 = -2\\), with \\(f''(1) = 6 > 0\\) confirming the pit."},{"t":"num","q":"Maximize \\(R(p) = -3p^{2} + 120p\\). The maximizing price \\(p^{*}\\) is ?","a":20,"tol":0.01,"s":"\\(R'(p) = -6p + 120 = 0\\) ⇒ \\(p = 20\\) (and \\(R'' = -6 < 0\\), a true peak)."},{"t":"mcq","q":"To MAXIMIZE \\(g(x)\\) with a minimizing algorithm, you minimize:","o":["\\(g(x)\\) directly","\\(-g(x)\\)","\\(g(x)^{2}\\)","\\(g(x) + 1\\)"],"c":1,"s":"The minimizer of \\(-g\\) is exactly the maximizer of \\(g\\); the optimal value flips sign. Standard trick in every ML library."},{"t":"mcq","q":"On the closed interval \\([0, 4]\\), a continuous function's global max and min:","o":["May not exist","Always exist (flat points or endpoints)","Exist only if \\(f' = 0\\) somewhere","Are always at endpoints"],"c":1,"s":"Continuity on a closed bounded interval guarantees attainment (the extreme value theorem) — the candidates are critical points and the two endpoints."}],"viz":"mv-optima-local-global","viz_params":{},"prev":{"title":"Local and Global Optima","file":"local-and-global-optima.html"},"next":{"title":"Convex and Non-Convex Functions","file":"convex-and-non-convex-functions.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/landscapes.js?v=2"></script>
+<script src="../visualizations/descent.js?v=2"></script>
+<script src="../visualizations/constraints.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

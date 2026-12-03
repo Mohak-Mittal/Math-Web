@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Information — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t06/self-information","topicId":"t06","topicShort":"Info Theory","topicTitle":"Information Theory","title":"Self-Information","summary":"Self-information gives each outcome of a random variable its own surprise score — the atoms entropy is made of.","n":4,"total":22,"minutes":16,"definition":"The <strong>self-information<\/strong> of an outcome \\( x \\) of a random variable \\( X \\) is \\( I(x) = -\\log_2 P(X = x) \\) bits. It is the information-content formula applied outcome by outcome: every value the variable can take gets its own score. Self-information is itself a random variable — it changes from trial to trial — and its expected value is the entropy of \\( X \\). Units: bits (log base 2), nats (base e), hartleys (base 10).","analogy":"A wheel of fortune where each pocket pays \\( -\\log_2 p \\) bits when hit: the likely pocket (\\( p = 0.5 \\)) pays 1 bit, the long shot pays 6.64. You never know what a spin pays, but you can compute the average payout in advance — and that average is the entropy.","why":"Splitting information into per-outcome atoms does two jobs. First it makes units concrete: one bit is the surprise of a fair coin flip, and everything else scales from it. Second it sets up every average in this topic: entropy is the mean self-information, cross-entropy is the mean surprise scored against the wrong probabilities, and mutual information measures how much the average surprise drops when a related variable is revealed.","when":"Reading per-example losses (every point loss in a classifier is the self-information of the label under the model), converting between bits and nats, and checking intuitions about rare outcomes before averaging them into entropies.","applications":["Per-example ML losses: \\( -\\log_2 q(\\text{true class}) \\) is the label's self-information under the model","Unit conversion: code libraries log in nats by default; multiply by 1.443 to read bits","Physics: surprisal in statistical mechanics uses the same \\( -\\ln p \\)","Security estimates: bits of surprise of a secret approximates guessing difficulty"],"how":["List the outcomes and probabilities of the variable (fair die: six faces at \\( 1/6 \\); biased coin: 0.8 and 0.2).","Score each outcome: \\( I(x) = -\\log_2 p \\). Fair die: every face scores about 2.585 bits; biased coin: heads 0.322, tails 2.322.","Notice self-information is a random variable: before the trial you cannot say its value, only its distribution over outcomes.","Average with the source probabilities: \\( \\sum_x p \\, I(x) \\). For the 0.8 coin: \\( 0.8 \\times 0.322 + 0.2 \\times 2.322 = 0.722 \\) bits — the entropy.","Mind the units: \\( -\\log_2 \\) gives bits, \\( -\\ln \\) gives nats. One bit equals \\( \\ln 2 \\approx 0.693 \\) nats; one nat equals about 1.443 bits."],"math":[{"f":"$$I(x) = -\\log_2 P(X = x)$$","e":"Self-information of outcome x. Biased coin with \\( P(\\text{heads}) = 0.8 \\): heads is worth 0.322 bits, tails 2.322 bits. The likely outcome is cheap; the unlikely one is expensive — a ratio of about 7 to 1 here."},{"f":"$$H(X) = \\mathbb{E}[I(X)] = \\sum_{x} P(x) \\, I(x)$$","e":"The expected self-information is the entropy — the single most important move in the topic. Fair coin: 1 bit; fair die: about 2.585 bits; biased coin 0.8: about 0.722 bits. Entropy is a mean, so it lies between the smallest and largest self-information of the outcomes."},{"f":"$$I_{\\text{nats}}(x) = \\ln \\frac{1}{p} = I_{\\text{bits}}(x) \\cdot \\ln 2$$","e":"Unit conversion. Machine-learning code usually reports nats (natural log); multiply a nat value by \\( \\log_2 e \\approx 1.4427 \\) to read bits, or a bit value by \\( \\ln 2 \\approx 0.6931 \\) to get nats."}],"params":[["\\( I(x) \\)","self-information of outcome x in bits: a random variable, not a constant"],["\\( P(X = x) \\)","the probability that fixes the price of outcome x"],["\\( \\mathbb{E}[I(X)] \\)","expected self-information: exactly the entropy of X"],["bit","the unit: surprise of a fair coin flip; log base 2"],["nat","the base-e unit: 1 nat \\( \\approx 1.443 \\) bits; the default in most ML code"]],"examples":[{"q":"Fair die: self-information of rolling a 3?","a":"\\( -\\log_2 (1/6) \\approx 2.585 \\) bits — the same for every face, since all are equally likely."},{"q":"Biased coin with p(heads) = 0.8: what does each outcome score?","a":"Heads 0.322 bits, tails 2.322 bits — the rare tail is about 7 times more surprising."},{"q":"For the 0.8 coin, what does the self-information random variable look like?","a":"It takes value 0.322 with probability 0.8 and value 2.322 with probability 0.2 — a two-valued random variable whose mean is 0.722 bits, the coin's entropy."},{"q":"A loss is reported as 2.303 nats. How many bits is that?","a":"\\( 2.303 \\times 1.4427 \\approx 3.322 \\) bits — this is \\( -\\log_2 0.1 \\) in disguise; the same surprise, different units."}],"mistakes":[{"w":"Treating self-information as a property of the outcome alone.","r":"It depends on the probability model: heads is 1 bit for a fair coin, 0.322 bits for an 80-percent coin, 0 for a rigged one. Change the beliefs, change the price."},{"w":"Confusing the self-information of one outcome with the entropy.","r":"Entropy is the AVERAGE over outcomes. One lucky long shot can carry 6.64 bits while the source's entropy is only 0.081 bits (the 1-percent lottery)."},{"w":"Mixing bits and nats when comparing numbers.","r":"A loss of 2.303 nats equals 3.322 bits — a 44 percent difference in the reported number. Always convert before comparing: bits = nats × 1.4427."}],"edge":["Self-information is unbounded above (as \\( p \\to 0 \\)) but bounded below by 0 (at \\( p = 1 \\)); with N outcomes the largest possible value is \\( \\log_2 N \\).","The averaging step is why entropy is never negative: every term \\( -p \\log_2 p \\) is non-negative, since \\( p \\log_2 p \\) is zero at both ends and negative in between."],"related":["t06/information-content","t06/entropy-and-shannon-entropy","t06/information-and-uncertainty","t03/expected-value"],"checklist":["I can score each outcome of a small distribution in bits.","I can explain why self-information is itself a random variable.","I can average self-informations to get the entropy.","I can convert losses between bits and nats.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Fair die: self-information of one face, in bits (3 decimals)?","a":2.585,"tol":0.01,"s":"\\( -\\log_2 (1/6) \\approx 2.585 \\)."},{"t":"num","q":"A loss of 2.303 nats equals how many bits (2 decimals)?","a":3.32,"tol":0.05,"s":"\\( 2.303 \\times 1.4427 \\approx 3.322 \\) — it is \\( -\\log_2 0.1 \\) in disguise."},{"t":"mcq","q":"For the 0.8/0.2 coin, which outcome carries MORE self-information?","o":["heads (p = 0.8)","tails (p = 0.2)","both equal","cannot say"],"c":1,"s":"The rarer tail: 2.322 bits versus 0.322 bits."},{"t":"mcq","q":"The self-information of any outcome is always:","o":["non-negative","at most 1 bit","negative for likely events","equal to the entropy"],"c":0,"s":"\\( p \\le 1 \\) gives \\( -\\log_2 p \\ge 0 \\); it can exceed 1 (any \\( p < 0.5 \\)) and equals the entropy only on average."}],"viz":"mv-it-surprise","viz_params":{},"prev":{"title":"Information Content","file":"information-content.html"},"next":{"title":"Entropy and Shannon Entropy","file":"entropy-and-shannon-entropy.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/entropy.js?v=2"></script>
+<script src="../visualizations/coding.js?v=2"></script>
+<script src="../visualizations/apps.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

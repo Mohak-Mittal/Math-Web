@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expected Value — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t03/expected-value","topicId":"t03","topicShort":"Probability","topicTitle":"Probability Theory","title":"Expected Value","summary":"The probability-weighted average of a random variable — the long-run center of gravity of randomness.","n":14,"total":21,"minutes":24,"definition":"The <strong>expected value<\/strong> \\(E[X]\\) is the average of a random variable's possible values, each weighted by its probability: \\(E[X] = \\sum_x x\\,p(x)\\) (discrete) or \\(\\int x f(x)\\,dx\\) (continuous). It is the balance point of the distribution — the value you'd average out to over many repetitions.","analogy":"Center of mass: place weights \\(p(x)\\) at positions \\(x\\) on a ruler — \\(E[X]\\) is where the ruler balances. A die's masses sit evenly: balance at 3.5, a value the die NEVER shows — expectations need not be possible outcomes, just honest averages.","why":"Expectations are the language of decisions under uncertainty: expected profit, expected loss, expected error. ML's loss functions are literally expected losses (minimized over the data distribution), and the whole of statistics (means, variances, covariance — every moment) is built from expectation operators.","when":"Used to compare strategies (expected payoff), price risks (expected cost), define means of distributions, and in ML: empirical risk = expected loss; validation metrics = expectations over test data; every “average” in ML is an expectation.","applications":["Expected loss in ML: training minimizes \\(E[\\ell(f(x), y)]\\) over the data distribution","Decision theory: choose the action maximizing expected utility","Insurance/gambling pricing: expected payout plus margin = fair price","Queueing and operations: expected wait, expected backlog"],"how":["List values and probabilities (or the density).","Multiply each value by its probability/density weight.","Sum (discrete) or integrate (continuous).","Sanity-check: \\(E\\) lies between min and max possible values (a weighted average cannot escape the range); it need not equal any actual value.","For functions of \\(X\\): \\(E[g(X)] = \\sum g(x)p(x)\\) — the law of the unconscious statistician; no new machinery needed."],"math":[{"f":"$$E[X] = \\sum_x x\\,p(x) \\qquad \\text{or} \\qquad E[X] = \\int x\\,f(x)\\,dx$$","e":"The definition in both regimes. Die: \\(1\\cdot\\frac16 + 2\\cdot\\frac16 + \\dots + 6\\cdot\\frac16 = 3.5\\). Note 3.5 is not an outcome — the expectation is an average, not a prediction of a single roll."},{"f":"$$E[aX + b] = a\\,E[X] + b, \\qquad E[X + Y] = E[X] + E[Y] \\;\\; \\text{(always!)}$$","e":"Linearity — expectation's superpower. Sums of expectations hold with NO independence requirement (unlike variances!). This property powers backprop through expectations, portfolio math (total = sum of positions), and every Monte Carlo estimator."}],"params":[["\\(E[X]\\) or \\(\\mu\\)","the expectation: probability-weighted center of the distribution"],["\\(p(x), f(x)\\)","the weights: PMF masses or PDF densities"],["\\(E[g(X)]\\)","expectation of a transformed variable — plug \\(g(x)\\) into the sum/integral"],["linearity","\\(E[aX+bY] = aE[X]+bE[Y]\\) always — no independence needed"],["fair value","games priced at expectation are “fair” — casinos add margin above it"]],"examples":[{"q":"Raffle: 1000 tickets at \\$1; prizes \\$500 (×1), \\$100 (×5). Expected value of one ticket?","a":"Winnings expectation: \\(\\frac{1}{1000}\\cdot500 + \\frac{5}{1000}\\cdot100 + \\frac{994}{1000}\\cdot0 = 0.5 + 0.5 = \\$1.00\\). Net of the \\$1 cost: \\\\$0 — a fair raffle (real ones price below expectation)."},{"q":"\\(X\\) = number of heads in 3 flips. \\(E[X)\\)?","a":"Distribution \\(1/8, 3/8, 3/8, 1/8\\) for 0..3: \\(E = 0\\cdot\\tfrac18 + 1\\cdot\\tfrac38 + 2\\cdot\\tfrac38 + 3\\cdot\\tfrac18 = 1.5\\). Sanity: linearity shortcut — each flip contributes 0.5, three flips ⇒ 1.5 ✓ no distribution needed!"},{"q":"A continuous payoff \\(U\\) uniform on \\( [0, 100] \\): \\(E[U]\\)?","a":"\\(\\int_0^{100} x\\cdot\\frac{1}{100}dx = \\frac{100}{2} = 50\\) — the midpoint, by symmetry. Uniform expectations always sit at the interval's center."},{"q":"Why does linearity make ML training math clean?","a":"The loss over a batch is \\(\\frac{1}{n}\\sum \\ell_i\\) — an average of per-example expectations. Linearity lets you differentiate sum-by-sum (backprop per example) and combine estimates across batches without covariance corrections. Sums of variances would need independence; sums of expectations never do."}],"mistakes":[{"w":"Expecting \\(E[X]\\) to be a likely outcome (“average person has 2.4 kids”).","r":"Expectations summarize, not predict: 3.5 for a die, 1.5 heads in 3 flips — values that never occur individually. The MEAN is one summary; the mode/median answer “most likely/typical” differently."},{"w":"Applying \\(E[g(X)] = g(E[X])\\) for nonlinear \\(g\\).","r":"False in general: \\(E[X^2] \\ge (E[X])^2\\) (Jensen's inequality — variance is the gap). Only linear \\(g\\) passes through expectations."},{"w":"Thinking \\(E[X+Y] = E[X]+E[Y]\\) needs independence.","r":"Linearity is unconditional — always true. It's VARIANCES that add only under independence (or uncorrelatedness). Confusing the two is a classic exam trap and a real modeling bug."}],"edge":["Expectations may not exist (heavy-tailed distributions like the Cauchy — the integral diverges) — averages of samples then never stabilize; mean-based methods fail there.","Simpson-type surprises: blending populations can make overall expectations mislead (mixtures) — always ask which population the expectation describes."],"related":["t03/variance-and-standard-deviation","t03/pmf-pdf-and-cdf","t05/mean-median-and-mode","t06/entropy-and-shannon-entropy"],"checklist":["I can compute expectations by weighted sums/integrals.","I can use linearity for sums without independence.","I can explain why E[X] may be impossible as an outcome.","I know \\(E[g(X)] \\ne g(E[X])\\) for nonlinear g.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\\\(X\\) takes 2 with probability 0.7 and 8 with probability 0.3. \\\\(E[X] = \\) ?","a":3.8,"tol":0.01,"s":"\\\\(2\\times0.7 + 8\\times0.3 = 1.4+2.4 = 3.8\\) — between 2 and 8, closer to 2 (the likelier value)."},{"t":"num","q":"Fair die: \\\\(E[X] = \\) ?","a":3.5,"tol":0.01,"s":"\\\\(\\frac{1+2+3+4+5+6}{6} = 3.5\\) — the symmetric balance point, never a die outcome."},{"t":"mcq","q":"Which property does \\\\(E[X+Y]\\) ALWAYS satisfy?","o":["\\(E[X+Y] = E[X] + E[Y]\\) — no conditions","Needs independence","Needs equal means","None"],"c":0,"s":"Linearity of expectation is unconditional. (Variance is the operation that demands independence.)"},{"t":"num","q":"\\\\(E[X] = 4\\). Find \\\\(E[3X - 5]\\).","a":7,"tol":0.01,"s":"Linearity: \\\\(3\\times4 - 5 = 7\\) — scale and shift pass through expectations."}],"viz":"mv-rv-pmf","viz_params":{},"prev":{"title":"PMF, PDF and CDF","file":"pmf-pdf-and-cdf.html"},"next":{"title":"Variance and Standard Deviation","file":"variance-and-standard-deviation.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/experiments.js?v=2"></script>
+<script src="../visualizations/variables.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

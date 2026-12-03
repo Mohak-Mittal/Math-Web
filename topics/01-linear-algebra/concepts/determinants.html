@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Determinants — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t01/determinants","topicId":"t01","topicShort":"Linear Algebra","topicTitle":"Linear Algebra","title":"Determinants","summary":"One number that measures how a matrix scales area/volume — and instantly flags invertibility.","n":17,"total":31,"minutes":24,"definition":"The <strong>determinant<\/strong> \\(\\det(A)\\) (written \\(|A|\\)) is a single number computed from a square matrix that measures how the matrix scales <strong>volume<\/strong>: \\(\\det = 2\\) doubles areas, \\(\\det = 0.5\\) halves them, \\(\\det = 0\\) flattens space (dimensions collapse). It is also the go-or-no-go signal for inversion: \\(\\det \\neq 0\\) ⇔ the matrix is invertible.","analogy":"A photocopier’s zoom: determinant 2 enlarges every picture to 2× the area; determinant 0 is a broken copier that squashes everything onto one line — no picture survives, and you can never reconstruct the original from a line.","why":"The determinant condenses the entire transformation into one interpretable number: orientation (sign), volume scaling (magnitude), invertibility (zero or not). It tests independence of vectors, defines eigenvalue products, and appears in change-of-variables in probability density computations.","when":"Used to test invertibility before computing \\(A^{-1}\\), to check linear independence of vectors (nonzero determinant), in eigenvalue theory (\\(\\det A = \\prod \\lambda_i\\)), and in multivariate statistics (normalizing constants of Gaussian densities involve \\(\\sqrt{\\det \\Sigma}\\)).","applications":["Singularity test: \\(\\det A \\approx 0\\) warns that \\(A\\vec{x}=\\vec{b}\\) has no unique solution","Multivariate normal densities: normalization includes \\(|\\Sigma|^{1/2}\\)","Eigenvalues: \\(\\det(A) = \\lambda_1\\lambda_2\\cdots\\lambda_n\\) — volume is the product of stretch factors","Graphics: flipping handedness of coordinate systems shows as negative determinant"],"how":["2×2 case: \\(\\det\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix} = ad - bc\\) — main diagonal product minus anti-diagonal product.","Geometric meaning (2D): the determinant is the signed area of the parallelogram spanned by the matrix’s columns.","3×3 and larger: expand along a row (cofactor expansion) or use row-reduction — \\(\\det\\) of a triangular matrix is the product of its diagonal.","Track behavior under operations: \\(\\det(AB) = \\det A \\cdot \\det B\\), \\(\\det(A^T) = \\det A\\), \\(\\det(cA) = c^n \\det A\\).","Decision rule: \\(\\det \\neq 0\\) ⇒ columns independent, matrix invertible, system has a unique solution; \\(\\det = 0\\) ⇒ collapse, redundancy, singularity."],"math":[{"f":"$$\\det\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = ad - bc$$","e":"The 2×2 formula: multiply the main diagonal (\\(a\\cdot d\\)), subtract the anti-diagonal product (\\(b\\cdot c\\)). Sign carries orientation: negative determinant means the transformation flips the plane (mirror)."},{"f":"$$\\det(AB) = \\det(A)\\,\\det(B), \\qquad \\det(A^{-1}) = 1/\\det(A)$$","e":"Determinants of products multiply — volumes of chained transformations multiply too. An inverse must undo the volume scaling (\\(\\times2\\) then \\(\\times\\tfrac12\\) = \\(\\times1\\)), which is only possible when \\(\\det \\neq 0\\): division by zero is exactly the singular case."},{"f":"$$\\text{columns independent} \\iff \\det A \\neq 0$$","e":"Zero determinant ⇔ the columns are dependent ⇔ the parallelogram/box they span is flat (zero volume). One number tests independence — this is the practical independence check from earlier lessons."}],"params":[["\\(\\det(A)\\) or \\(|A|\\)","the determinant: a scalar measuring signed volume scaling"],["\\(ad - bc\\)","the 2×2 formula: main diagonal minus anti-diagonal products"],["\\(n\\)","matrix size; for \\(cA\\) the determinant scales as \\(c^n \\det A\\) — each row takes one factor \\(c\\)"],["singular","\\(\\det = 0\\): space collapses, no inverse exists"],["orientation","sign of the determinant: \\(+\\) preserves handedness, \\(-\\) flips (mirror)"]],"examples":[{"q":"Compute \\(\\det\\begin{bmatrix}3&1\\\\0&2\\end{bmatrix}\\).","a":"\\(ad - bc = 3\\cdot2 - 1\\cdot0 = 6\\). The transformation triples one axis and doubles the other: \\(2\\times3 = 6\\) times the area — nonzero, so invertible."},{"q":"Is \\(\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}\\) invertible?","a":"\\(\\det = 1\\cdot4 - 2\\cdot2 = 0\\). Singular! Indeed column 2 = 2 × column 1 (dependent vectors): the plane collapses onto a line, and no inverse can un-flatten it."},{"q":"A shear \\(\\begin{bmatrix}1&k\\\\0&1\\end{bmatrix}\\) — what is its determinant for any \\(k\\)?","a":"\\(1\\cdot1 - k\\cdot0 = 1\\). Shearing slides layers but never changes area — every shear is volume-preserving and invertible. Try the widget and watch the area stay fixed."},{"q":"If \\(\\det A = 5\\) and \\(\\det B = -2\\), find \\(\\det(AB)\\) and \\(\\det(2A)\\) for 2×2 matrices.","a":"\\(\\det(AB) = 5\\cdot(-2) = -10\\) (volume ×5 then ×2 in absolute value, orientation flipped). \\(\\det(2A) = 2^2\\cdot5 = 20\\) — each of the \\(n=2\\) rows contributes a factor 2."}],"mistakes":[{"w":"Adding the diagonal products instead of subtracting: \\(ad + bc\\).","r":"The 2×2 determinant is a DIFFERENCE \\(ad - bc\\). The minus sign is what makes area orientation-aware — dropping it breaks invertibility tests."},{"w":"Computing determinants of non-square matrices.","r":"Determinants are defined for SQUARE matrices only — volume scaling needs equal in/out dimensions. For rectangular matrices, rank takes over that role."},{"w":"Believing \\(\\det(A+B) = \\det A + \\det B\\).","r":"Determinants multiply over products, not add over sums — \\(\\det(A+B)\\) has no simple formula from \\(\\det A, \\det B\\) alone."}],"edge":["Near-singular matrices (tiny nonzero determinant) are numerically dangerous: formally invertible, practically unstable — regularization or pseudo-inverses are used instead.","Determinants overflow quickly for large matrices (product of many factors); algorithms track sign + log-magnitude instead."],"related":["t01/inverse-of-a-matrix","t01/linear-independence-and-dependence","t01/eigenvalues-and-eigenvectors","t04/multivariate-normal-distribution"],"checklist":["I can compute 2×2 determinants instantly.","I can explain the area/volume meaning and the sign convention.","I can use the determinant to test invertibility and independence.","I know the multiplication rule \\(\\det(AB) = \\det A \\det B\\).","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Compute \\\\(\\det\\begin{bmatrix}4&3\\\\2&5\\end{bmatrix}\\\\).","a":14,"tol":0.01,"s":"\\\\(4\\cdot5 - 3\\cdot2 = 20 - 6 = 14\\\\)."},{"t":"mcq","q":"A matrix has \\\\(\\det = 0\\\\). Which is TRUE?","o":["It is singular: columns dependent, no inverse exists","It doubles areas","It is symmetric","It rotates space"],"c":0,"s":"Zero volume scaling = collapse = linear dependence = singularity. Inversion is impossible."},{"t":"mcq","q":"If \\\\(\\det A = -3\\\\), the transformation \\\\(A\\\\):","o":["Scales volumes by 3 in absolute value and flips orientation","Scales volumes by −3 (negative volume)","Cannot exist","Preserves orientation"],"c":0,"s":"Volume is \\\\( |\\det| = 3\\\\); the negative sign encodes a mirror flip of handedness — volumes are never negative."},{"t":"num","q":"\\\\(\\det A = 2\\\\) and \\\\(\\det B = 3\\\\). Compute \\\\(\\det(AB)\\\\).","a":6,"tol":0.01,"s":"Determinants multiply over products: \\\\(2\\times3 = 6\\\\)."}],"viz":"mv-determinant-2d","viz_params":{},"prev":{"title":"Transpose of a Matrix","file":"transpose-of-a-matrix.html"},"next":{"title":"Inverse of a Matrix","file":"inverse-of-a-matrix.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/vectors.js?v=2"></script>
+<script src="../visualizations/matrices.js?v=2"></script>
+<script src="../visualizations/transformations.js?v=2"></script>
+<script src="../visualizations/pca.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truth Tables — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/truth-tables","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Truth Tables","summary":"A truth table tries every possible assignment of the variables — \\( 2^n \\) rows for n variables — and lets the full picture decide whether a formula is always, sometimes, or never true.","n":4,"total":33,"minutes":20,"definition":"A <strong>truth table<\/strong> lists every combination of truth values of the variables and computes the formula's value on each. With n distinct variables there are \\( 2^n \\) rows: 2 variables give \\( 4 \\) rows, 3 give \\( 8 \\), 5 give \\( 32 \\). Reading the final column classifies the formula: all true = <strong>tautology<\/strong>, all false = <strong>contradiction<\/strong>, mixed = <strong>contingency<\/strong>. Worked example for \\( (p \\lor q) \\land \\lnot p \\): rows (T,T) → F, (T,F) → F, (F,T) → T, (F,F) → F — true only when exactly q is true.","analogy":"Trying every key on the keyring. For a 2-variable formula there are only 4 “keys” (assignments), so testing all of them is quick and gives certainty — not a sample, the complete census. The price: each added variable doubles the keyring.","why":"Truth tables turn “arguing about logic” into “checking a list”. They settle equivalences (two formulas are the same exactly when their columns match), detect tautologies, and expose bugs: if a circuit or condition disagrees with its spec on one row, the table shows which row. Their cost \\( 2^n \\) is also the first lesson in why some problems are genuinely hard.","when":"Used to verify logical equivalence, simplify conditions, check small circuits before building them, teach or debug Boolean expressions, and as the definition of satisfiability in small instances.","applications":["Checking logic equivalences and simplifying Boolean conditions","Verifying small circuits and code branches exhaustively","Teaching tool: every operator rule is one final column","SAT solving research: the hardness of giant truth tables defines the problem"],"how":["Count the variables \\(n\\) and reserve \\( 2^n \\) rows — enumerate assignments in a fixed order (TTFF pattern) so none is missed.","Add one column per sub-formula, from innermost parentheses outward.","Fill each column row by row with the operator rules: NOT flips, AND needs both, OR needs one.","Read the final column: all T (tautology), all F (contradiction), mixed (contingency) — and note WHICH rows give T.","Use the table's verdict: equivalent formulas share identical final columns; a false-on-all-rows claim needs no counterexample hunt."],"math":[{"f":"$$\\text{rows} = 2^n$$","e":"Each variable has 2 values and assignments multiply: n variables give \\( 2 \\times 2 \\times ... \\times 2 = 2^n \\) combinations. Doubling per variable is brutal: 10 variables already need 1024 rows — tables are a small-case tool, not a large-scale algorithm."},{"f":"$$\\text{tautology: final column all T}$$","e":"Example: \\( (p \\rightarrow q) \\lor (q \\rightarrow p) \\) is true on all four rows — whichever way p and q fall, one of the two implications holds. Spotting tautologies by table is the standard sanity check in logic homework."},{"f":"$$\\text{rows of } (p \\lor q) \\land \\lnot p \\text{: T only at } (p = F, q = T)$$","e":"A worked classification: (T,T) → F, (T,F) → F, (F,T) → T, (F,F) → F. The table does more than classify — it says exactly where truth lives, which is often the useful answer."}],"params":[["\\(2^n\\)","the row count: every added variable doubles the table"],["final column","the formula's value on each assignment — the column you actually read"],["tautology","final column all true: holds under every assignment"],["contradiction","final column all false: impossible under every assignment"],["contingency","mixed column: true somewhere, false somewhere — the ordinary case"]],"examples":[{"q":"Build the 4-row table for \\( p \\land q \\).","a":"Rows in order TTFF on p and TFFT on q: (T,T) → T; (T,F) → F; (F,T) → F; (F,F) → F. One true row, three false."},{"q":"How many rows for a formula with 4 variables? With 5?","a":"\\( 2^4 = 16 \\) and \\( 2^5 = 32 \\). Each new variable doubles the work — the exponential staircase."},{"q":"Verify by table that \\( (p \\rightarrow q) \\lor (q \\rightarrow p) \\) is a tautology.","a":"(T,T): both implications T → T. (T,F): \\( p \\rightarrow q \\) F but \\( q \\rightarrow p \\) T → T. (F,T): first T → T. (F,F): both T (vacuously) → T. All four rows true — tautology confirmed."},{"q":"Where is \\( (p \\lor q) \\land \\lnot p \\) true?","a":"Only on row (p = F, q = T): OR saves it via q, and \\( \\lnot p \\) passes because p is false. The table gives the exact row, not just “sometimes true”."}],"mistakes":[{"w":"Skipping a row or writing the assignment pattern wrong.","r":"Use the fixed TTFF / TFFT / FTFF rhythm (halving alternation). A missing row can hide a false row that changes the verdict — enumeration must be complete to be a proof."},{"w":"Filling columns out of order.","r":"Compute innermost sub-formulas first, then combine. Jumping straight to the final column is where sign errors breed."},{"w":"Calling a formula a tautology because SOME row is true.","r":"Tautology means EVERY row is true. One true row makes it only a contingency; one false row already destroys tautology."}],"edge":["Table size \\( 2^n \\) makes exhaustive checking hopeless beyond ~20 variables — the SAT problem's difficulty lives exactly here.","Equivalent formulas must agree on ALL rows; agreement on the rows you happened to check proves nothing."],"related":["t08/logical-operators","t08/logical-equivalence","t08/implication-and-biconditional","t08/boolean-algebra"],"checklist":["I can state the row count \\( 2^n \\) and build tables for 2 and 3 variables.","I can fill columns from innermost sub-formula outward without errors.","I can classify a formula as tautology, contradiction or contingency from the final column.","I can use two matching final columns as evidence of logical equivalence.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"How many rows does a truth table with 4 variables need?","a":16,"tol":0.01,"s":"\\( 2^4 = 16 \\) — each variable doubles the row count."},{"t":"mcq","q":"A formula whose final column is ALL true is called:","o":["A tautology","A contradiction","A contingency","A proposition"],"c":0,"s":"All-true under every assignment = tautology. All-false = contradiction; mixed = contingency."},{"t":"mcq","q":"On which row is \\( (p \\lor q) \\land \\lnot p \\) true?","o":["p = F, q = T","p = T, q = T","p = T, q = F","p = F, q = F"],"c":0,"s":"OR needs q (since \\( \\lnot p \\) forces p false), and \\( \\lnot p \\) passes only when p is false: exactly (F, T)."},{"t":"num","q":"How many rows does a 3-variable truth table have?","a":8,"tol":0.01,"s":"\\( 2^3 = 8 \\) — try every combination of three T/F values."}],"viz":"mv-t08-truth-table","viz_params":{},"prev":{"title":"Logical Operators","file":"logical-operators.html"},"next":{"title":"Logical Equivalence","file":"logical-equivalence.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

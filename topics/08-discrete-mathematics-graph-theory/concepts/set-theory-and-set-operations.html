@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Theory and Set Operations — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/set-theory-and-set-operations","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Set Theory and Set Operations","summary":"A set is a bag of distinct members with no order and no duplicates. Union, intersection, complement and the inclusion-exclusion count \\( |A \\cup B| = |A| + |B| - |A \\cap B| \\) do the daily work.","n":8,"total":33,"minutes":20,"definition":"A <strong>set<\/strong> is an unordered collection of distinct elements: \\( A = \\{1, 2, 3\\} \\). Membership \\( a \\in A \\) is the basic relation; \\( A \\subseteq B \\) means every member of \\(A\\) is also in \\(B\\). Operations build new sets: \\( A \\cup B \\) (union — in either), \\( A \\cap B \\) (intersection — in both), \\( A - B \\) (difference — in A but not B), \\( A^c \\) (complement — outside A, inside a fixed universe \\(U\\)). The counting rule \\( |A \\cup B| = |A| + |B| - |A \\cap B| \\) is inclusion-exclusion: add both sizes, subtract the doubly-counted overlap.","analogy":"Two overlapping lecture audiences. Everyone enrolled in either course is the union; the students sitting in both are the intersection — and if you count both class lists separately, those students got counted twice, which is exactly why inclusion-exclusion subtracts them once.","why":"Sets are the container every other discrete structure is written in: relations are sets of pairs, events in probability are sets of outcomes, database results are sets of rows. Union, intersection and difference are implemented as SQL's UNION, INTERSECT, EXCEPT — set theory is running your queries right now.","when":"Used whenever collections must combine or filter: tagging systems (photos with tag A AND tag B), access-control lists, deduplication, event algebra in probability, and the base language for relations and functions later in this topic.","applications":["SQL set operations: UNION, INTERSECT, EXCEPT over query results","Tagging and search filters: intersect tags to narrow, union tags to widen","Probability: events are sets, and \\( P(A \\cup B) = P(A) + P(B) - P(A \\cap B) \\)","Access control: allowed = (role set) intersect (resource requirement)"],"how":["Fix the universe \\(U\\) and write the sets with explicit braces — order and duplicates do not matter.","For \\( A \\cup B \\): collect every element appearing in either set.","For \\( A \\cap B \\): keep only elements present in BOTH.","For \\( A^c \\): take everything in \\(U\\) that is missing from A.","To count a union, apply inclusion-exclusion: add sizes, subtract the overlap once."],"math":[{"f":"$$|A \\cup B| = |A| + |B| - |A \\cap B|$$","e":"Inclusion-exclusion for two sets. Example: \\( |A| = 60 \\), \\( |B| = 45 \\), overlap 20 ⇒ union size \\( 60 + 45 - 20 = 85 \\). The subtraction removes the double count — skip it and the union looks bigger than reality."},{"f":"$$(A \\cup B)^c = A^c \\cap B^c$$","e":"De Morgan for sets — the set twin of the logic law: outside (A or B) means outside A AND outside B. Its mirror \\( (A \\cap B)^c = A^c \\cup B^c \\) holds too; both are provable by Venn shading or element chasing."},{"f":"$$|\\mathcal{P}(A)| = 2^n \\text{ for } |A| = n$$","e":"The power set (all subsets) of an n-element set has \\( 2^n \\) members: each element is independently IN or OUT. \\( \\{a, b, c\\} \\) has \\( 2^3 = 8 \\) subsets — the same \\( 2^n \\) as truth-table rows, for the same reason."}],"params":[["\\(\\in\\)","membership: “is an element of” — the atomic set claim"],["\\(\\subseteq\\)","subset: every element of the left set is in the right set"],["\\(A \\cup B\\)","union: elements in A or B (or both) — the widening operation"],["\\(A \\cap B\\)","intersection: elements in both — the narrowing operation"],["\\(A^c\\)","complement: everything in the universe \\(U\\) outside A — defined only relative to \\(U\\)"]],"examples":[{"q":"With \\( A = \\{1, 2, 3\\} \\) and \\( B = \\{3, 4\\} \\): find \\( A \\cup B \\), \\( A \\cap B \\), \\( A - B \\).","a":"\\( A \\cup B = \\{1, 2, 3, 4\\} \\) (size 4), \\( A \\cap B = \\{3\\} \\), \\( A - B = \\{1, 2\\} \\). Check the count rule: \\( 3 + 2 - 1 = 4 \\) ✓."},{"q":"60 students take math, 45 take physics, 20 take both. How many take at least one?","a":"\\( 60 + 45 - 20 = 85 \\). Subtracting the 20 removes the double count from the overlap. Without it you would wrongly report 105 in a class of, say, 100."},{"q":"How many subsets does \\( \\{a, b, c\\} \\) have, and which contain a?","a":"\\( 2^3 = 8 \\) subsets in total. Those containing a: choose freely for b and c — \\( 2^2 = 4 \\) of them: \\( \\{a\\} \\), \\( \\{a,b\\} \\), \\( \\{a,c\\} \\), \\( \\{a,b,c\\} \\)."},{"q":"Using \\( U = \\{1, ..., 8\\} \\), \\( A = \\{1, 2, 3\\} \\): what is \\( A^c \\) and \\( (A \\cup B)^c \\) for \\( B = \\{3, 4\\} \\)?","a":"\\( A^c = \\{4, 5, 6, 7, 8\\} \\). \\( A \\cup B = \\{1, 2, 3, 4\\} \\), so \\( (A \\cup B)^c = \\{5, 6, 7, 8\\} \\) — which indeed equals \\( A^c \\cap B^c = \\{4,...,8\\} \\cap \\{1,2,5,6,7,8\\} = \\{5,6,7,8\\} \\): De Morgan verified on real sets."}],"mistakes":[{"w":"Counting a union as \\( |A| + |B| \\) while ignoring the overlap.","r":"Members of \\( A \\cap B \\) land on both lists and get counted twice. Inclusion-exclusion subtracts them exactly once. Always ask: is there an overlap?"},{"w":"Treating sets as ordered lists.","r":"\\( \\{1, 2, 3\\} = \\{3, 1, 2\\} \\) and \\( \\{1, 1, 2\\} = \\{1, 2\\} \\). Repetition and order carry no information; when order matters, use sequences or the Cartesian product lesson."},{"w":"Confusing membership \\( \\in \\) with subset \\( \\subseteq \\).","r":"3 is an ELEMENT of \\( \\{1, 2, 3\\} \\); \\( \\{3\\} \\) is a SUBSET of it. The element-vs-singleton-set distinction matters in nested structures — \\( \\{3\\} \\notin \\{1,2,3\\} \\) but \\( \\{3\\} \\subseteq \\{1,2,3\\} \\)."}],"edge":["The empty set \\( \\emptyset \\) is a subset of EVERY set (vacuously: it has no element to violate the condition) and has \\( 2^0 = 1 \\) subset: itself.","Complement is relative: \\( A^c \\) changes when the universe \\(U\\) changes. Always declare \\(U\\) before complementing — the classic source of silent errors."],"related":["t08/cartesian-products","t08/counting-principles","t08/relations-and-equivalence-relations","t08/logical-equivalence"],"checklist":["I can compute union, intersection, difference and complement of small explicit sets.","I can apply inclusion-exclusion \\( |A| + |B| - |A \\cap B| \\) and say why the overlap is subtracted.","I can state De Morgan's laws for sets and check one on an example.","I can explain why an n-element set has \\( 2^n \\) subsets.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( |A| = 60 \\), \\( |B| = 45 \\), \\( |A \\cap B| = 20 \\). What is \\( |A \\cup B| \\)?","a":85,"tol":0.01,"s":"\\( 60 + 45 - 20 = 85 \\) — inclusion-exclusion subtracts the double-counted overlap."},{"t":"mcq","q":"For \\( A = \\{1, 2, 3\\} \\), \\( B = \\{3, 4\\} \\), the intersection \\( A \\cap B \\) is:","o":["\\( \\{3\\} \\)","\\( \\{1, 2, 3, 4\\} \\)","\\( \\{1, 2\\} \\)","\\( \\emptyset \\)"],"c":0,"s":"Only 3 sits in both sets. Option 2 is the union; option 3 is \\( A - B \\)."},{"t":"num","q":"How many subsets does a 3-element set have?","a":8,"tol":0.01,"s":"\\( 2^3 = 8 \\): each element is independently in or out."},{"t":"mcq","q":"By De Morgan for sets, \\( (A \\cup B)^c \\) equals:","o":["\\( A^c \\cap B^c \\)","\\( A^c \\cup B^c \\)","\\( A - B \\)","\\( B - A \\)"],"c":0,"s":"Outside the union = outside A AND outside B. The complement flips union to intersection, mirroring the logic law."}],"viz":"mv-t08-venn","viz_params":{},"prev":{"title":"Predicates and Quantifiers","file":"predicates-and-quantifiers.html"},"next":{"title":"Cartesian Products","file":"cartesian-products.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

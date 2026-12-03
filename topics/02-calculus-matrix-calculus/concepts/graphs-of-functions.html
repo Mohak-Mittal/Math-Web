@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphs of Functions — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t02/graphs-of-functions","topicId":"t02","topicShort":"Calculus","topicTitle":"Calculus and Matrix Calculus","title":"Graphs of Functions","summary":"Drawing the input–output relationship as a curve — the visual diagnostic tool for every function you'll meet.","n":3,"total":25,"minutes":16,"definition":"The <strong>graph<\/strong> of \\(f\\) is the set of all points \\( (x, f(x)) \\) drawn in the plane — one point per input, forming a curve. The horizontal axis carries inputs, the vertical axis outputs. Reading graphs fluently — slopes, crossings, peaks, asymptotes — turns calculus from symbol-pushing into geometry you can see.","analogy":"A heart-rate monitor: time flows left to right, and the trace's height is your heart rate. Peaks, dips and steepness of the trace ARE the function's story — no formula needed to see a spike.","why":"Graphs make function behavior visible at a glance: where it rises or falls (sign of derivative), where it bottoms out (minima — what optimization hunts for), how fast it climbs (steepness), and where it explodes (instability). In ML, loss curves, activation shapes and distributions are all read as graphs.","when":"Used to diagnose training (loss curves), choose activations (ReLU vs sigmoid shapes), understand distributions (bell curves), and debug numerics (spotting discontinuities and asymptotes before they crash a computation).","applications":["Loss curves during training: shape reveals learning-rate problems","Activation functions: their graph shapes decide gradient flow","Data distributions: histograms and density curves guide modeling choices","Optimization landscapes: peaks and valleys of the loss surface"],"how":["Plot sample points: compute \\(f(x)\\) for several \\(x\\) and mark \\( (x, f(x)) \\) — the interactive widget does this continuously.","Read the intercepts: where the curve crosses the axes (\\(f(x)=0\\) roots; \\(f(0)\\) the y-intercept).","Track the slope visually: steep uphill = large positive derivative; flat = derivative near zero — the geometric meaning of differentiation.","Identify special features: peaks/valleys (extrema), symmetry, gaps (domain holes), and asymptotes (lines the curve approaches forever).","Compare shapes to the classic families: line, parabola, S-curve (sigmoid), exponential, bell curve — recognizing families speeds up everything."],"math":[{"f":"$$\\text{graph of } f = \\{(x, f(x)) : x \\in \\text{domain}\\}$$","e":"The graph is the complete input–output pair list drawn as points. The vertical line test: any vertical line crosses a function's graph at most once — one input can't have two outputs."},{"f":"$$\\text{slope of secant} = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}$$","e":"The steepness between two plotted points is a rise-over-run ratio — visually the slant of the chord. As the two points merge, this secant slope becomes the derivative: slope-reading on a graph IS differentiation."}],"params":[["\\(x\\)-axis","carries inputs (domain); left–right movement"],["\\(y\\)-axis","carries outputs (range); up–down movement"],["intercept","points where the curve crosses an axis: roots \\((y=0)\\) and \\(f(0)\\)"],["peak / valley","local max/min — where slope changes sign; optimization targets"],["asymptote","a line the curve approaches but never touches (e.g. \\(y=0\\) for \\(e^{-x}\\))"]],"examples":[{"q":"Sketch \\(f(x) = x^2 - 4\\) mentally: where does it cross the x-axis and what's its minimum?","a":"Roots: \\(x^2 - 4 = 0 \\Rightarrow x = \\pm 2\\). Minimum at \\(x = 0\\) where \\(f(0) = -4\\). The parabola opens upward (positive \\(x^2\\) coefficient) — a valley shape, exactly what gradient descent descends into."},{"q":"What does a very steep segment on a graph tell you about the derivative there?","a":"Steep = large \\( |f'(x)| \\): rapid change. Uphill steep ⇒ big positive derivative; downhill steep ⇒ big negative. In training, steep loss regions cause large gradient steps — the reason learning rates must shrink on steep terrain."},{"q":"The graph of \\(f(x) = 1/x\\) has two branches. What feature separates them?","a":"The vertical asymptote at \\(x = 0\\): the domain excludes 0, and the curve shoots to \\(\\pm\\infty\\) approaching it. Graphs expose domain gaps instantly — the visual version of the previous lesson."},{"q":"Why do ML practitioners stare at loss curves?","a":"The curve's shape diagnoses training: healthy = smooth descent flattening out; spikes = learning rate too high; plateau = stuck or converged; rising = divergence. The graph is the training's EKG."}],"mistakes":[{"w":"Connecting plotted points with straight lines and believing the function is linear between them.","r":"The graph is the curve through ALL points, not a polyline through samples. Sample more points near interesting features (or use the widget's continuous plotting)."},{"w":"Reading the vertical axis value at a gap or asymptote as a real output.","r":"Where the domain has holes, the graph has none of the curve — approaching infinity is not “reaching” a value. Asymptotes describe limits, not outputs."}],"edge":["Some valid functions can't be drawn in one stroke (floor function — steps) and some wild ones can't be drawn at all (Dirichlet function) — plotting always samples, never proves.","Log-scale plots distort straight-line intuition: exponential growth looks linear on a log plot — always check the axis scale before judging slope."],"related":["t02/functions-domain-and-range","t02/limits-and-continuity","t02/derivatives","t05/data-visualization"],"checklist":["I can sketch a function from its rule by plotting a few points.","I can identify roots, intercepts, peaks and asymptotes on a graph.","I can connect visual steepness to the derivative.","I can recognize the classic function families by shape.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"mcq","q":"A valley-shaped (U) graph with minimum at \\\\(x = 0\\\\) suggests the function is:","o":["A upward parabola like \\(x^2\\)","A line with negative slope","A sigmoid","A vertical asymptote"],"c":0,"s":"U-shape with a single minimum is the parabola signature — and the classic bowl that gradient descent descends."},{"t":"num","q":"\\\\(f(x) = x^2 - 9\\\\) crosses the x-axis at positive \\\\(x = \\) ?","a":3,"tol":0.01,"s":"\\\\(x^2 = 9 \\Rightarrow x = \\pm 3\\\\); the positive crossing is 3."},{"t":"mcq","q":"A near-flat segment of a loss curve means the derivative there is:","o":["Close to zero","Very large negative","Undefined","Exactly 1"],"c":0,"s":"Flatness = slope ≈ 0. In optimization, flat regions are minima candidates (or plateaus)."},{"t":"mcq","q":"A vertical asymptote on a function's graph indicates:","o":["A domain hole where the function blows up","A maximum","The y-intercept","A periodic repeat"],"c":0,"s":"The function is undefined there and outputs grow without bound — a visible domain boundary."}],"viz":"mv-function-grapher","viz_params":{},"prev":{"title":"Functions, Domain and Range","file":"functions-domain-and-range.html"},"next":{"title":"Limits and Continuity","file":"limits-and-continuity.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/functions.js?v=2"></script>
+<script src="../visualizations/derivatives.js?v=2"></script>
+<script src="../visualizations/multivar.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertices and Edges — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/vertices-and-edges","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Vertices and Edges","summary":"The vocabulary lesson: degree counts an edge's endpoints at a vertex, adjacency means sharing an edge, and the handshaking lemma \\( \\sum \\text{deg} = 2|E| \\) ties it all together.","n":21,"total":33,"minutes":18,"definition":"A <strong>vertex<\/strong> (plural: vertices) is a dot; an <strong>edge<\/strong> is a line joining two vertices. Two vertices are <strong>adjacent<\/strong> when an edge joins them; a vertex's <strong>degree<\/strong> \\( \\text{deg}(v) \\) counts the edges touching it (an isolated vertex has degree 0). The <strong>handshaking lemma<\/strong> is the master identity: \\( \\sum_{v \\in V} \\text{deg}(v) = 2|E| \\) — every edge has exactly two ends, so counting degrees counts each edge twice. Corollary: the number of odd-degree vertices is always EVEN. In a simple graph on n vertices, \\( \\text{deg}(v) \\le n - 1 \\).","analogy":"A party. Each guest's degree is the number of people they shook hands with. Ask everyone their count and add it up: every handshake got reported twice (once by each participant) — so the total is exactly twice the number of handshakes. And the guests who shook an ODD number of hands must be an even crowd, or the total could not be even.","why":"Degree is the atom of graph structure: it decides Euler tours (next lessons), bounds algorithm work (a vertex of degree d costs d operations when visited), and powers the web's PageRank (links in = in-degree). The handshaking lemma is the most-used identity in graph theory — half the “prove that” exercises in any course fall to it in one line.","when":"Used every time a graph is touched: verifying a drawn graph's counts, designing networks (degree = number of cables per node), analyzing sparse data structures, and as the base case for deeper theorems (Euler, Ramsey, degree sequences).","applications":["Network capacity: a node's degree is its port count — the physical cabling limit","PageRank: in-degree is raw link popularity before weighting","Graph algorithms: work per vertex scales with its degree (adjacency-list iteration)","Chemistry: molecular graphs — carbon's degree 4 encodes valence"],"how":["List the edges; for each vertex, count how many edges touch it — that is its degree.","Sum all degrees and divide by 2: that MUST equal the edge count (handshaking check).","Count the odd-degree vertices — it must be an even number; if not, recount.","Bound-check: in a simple graph on n vertices every degree is at most \\( n - 1 \\); degree n means a loop or multi-edge snuck in.","Use the lemma backwards: given degrees \\( (3, 2, 2, 1) \\), sum 8 → exactly 4 edges."],"math":[{"f":"$$\\sum_{v \\in V} \\text{deg}(v) = 2|E|$$","e":"The handshaking lemma. Triangle: degrees \\( (2, 2, 2) \\), sum 6 = \\( 2 \\times 3 \\) edges ✓. One-line proof: each edge contributes exactly two endpoints to the degree sum."},{"f":"$$\\text{the number of odd-degree vertices is even}$$","e":"Corollary: \\( \\sum \\text{deg} = 2|E| \\) is even, and the even-degree vertices contribute even amounts, so the odd-degree total must be even — forcing an even COUNT of them. Degrees \\( (3, 3, 3, 5) \\): four odd vertices ✓ (Königsberg). Degrees \\( (3, 2, 2) \\): impossible — one odd vertex cannot exist."},{"f":"$$\\text{deg}(v) \\le n - 1 \\text{ in a simple graph}$$","e":"A vertex can join at most the other \\( n - 1 \\) vertices (no self-loops, no doubles). Degree 5 in a 6-vertex graph means connected to everyone; claiming degree 6 exposes a modeling error."}],"params":[["\\(\\text{deg}(v)\\)","degree: the number of edge-ends at v — how many connections v has"],["adjacent","two vertices joined by an edge — the basic “next to” relation"],["isolated vertex","degree 0 — in the graph but touching nothing"],["handshaking lemma","\\( \\sum \\text{deg}(v) = 2|E| \\): degrees always sum to twice the edges"],["degree sequence","the degrees listed in order, e.g. \\( (3, 2, 2, 1) \\) — sums must be even"]],"examples":[{"q":"A graph has degrees \\( (3, 2, 2, 1) \\). How many edges?","a":"Sum \\( 3 + 2 + 2 + 1 = 8 \\), so \\( |E| = 8 / 2 = 4 \\). Two odd degrees (3 and 1) — even count ✓, a legal degree sequence."},{"q":"Can a simple graph on 5 vertices have degrees \\( (4, 4, 4, 4, 4) \\)? And \\( (4, 4, 4, 4, 3) \\)?","a":"\\( (4,4,4,4,4) \\): yes — that is \\( K_5 \\), everyone joined to everyone (sum 20, \\( |E| = 10 \\) = cap ✓). \\( (4,4,4,4,3) \\): sum 19 is ODD — violates \\( 2|E| \\); impossible, no graph exists."},{"q":"A graph has 6 edges. What is the total degree? What if one vertex is isolated?","a":"\\( 2 \\times 6 = 12 \\) regardless — isolated vertices add 0 to the sum but still count in \\(n\\). The lemma counts edges, not vertices."},{"q":"In a simple graph on 6 vertices, a vertex claims degree 6. What went wrong?","a":"Impossible: a vertex connects to at most the other 5 (\\( n - 1 = 5 \\)). Degree 6 needs a loop or a double edge — either the graph is not simple or the count is wrong."}],"mistakes":[{"w":"Counting each edge once in the degree sum.","r":"Degrees count ENDPOINTS: edge A-B adds 1 to A AND 1 to B. Summing degrees therefore totals \\( 2|E| \\), not \\( |E| \\) — the division by 2 in \\( \\frac{\\sum \\text{deg}}{2} \\) is the whole lemma."},{"w":"Forgetting a loop adds 2 to the degree.","r":"A loop touches its vertex at both ends: degree +2, not +1. In simple-graph settings loops are banned — but in multigraph models (Königsberg!) they matter."},{"w":"Accepting any degree list as a real graph.","r":"Two checks first: the sum must be even, and (for simple graphs) each degree \\( \\le n - 1 \\). Degrees \\( (3, 2, 2) \\) fail the parity check; \\( (5, 1, 1, 1) \\) on 4 vertices fails the cap check."}],"edge":["Degree sequences have a full characterization (Erdos-Gallai / Havel-Hakimi) — deciding “does this sequence build a simple graph?” is a solvable puzzle with a greedy algorithm.","The handshaking lemma generalizes to directed graphs: total in-degree = total out-degree = number of arcs — every arrow has one tail and one head."],"related":["t08/introduction-to-graph-theory","t08/adjacency-matrices-and-lists","t08/degree-paths-and-cycles","t08/connected-graphs"],"checklist":["I can compute degrees from an edge list and verify \\( \\sum \\text{deg} = 2|E| \\).","I can use the lemma backwards: degrees to edge count.","I can explain why the count of odd-degree vertices must be even.","I can apply the \\( n - 1 \\) degree cap to reject impossible degree sequences.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"A graph has 6 edges. What is the sum of all vertex degrees?","a":12,"tol":0.01,"s":"\\( \\sum \\text{deg} = 2|E| = 12 \\) — every edge counted at both ends."},{"t":"mcq","q":"The degree sequence \\( (4, 4, 4, 4, 3) \\) is:","o":["Impossible — the sum 19 is odd","Possible — it is K5","Possible — a tree","Impossible — degrees too high"],"c":0,"s":"Degrees must sum to \\( 2|E| \\), an even number. 19 is odd: no graph, simple or otherwise, can have this sequence."},{"t":"mcq","q":"In a SIMPLE graph on 6 vertices, the maximum possible degree of one vertex is:","o":["5","6","12","15"],"c":0,"s":"A vertex joins at most the other \\( n - 1 = 5 \\) vertices — no self-loops allowed in simple graphs."},{"t":"mcq","q":"An isolated vertex has degree:","o":["0","1","\\( n - 1 \\)","Undefined"],"c":0,"s":"No edges touch it. It still counts as a vertex of the graph — and contributes nothing to \\( \\sum \\text{deg} \\)."}],"viz":"mv-t08-graph-basics","viz_params":{},"prev":{"title":"Introduction to Graph Theory","file":"introduction-to-graph-theory.html"},"next":{"title":"Directed and Undirected Graphs","file":"directed-and-undirected-graphs.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

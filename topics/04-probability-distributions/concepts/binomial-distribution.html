@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binomial Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/binomial-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Binomial Distribution","summary":"Count successes over n independent trials: the binomial gives the odds of exactly k hits, with mean np and spread np(1−p).","n":4,"total":25,"minutes":22,"definition":"A <strong>Binomial(n, p)<\/strong> variable counts successes in \\( n \\) independent Bernoulli trials, each succeeding with probability \\( p \\). Its PMF is \\( P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k} \\): \\( \\binom{n}{k} \\) counts which of the trials hit, \\( p^k \\) scores the successes, \\( (1-p)^{n-k} \\) scores the misses. Mean \\( np \\), variance \\( np(1-p) \\), support \\( k = 0, 1, ..., n \\). The CDF is the running sum of PMF values up to \\( k \\).","analogy":"A basketball player shoots 10 free throws, each landing with probability 0.7. Nobody cares about a single shot — the season story is the count: most likely 7 land, sometimes 5, almost never 0. Each specific sequence like hit-hit-miss-... has its own tiny probability, but there are many ways to reach a given total, and \\( \\binom{n}{k} \\) counts them. The distribution is that counting arithmetic made visual.","why":"The binomial is the workhorse of yes/no data at scale: A/B tests (conversions out of n visitors), quality control (defects out of n items), ensemble voting (correct models out of n). It is also the crossroads of the two most important limits in statistics: for large n the CLT reshapes it into a normal curve, and for tiny p it dissolves into the Poisson — every rare-event argument starts here.","when":"A fixed number \\( n \\) of independent yes/no trials with the same \\( p \\) throughout. If trials are dependent (sampling without replacement), switch to the hypergeometric; if \\( p \\) itself varies, no single binomial fits.","applications":["A/B testing: how many of n visitors convert under each variant","Quality control: defective units in a batch of n items","Ensemble learning: how many of n classifiers vote correctly","Genetics: how many of n offspring carry a trait"],"how":["Confirm the setup: fixed \\( n \\), independent trials, constant \\( p \\) — otherwise consider hypergeometric or a mixture.","For each \\( k \\), count the orderings: \\( \\binom{n}{k} = \\frac{n!}{k!(n-k)!} \\) ways to place the successes.","Multiply chances: \\( p^k \\) for the successes and \\( (1-p)^{n-k} \\) for the misses — each ordering is equally probable.","Summarize without tables: mean \\( np \\), variance \\( np(1-p) \\), \\( \\sigma = \\sqrt{np(1-p)} \\).","Approximate when convenient: \\( p \\) moderate and \\( np(1-p) \\gtrsim 5 \\) → Normal\\((np, np(1-p))\\); \\( n \\) huge and \\( p \\) tiny → Poisson\\((np)\\)."],"math":[{"f":"$$P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}, \\; k = 0, 1, ..., n$$","e":"The PMF as a three-part story: how many orderings (\\( \\binom{n}{k} \\)), how much each ordering weighs (\\( p^k (1-p)^{n-k} \\)), and the full support. As a check, summing over all \\( k \\) gives 1 — the binomial theorem in disguise."},{"f":"$$\\mathbb{E}[X] = np, \\;\\; \\text{Var}(X) = np(1 - p)$$","e":"A binomial is \\( n \\) independent Bernoulli(p) variables added together: means add (\\( np \\)) and variances add (\\( np(1-p) \\)) — independence is what lets the \\( p(1-p) \\) atom simply repeat \\( n \\) times."},{"f":"$$\\text{Binomial}(n, p) \\; \\to \\; \\text{Poisson}(\\lambda = np) \\; \\text{as} \\; n \\to \\infty, \\; p \\to 0$$","e":"The law of rare events: many trials, each with a tiny chance, produce Poisson counts. For \\( n = 1000 \\), \\( p = 0.003 \\) (\\( \\lambda = 3 \\)): binomial \\( P(X = 0) = 0.997^{1000} \\approx 0.0497 \\) versus Poisson \\( e^{-3} \\approx 0.0498 \\) — nearly identical."}],"params":[["\\( n \\)","number of trials — stretches the hump rightward and sharpens it"],["\\( p \\)","success probability — slides the hump toward \\( np \\)"],["\\( np \\)","mean: the expected count of successes"],["\\( np(1-p) \\)","variance: shrinks to zero as \\( p \\) hits 0 or 1"],["\\( \\binom{n}{k} \\)","combinatorial weight — how many routes lead to each count"]],"examples":[{"q":"\\( X \\sim \\text{Binomial}(10, 0.5) \\): what is \\( P(X = 5) \\)?","a":"\\( \\binom{10}{5} 0.5^{10} = 252/1024 \\approx 0.246 \\) — the peak of the symmetric hump. The most likely outcome still happens barely a quarter of the time."},{"q":"\\( X \\sim \\text{Binomial}(10, 0.3) \\): mean, variance, standard deviation?","a":"Mean \\( 3 \\), variance \\( 10 \\times 0.3 \\times 0.7 = 2.1 \\), \\( \\sigma \\approx 1.45 \\). The hump centers at 3 with typical wiggle about 1.45."},{"q":"A batch of 100 items has independent defect chance 0.02. Probability of at least one defect?","a":"Work the complement with the Poisson view (\\( \\lambda = 2 \\)): \\( P(X = 0) \\approx e^{-2} \\approx 0.135 \\), so \\( P(X \\ge 1) \\approx 0.865 \\) — near-certain."},{"q":"\\( X \\sim \\text{Binomial}(5, 0.1) \\): what is \\( P(X = 0) \\)?","a":"\\( 0.9^5 \\approx 0.590 \\). With few trials and small \\( p \\), “nothing happens” is the single most likely outcome."}],"mistakes":[{"w":"Using the binomial when trials are dependent.","r":"Drawing without replacement (cards, batches) makes probabilities drift — use the hypergeometric. The binomial assumes each trial forgets the previous ones."},{"w":"Adding probabilities for “at least one” as \\( P(1) + P(2) + ... \\).","r":"Use the complement: \\( P(X \\ge 1) = 1 - P(X = 0) \\). One subtraction replaces a long sum and never misses a term."},{"w":"Treating \\( n \\) as the number of successes.","r":"\\( n \\) is the number of TRIALS; the count \\( k \\) ranges from 0 to \\( n \\). \\( P(X = n) = p^n \\) is usually tiny."}],"edge":["\\( p = 0.5 \\) makes the PMF perfectly symmetric about \\( n/2 \\); any other \\( p \\) leans it left or right.","For large \\( n \\), \\( \\binom{n}{k} \\) overflows naive floating-point computation — compute probabilities via log-factorials (or rely on the normal/Poisson approximations)."],"related":["t04/bernoulli-distribution","t04/poisson-distribution","t03/central-limit-theorem","t04/hypergeometric-distribution"],"checklist":["I can build \\( P(X = k) \\) from \\( \\binom{n}{k} \\), \\( p^k \\), and \\( (1-p)^{n-k} \\).","I can state mean and variance and derive them from n Bernoulli atoms.","I can choose between the normal and Poisson approximations.","I can compute “at least one” probabilities via complements.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( X \\sim \\text{Binomial}(10, 0.3) \\). \\( \\mathbb{E}[X] = \\) ?","a":3,"tol":0.01,"s":"\\( np = 10 \\times 0.3 = 3 \\)."},{"t":"num","q":"\\( X \\sim \\text{Binomial}(5, 0.1) \\). \\( P(X = 0) = \\) ? (round to 3 decimals)","a":0.59,"tol":0.02,"s":"\\( 0.9^5 \\approx 0.59049 \\) — all five trials miss."},{"t":"mcq","q":"When is Poisson(np) a good stand-in for Binomial(n, p)?","o":["n large and p small","p near 0.5","n very small","Always, for any n and p"],"c":0,"s":"The law of rare events: many independent chances, each tiny, with \\( np \\) of moderate size."},{"t":"mcq","q":"In Binomial(10, 0.5), which outcome is most likely?","o":["X = 0","X = 5","X = 10","All equally likely"],"c":1,"s":"The symmetric hump peaks at the center: \\( \\binom{10}{5} \\) orderings — the most of any count."}],"viz":"mv-bernoulli-binomial","viz_params":{},"prev":{"title":"Bernoulli Distribution","file":"bernoulli-distribution.html"},"next":{"title":"Geometric Distribution","file":"geometric-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

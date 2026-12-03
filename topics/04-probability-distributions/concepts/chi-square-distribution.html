@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi-Square Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/chi-square-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Chi-Square Distribution","summary":"Squares of standard normals pile up: \\( \\chi^2_\\nu \\) with mean \\( \\nu \\) and variance \\( 2\\nu \\) — the engine of goodness-of-fit and variance tests.","n":15,"total":25,"minutes":18,"definition":"If \\( Z_1, ..., Z_\\nu \\) are independent standard normals, their squared sum \\( \\chi^2_\\nu = Z_1^2 + ... + Z_\\nu^2 \\) follows the <strong>chi-square distribution with \\( \\nu \\) degrees of freedom<\/strong>. Mean \\( \\nu \\), variance \\( 2\\nu \\); it is Gamma\\((\\nu/2, 2)\\) on the support \\( x > 0 \\), right-skewed — nearly bell by \\( \\nu \\approx 30 \\). Squaring erases signs, so chi-square measures the MAGNITUDE of deviations, not their direction.","analogy":"A dartboard audit: record each dart's squared distance from the bullseye — missing left or right counts equally, so the sign is thrown away. One dart gives a steep J-shaped curve of squared distances; thirty darts round it into a bell near \\( \\nu \\). The total squared miss is the chi-square statistic, and “large” totals indict the model.","why":"Chi-square is the machinery behind: goodness-of-fit tests (do observed counts match a model?), independence tests on contingency tables (is feature A related to label B?), confidence intervals for a normal variance, and the distribution of Mahalanobis distances for multivariate outlier detection. Every introductory statistics course runs on it, and its gamma identity (\\( \\nu/2, 2 \\)) ties it back to the exponential world.","when":"Testing categorical fit or independence; describing the distribution of squared deviations; testing a variance against a claimed value; thresholding multivariate distances.","applications":["Goodness-of-fit tests: observed versus expected category counts","Feature-vs-label independence tests on contingency tables","Confidence intervals for a normal population variance","Mahalanobis distance thresholds for multivariate anomaly detection"],"how":["Count the degrees of freedom \\( \\nu \\): categories minus constraints (\\( k - 1 \\) for a fitted PMF), \\( n - 1 \\) for a sample variance, or the rank of a covariance matrix.","Build the statistic: sum of squared, standardized deviations — \\( \\sum \\frac{(O - E)^2}{E} \\) for counts.","Compare against \\( \\chi^2_\\nu \\): big right-tail values mean the data disagrees with the model.","Sanity-check with the moments: mean \\( \\nu \\), variance \\( 2\\nu \\) — a statistic far above \\( \\nu \\) is already suspicious.","Use the family tree: \\( \\chi^2_\\nu = \\) Gamma\\((\\nu/2, 2)\\); \\( \\chi^2_1 = Z^2 \\); independent chi-squares add their df."],"math":[{"f":"$$\\chi^2_\\nu = Z_1^2 + Z_2^2 + ... + Z_\\nu^2, \\; Z_i \\sim N(0, 1) \\; \\text{independent}$$","e":"The construction itself: \\( \\nu \\) squared standard normals, summed. This is WHY df is the only parameter — it literally counts how many squares went in."},{"f":"$$\\mathbb{E}[\\chi^2_\\nu] = \\nu, \\;\\; \\text{Var}(\\chi^2_\\nu) = 2\\nu$$","e":"Each \\( Z^2 \\) has mean 1 and variance 2 (a fact worth memorizing), so \\( \\nu \\) of them add to \\( \\nu \\) and \\( 2\\nu \\). The relative spread \\( \\sqrt{2/\\nu} \\) shrinks as df grows — the CLT taming the skew."},{"f":"$$\\chi^2_\\nu = \\text{Gamma}\\left(\\frac{\\nu}{2}, \\; 2\\right)$$","e":"The gamma identity: mean \\( k\\theta = \\nu \\), variance \\( k\\theta^2 = 2\\nu \\) confirm it. One more member absorbed into the gamma hub — and the bridge to exponential-style calculations."}],"params":[["\\( \\nu \\)","degrees of freedom — the only dial; slides the hump right and tames the skew"],["\\( Z^2 \\)","the brick: one squared standard normal is \\( \\chi^2_1 \\)"],["\\( \\nu \\)","mean: the expected total of squared deviations"],["\\( 2\\nu \\)","variance"],["\\( x > 0 \\)","support: squares are never negative"]],"examples":[{"q":"\\( \\chi^2_5 \\): mean and variance?","a":"Mean 5, variance 10 — the moments read straight off \\( \\nu \\) and \\( 2\\nu \\)."},{"q":"\\( \\chi^2_1 \\): what is it, and what is \\( P(\\chi^2_1 > 3.84) \\)?","a":"\\( Z^2 \\). Since \\( Z^2 > 3.84 \\) means \\( |Z| > 1.96 \\), the probability is 0.05 — the connection to two-sided z-tests."},{"q":"A sample of \\( n = 25 \\) normal observations: distribution of \\( (n-1)s^2/\\sigma^2 \\)?","a":"\\( \\chi^2_{24} \\) — each estimated parameter (here the mean) costs one degree of freedom."},{"q":"How does the shape change from \\( \\nu = 1 \\) to \\( \\nu = 30 \\)?","a":"From a steep, heavily right-skewed J to a nearly symmetric bell centered at 30 — more squares, more averaging, less skew."}],"mistakes":[{"w":"Using chi-square on signed deviations.","r":"Squaring erases direction: chi-square sees only magnitude. Directional questions belong to z or t."},{"w":"Setting \\( \\nu \\) equal to the sample size automatically.","r":"\\( \\nu \\) is degrees of FREEDOM: subtract one for each estimated parameter (\\( k - 1 \\) categories after fitting probabilities, \\( n - 1 \\) for variances)."},{"w":"Expecting a symmetric shape.","r":"Chi-square is right-skewed for small \\( \\nu \\); only large df approaches symmetry."}],"edge":["SD grows like \\( \\sqrt{2\\nu} \\) while the mean grows like \\( \\nu \\): relative spread \\( \\propto 1/\\sqrt{\\nu} \\) — the same taming the CLT gives every sum.","Sums of independent chi-squares are chi-square with added df — the variance-decomposition principle that powers ANOVA partitions."],"related":["t04/normal-and-standard-normal-distribution","t04/gamma-distribution","t04/f-distribution","t05/hypothesis-testing"],"checklist":["I can build \\( \\chi^2_\\nu \\) from squared standard normals.","I can state mean \\( \\nu \\) and variance \\( 2\\nu \\) and use them as sanity checks.","I can express \\( \\chi^2_\\nu \\) as a gamma and verify the moments.","I can count degrees of freedom for common statistics.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( \\chi^2_8 \\): \\( \\mathbb{E} = \\) ?","a":8,"tol":0.01,"s":"The mean equals the degrees of freedom."},{"t":"num","q":"\\( \\chi^2_8 \\): \\( \\text{Var} = \\) ?","a":16,"tol":0.01,"s":"\\( 2\\nu = 16 \\)."},{"t":"mcq","q":"A \\( \\chi^2_\\nu \\) variable is built from:","o":["A sum of standard normals","A sum of SQUARED standard normals","A product of exponentials","A ratio of uniforms"],"c":1,"s":"Squaring is the definition — and the reason the support starts at 0."},{"t":"mcq","q":"As \\( \\nu \\) grows, the chi-square density becomes:","o":["More skewed","Nearly symmetric and bell-like","Uniform","Bimodal"],"c":1,"s":"More squares average out; by ν ≈ 30 the curve looks close to normal."}],"viz":"mv-sampling-dist-gallery","viz_params":{},"prev":{"title":"Beta Distribution","file":"beta-distribution.html"},"next":{"title":"Student's t-Distribution","file":"students-t-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

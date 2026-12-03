@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Independence and Dependence — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t01/linear-independence-and-dependence","topicId":"t01","topicShort":"Linear Algebra","topicTitle":"Linear Algebra","title":"Linear Independence and Dependence","summary":"Do your vectors add genuinely new directions, or are some just combinations of the others? The foundation of dimension and basis.","n":9,"total":31,"minutes":24,"definition":"A set of vectors is <strong>linearly independent<\/strong> if none of them can be built from the others using addition and scalar multiplication — each one contributes a genuinely new direction. It is <strong>linearly dependent<\/strong> if at least one vector is a <strong>linear combination<\/strong> of the rest, i.e. the set carries redundant information.","analogy":"Packing for a trip: an umbrella, a raincoat, and a poncho are dependent — the poncho adds nothing the others don’t cover. A tent is independent — it covers something new. An efficient packer (and an efficient model) keeps only independent items.","why":"Redundant vectors waste memory and destabilize computation: duplicated or combined features make matrices singular, break inverses, and create multicollinearity in regression. Independence is the formal test for “does this new feature/direction add information?” — and the definition underlying dimension and basis.","when":"Checked before inverting matrices (nonzero determinant ⇔ columns independent), in feature selection (drop features that are combinations of others), in PCA (principal components are constructed to be independent), and anywhere you ask “how many real dimensions does my data have?”","applications":["Feature engineering: detect and remove redundant (collinear) features","PCA output: principal components are guaranteed linearly independent","Solving \\(A\\vec{x}=\\vec{0}\\): nontrivial solutions exist exactly when columns are dependent","3D graphics: an object’s orientation needs exactly 3 independent axes"],"how":["Write the dependency test: vectors \\(\\vec{v}_1,\\dots,\\vec{v}_k\\) are dependent iff there exist scalars \\(c_1,\\dots,c_k\\), NOT all zero, with \\(c_1\\vec{v}_1 + \\dots + c_k\\vec{v}_k = \\vec{0}\\).","Practical check for two vectors: dependent ⇔ one is a scalar multiple of the other (parallel). Independent ⇔ not parallel.","Practical check for three vectors in 3D: dependent ⇔ they lie in one plane (triple product zero).","Matrix check: put the vectors as columns of \\(A\\); if \\(\\det A \\neq 0\\) (square case), the columns are independent.","Interpret: independence = “maximum information per vector”; dependence = “some vector is predictable from the others”."],"math":[{"f":"$$c_1\\vec{v}_1 + c_2\\vec{v}_2 + \\cdots + c_k\\vec{v}_k = \\vec{0}$$","e":"The defining equation. If the ONLY solution is \\(c_1 = c_2 = \\dots = 0\\) (the trivial one), the vectors are <strong>independent<\/strong>. If any other solution exists — some nontrivial recipe for making zero — they are <strong>dependent<\/strong>, because you can rearrange it to express one vector through the others."},{"f":"$$\\vec{v}_2 = a\\,\\vec{v}_1 \\;\\;\\Rightarrow\\;\\; \\text{dependent}$$","e":"The 2-vector special case: dependence means parallelism. \\(\\vec{v}_2 = 2\\vec{v}_1\\) adds no new direction — the pair only spans a single line. E.g. [1, 2] and [2, 4] are dependent; [1, 2] and [2, 1] are independent."}],"params":[["\\(c_i\\)","the coefficients in the linear combination; the test is whether a NON-ZERO set exists"],["\\(\\vec{0}\\)","the zero vector — target of the dependency equation"],["trivial solution","all \\(c_i = 0\\): always exists; only non-trivial ones signal dependence"],["\\(\\det A\\)","determinant of the matrix formed by the vectors as columns; nonzero ⇔ independent (square case)"],["collinear / coplanar","geometric pictures of dependence: sharing one line / one plane"]],"examples":[{"q":"Are \\(\\vec{v}_1 = [1, 2]\\) and \\(\\vec{v}_2 = [2, 4]\\) independent?","a":"No: \\(\\vec{v}_2 = 2\\vec{v}_1\\) (each component doubled). Nontrivial relation: \\(2\\vec{v}_1 - \\vec{v}_2 = \\vec{0}\\). The pair is dependent — it spans only a line."},{"q":"Are \\(\\vec{v}_1 = [1, 0]\\), \\(\\vec{v}_2 = [0, 1]\\), \\(\\vec{v}_3 = [1, 1]\\) (all in \\(\\mathbb{R}^2\\)) independent?","a":"No — three vectors in 2D are ALWAYS dependent. Indeed \\(\\vec{v}_3 = \\vec{v}_1 + \\vec{v}_2\\). Rule: you can never have more independent vectors than the dimension of the space."},{"q":"Are \\(\\vec{u} = [1, 2, 1]\\) and \\(\\vec{w} = [2, 1, -1]\\) independent? And do \\(\\vec{u}, \\vec{w}, \\vec{u}+\\vec{w}\\) form an independent set?","a":"\\(\\vec{u}, \\vec{w}\\): not multiples of each other ⇒ independent (they span a plane). Adding \\(\\vec{u}+\\vec{w}\\): dependent, since \\(\\vec{u} + \\vec{w} - (\\vec{u}+\\vec{w}) = \\vec{0}\\) with coefficients (1, 1, −1)."},{"q":"In a house-price dataset, “area in m²” and “area in ft²” are two features. Independent?","a":"Perfectly dependent: ft² = 10.764 × m² — an exact scalar multiple. One must be dropped (multicollinearity), since the second column adds zero information, exactly like \\(\\vec{v}_2 = a\\vec{v}_1\\)."}],"mistakes":[{"w":"Concluding independence just because the vectors “look different”.","r":"Independence is precise: no nontrivial combination makes zero. Vectors can look very different yet be secretly dependent (e.g. [1,1] and [2,2] look similar, but [1,2,3], [2,4,6], [0,1,0] style traps need the test)."},{"w":"Including the zero vector in an independent set.","r":"Any set containing \\(\\vec{0}\\) is automatically dependent: \\(1\\cdot\\vec{0} = \\vec{0}\\) is already a nontrivial relation. The zero vector is pure redundancy."},{"w":"Believing more vectors always mean more dimensions.","r":"The number of INDEPENDENT vectors equals the true dimension of what they span; extra vectors beyond independence add nothing new."}],"edge":["In \\(\\mathbb{R}^n\\), any set of more than \\(n\\) vectors is automatically dependent — a hard ceiling.","Numerically, vectors that are *almost* dependent (nearly parallel columns) make determinants nearly zero and computations ill-conditioned — small noise, huge errors."],"related":["t01/scalar-multiplication","t01/basis-and-dimension","t01/determinants","t01/rank-of-a-matrix"],"checklist":["I can state the formal definition using the zero-combination test.","I can quickly check dependence for 2 vectors (parallelism) and use det for 3.","I know that >n vectors in R^n must be dependent.","I can connect dependence to redundant features in a dataset.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"mcq","q":"Vectors are linearly DEPENDENT if and only if:","o":["Some nontrivial combination of them equals the zero vector","Their dot products are all zero","They are all unit vectors","They all point in the same direction"],"c":0,"s":"Dependence ⇔ a nontrivial \\\\(c_1\\vec{v}_1+\\dots+c_k\\vec{v}_k=\\vec{0}\\\\) exists. (Perpendicular vectors are in fact maximally independent!)"},{"t":"mcq","q":"Which set is linearly independent?","o":["\\([1,0], [0,1]\\)","\\([2,4], [1,2]\\)","\\([1,1], [2,2], [3,3]\\)","\\([0,0], [1,0]\\)"],"c":0,"s":"The standard axes aren’t multiples of each other. The others: [2,4]=2·[1,2]; [3,3]=3·[1,1]; any set with \\\\(\\vec{0}\\\\) is dependent."},{"t":"num","q":"What is the maximum number of linearly independent vectors in \\\\(\\mathbb{R}^3\\\\)?","a":3,"tol":0.01,"s":"Independence is capped by the space’s dimension: at most 3 independent directions in 3D."},{"t":"mcq","q":"Two dataset features where one is exactly 5 times the other are:","o":["Linearly dependent — one should be removed","Perfectly independent features","Orthogonal features","A sign of a good model"],"c":0,"s":"An exact scalar multiple is textbook dependence (multicollinearity): the duplicate column contributes no new information and destabilizes some models."}],"viz":"mv-linear-combo-3d","viz_params":{},"prev":{"title":"Vector Projection","file":"vector-projection.html"},"next":{"title":"Basis and Dimension","file":"basis-and-dimension.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/vectors.js?v=2"></script>
+<script src="../visualizations/matrices.js?v=2"></script>
+<script src="../visualizations/transformations.js?v=2"></script>
+<script src="../visualizations/pca.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

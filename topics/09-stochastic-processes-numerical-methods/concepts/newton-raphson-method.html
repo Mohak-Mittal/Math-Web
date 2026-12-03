@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newton-Raphson Method — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t09/newton-raphson-method","topicId":"t09","topicShort":"Stochastic & Numerical","topicTitle":"Stochastic Processes and Numerical Methods","title":"Newton-Raphson Method","summary":"Follow the tangent downhill to the root: the fastest common root-finder, doubling your correct digits every step.","n":25,"total":40,"minutes":22,"definition":"The <strong>Newton-Raphson method<\/strong> solves \\( f(x) = 0 \\) by iterating \\( x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)} \\): at the current guess, draw the tangent line and jump to where it hits zero. Near a simple root the error roughly SQUARES each step (<strong>quadratic convergence<\/strong>) — correct digits double per iteration. The price: it needs \\( f' \\), a good starting guess, and offers no bracket guarantee — bad starts can diverge or cycle.","analogy":"Descending a dark valley to its river (the root): at your feet, feel the slope, and slide straight down the tangent until you would cross the water line. Land there, re-feel, slide again. On smooth ground you rocket down (digits double), but on cliffs or flats the tangent can fling you out of the valley entirely.","why":"Newton is the workhorse inside modern computation: every gradient-based optimizer (Topic 07) is Newton's idea applied to the gradient, every implicit ODE solver root-solves with Newton steps, and machine-learning libraries implement its variants everywhere. Its quadratic rate — a handful of steps to machine precision — is why we tolerate its fragility and build safeguards (bracketing, damping) around it.","when":"Used when \\( f' \\) is cheap and a decent initial guess exists: calibration, implied volatility, equilibrium solving, and as the inner solver of optimization and simulation codes. Avoid when \\( f' \\) is unavailable (use secant) or a guarantee is mandatory (use bisection).","applications":["Optimization: Newton steps on the gradient use curvature (the Hessian) for fast convergence","Implied volatility solvers in finance, with bisection as fallback","Implicit differential-equation solvers: Newton loop at every time step","Engineering equilibrium solving: structural and circuit analysis"],"how":["Start near the root: use a plot, a bracket midpoint, or domain knowledge for \\( x_0 \\).","Compute \\( f(x_n) \\) and \\( f'(x_n) \\) at the current point.","Step: \\( x_{n+1} = x_n - f(x_n)/f'(x_n) \\) — the tangent's zero.","Repeat until \\( |x_{n+1} - x_n| \\) (or \\( |f| \\)) is below tolerance — near the root this explodes to machine precision quickly.","Guard the method: check \\( |f'| \\) is not tiny (flat tangents), cap step sizes (damping), and keep a bracket to fall back to."],"math":[{"f":"$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$$","e":"The tangent-line update: \\( 0 \\approx f(x_n) + f'(x_n)(x_{n+1} - x_n) \\) solved for the next point. For \\( \\sqrt{2} \\) (\\( f = x^2 - 2 \\), \\( f' = 2x \\)) from \\( x_0 = 2 \\): \\( x_1 = 2 - 2/4 = 1.5 \\)."},{"f":"$$x_2 = 1.5 - \\frac{0.25}{3} = 1.4166667, \\quad x_3 = 1.4142157, \\quad x_4 = 1.4142136$$","e":"The famous digit-doubling run for \\( \\sqrt{2} \\): errors \\( 0.086 \\to 0.0025 \\to 2.1 \\times 10^{-6} \\to 4 \\times 10^{-13} \\). Each step squares the error — three steps after \\( x_1 \\) reach full machine precision."},{"f":"$$e_{n+1} \\approx \\frac{f''(x^*)}{2 f'(x^*)}\\, e_n^2$$","e":"The quadratic-convergence law: next error is proportional to the SQUARE of the last, with a constant set by curvature over slope. Consequences: multiple roots (\\( f' \\to 0 \\)) slow it to linear, and tiny \\( f' \\) amplifies every error — the method's two known weaknesses."}],"params":[["\\( x_{n+1} = x_n - f/f' \\)","the tangent-step update rule"],["\\( f'(x_n) \\)","the slope: the method's steering (and its weakness when near 0)"],["quadratic convergence","error squared per step; correct digits double"],["\\( x_0 \\)","the initial guess: must be in the basin of attraction"],["basin of attraction","the set of starts from which Newton converges to a given root"]],"examples":[{"q":"Two Newton steps for \\( \\sqrt{2} \\) from \\( x_0 = 2 \\)?","a":"\\( x_1 = 2 - (4-2)/(2 \\cdot 2) = 1.5 \\); \\( x_2 = 1.5 - 0.25/3 = 1.4166667 \\). Already within \\( 0.0025 \\) — bisection needs about 8 steps for that."},{"q":"Newton for \\( \\cos(x) = x \\) from \\( x_0 = 1 \\): first step?","a":"\\( f = \\cos x - x \\), \\( f' = -\\sin x - 1 \\): \\( f(1) = -0.4597 \\), \\( f'(1) = -1.8415 \\). \\( x_1 = 1 - (-0.4597)/(-1.8415) = 0.7504 \\); two more steps give \\( 0.7390851 \\) to 10 digits."},{"q":"Newton on \\( x^3 - x - 2 \\) from \\( x_0 = 1 \\): show the steps.","a":"\\( f(1) = -2 \\), \\( f'(1) = 2 \\): \\( x_1 = 2 \\). \\( f(2) = 4 \\), \\( f'(2) = 11 \\): \\( x_2 = 2 - 4/11 = 1.6364 \\). Then \\( 1.5304 \\), \\( 1.52144 \\) → root \\( 1.52138 \\): a wild first step, then rapid lock-on."},{"q":"Why can Newton diverge?","a":"The tangent extrapolates LINEARLY: if the function bends sharply away (large curvature, small slope), the step overshoots far from the root. Classic: \\( f(x) = x^{1/3} \\) — the update \\( x_{n+1} = -2 x_n \\) sends every start to infinity."}],"mistakes":[{"w":"Starting Newton from an arbitrary point.","r":"Convergence is LOCAL: outside the basin of attraction it diverges or lands on the wrong root. Always start from a plot, a bracket, or a coarse bisection run."},{"w":"Ignoring near-zero derivatives.","r":"\\( f'(x_n) \\approx 0 \\) makes the step enormous — the flat-tangent catastrophe. Guard with a step cap or fall back to bisection when \\( |f'| \\) is small."},{"w":"Expecting quadratic speed at multiple roots.","r":"At \\( f = (x-1)^2 \\) the slope vanishes AT the root, and convergence degrades to linear (error halves-ish per step). Multiplicity-aware variants (\\( f/f' \\) with an \\( m \\) factor) restore it."}],"edge":["Newton can CYCLE: \\( f(x) = x^3 - 2x + 2 \\) from \\( x_0 = 0 \\) oscillates 0 → 1 → 0 forever — the reason real codes interleave bisection steps.","In multiple dimensions Newton solves \\( H \\, s = -\\nabla f \\) each step (Hessian linear system) — powerful, but the Hessian is costly, which is why quasi-Newton (BFGS) approximates it from differences, echoing the secant idea."],"related":["t09/root-finding-methods","t09/secant-method","t09/fixed-point-iteration","t07/newtons-method"],"checklist":["I can derive the tangent update and apply it by hand.","I can trace Newton to machine precision on \\( x^2 - 2 \\).","I can state the quadratic error law \\( e_{n+1} \\approx C e_n^2 \\).","I can name the failure modes (bad start, flat slope, multiple roots) and safeguards.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Newton for \\( \\sqrt{2} \\) (\\( f = x^2 - 2 \\)) from \\( x_0 = 2 \\): \\( x_1 = \\) ?","a":1.5,"tol":0.01,"s":"\\( x_1 = 2 - 2/4 = 1.5 \\) — the tangent's zero."},{"t":"num","q":"Same run: \\( x_2 \\) (two steps) = ? (to 6 decimals)","a":1.416667,"tol":0.01,"s":"\\( x_2 = 1.5 - 0.25/3 = 1.416667 \\); error 0.0025, already beating 8 bisection steps."},{"t":"num","q":"Newton on \\( x^3 - x - 2 \\) from \\( x_0 = 1 \\): \\( x_1 = 1 - (-2)/2 = \\) ?","a":2,"tol":0.01,"s":"\\( f(1) = -2 \\), \\( f'(1) = 3 - 1 = 2 \\): \\( x_1 = 2 \\) — a big first step, then rapid convergence."},{"t":"mcq","q":"Quadratic convergence means the error obeys roughly:","o":["\\( e_{n+1} \\approx C e_n^2 \\) — digits double per step","\\( e_{n+1} \\approx 0.5 e_n \\)","\\( e_{n+1} \\approx e_n + C \\)","\\( e_{n+1} \\) is random"],"c":0,"s":"Squaring the error doubles correct digits each iteration — the payoff for carrying \\( f' \\)."}],"viz":"mv-num-open","viz_params":{},"prev":{"title":"Secant Method","file":"secant-method.html"},"next":{"title":"Fixed-Point Iteration","file":"fixed-point-iteration.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/stochastic.js?v=2"></script>
+<script src="../visualizations/numerical.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

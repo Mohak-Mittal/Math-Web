@@ -1,0 +1,78 @@
+/* ============================================================
+   MathVerse — Animations (animations.css)
+   ============================================================ */
+
+@keyframes mvFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mvFadeDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mvPop {
+  0% { transform: scale(0.92); opacity: 0; }
+  70% { transform: scale(1.02); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes mvSpin { to { transform: rotate(360deg); } }
+@keyframes mvPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes mvFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes mvShimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes mvGlowPulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 0 0 34px rgba(212, 175, 55, 0.55); }
+}
+@keyframes mvDrawLine { from { width: 0; } to { width: 100%; } }
+@keyframes mvOrbit {
+  from { transform: rotate(0deg) translateX(6px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(6px) rotate(-360deg); }
+}
+
+/* Entrance helpers — applied to major page blocks */
+.anim-in { animation: mvFadeUp 0.5s var(--ease) both; }
+.anim-in.d1 { animation-delay: 0.06s; } .anim-in.d2 { animation-delay: 0.12s; }
+.anim-in.d3 { animation-delay: 0.18s; } .anim-in.d4 { animation-delay: 0.24s; }
+.anim-in.d5 { animation-delay: 0.30s; } .anim-in.d6 { animation-delay: 0.36s; }
+
+/* Section reveal on scroll (progressive enhancement via IntersectionObserver) */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s var(--ease), transform 0.55s var(--ease); }
+.reveal.vis { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+}
+
+/* Floating hero orbs */
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.35; pointer-events: none;
+  animation: mvFloat 9s ease-in-out infinite;
+}
+.orb.b { background: #d4af37; } .orb.v { background: #e2c25c; } .orb.c { background: #a8a49b; }
+
+/* Skeleton shimmer for async loads */
+.skeleton {
+  background: linear-gradient(90deg, rgba(190, 175, 135,0.08) 25%, rgba(190, 175, 135,0.18) 50%, rgba(190, 175, 135,0.08) 75%);
+  background-size: 800px 100%;
+  animation: mvShimmer 1.4s linear infinite;
+  border-radius: var(--r-sm);
+}
+
+/* Complete stamp glow */
+.complete-stamp.show { animation: mvPop 0.4s var(--ease), mvGlowPulse 2.6s 0.5s ease-in-out infinite; }
+
+/* Header dropdown underline sweep */
+.mv-nav > a.active { position: relative; }
+.mv-nav > a.active::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px;
+  background: var(--grad-cool); border-radius: 2px; animation: mvDrawLine 0.3s var(--ease);
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Discrete Mathematics — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/introduction-to-discrete-mathematics","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Introduction to Discrete Mathematics","summary":"Math you can count: whole steps instead of smooth curves. Discrete mathematics is the language of computers, logic, networks and counting.","n":1,"total":33,"minutes":16,"definition":"A structure is <strong>discrete<\/strong> when it comes in separate, countable steps: \\( \\mathbb{N} = \\{0, 1, 2, 3, ...\\} \\) has gaps between neighbors, while a continuous quantity like temperature flows with no jumps. Discrete mathematics studies the math of separate pieces: counting them, arranging them, deciding what follows from what (logic), and how they connect (graphs). A graph \\( G = (V, E) \\) is just a set \\(V\\) of dots and a set \\(E\\) of lines joining some pairs — the simplest possible model of a network.","analogy":"Stairs versus a ramp. On a ramp you can stand at height 1.37 meters; on stairs you stand on step 1, step 2 or step 3 — never in between. Computers live on stairs: a file has a whole number of bytes, a group chat has a whole number of members, a password has a whole number of characters. Discrete math is the math of staircases.","why":"Every computer is a finite machine working on whole pieces: bits, pixels, records, nodes. Questions like “how many passwords exist”, “does this network stay connected if a cable breaks”, “is this claim true in every case” are all discrete questions, and calculus tools (limits, slopes, integrals) do not answer them. Discrete math supplies the right tools instead: counting rules, logic, induction and graphs.","when":"Used every time you count configurations, prove an algorithm correct, model a network, analyze a database query, or reason about program conditions. It is the foundation course behind algorithms, cryptography, artificial intelligence and data science.","applications":["Algorithms and data structures: counting steps, proving correctness","Cryptography: counting keys and possible passwords","Networks: modeling roads, the internet, friendships as graphs","Logic circuits and databases: conditions built from \\( \\land \\), \\( \\lor \\)"],"how":["Spot the type of question: counting (how many), deciding (is it true), connecting (how linked) — each gets its own tool.","Model the objects as discrete structures: sets, sequences, truth values, or graphs \\( G = (V, E) \\).","Apply the matching tool: counting rules for “how many”, logic for “is it true”, graph ideas for “how connected”.","Check small cases by hand (n = 1, 2, 3) before trusting a pattern.","Justify the pattern with a proof — usually induction — so it holds for every size, not just the ones you tested."],"math":[{"f":"$$\\text{pairs among } n \\text{ people} = \\frac{n(n-1)}{2}$$","e":"The handshake count. Each of \\(n\\) people can shake hands with \\(n - 1\\) others, giving \\(n(n-1)\\) — but that counts every handshake twice (once per participant), so divide by 2. For \\(n = 10\\) this gives 45. The same formula counts the edges of a complete graph."},{"f":"$$\\text{3-letter passwords from 26 letters} = 26^3 = 17576$$","e":"The product rule in action: 26 choices for slot 1, AND 26 for slot 2, AND 26 for slot 3 multiply. Exponential counts like this explode fast — which is exactly why long passwords are safer."},{"f":"$$|E| \\le \\frac{n(n-1)}{2}$$","e":"A simple graph on \\(n\\) vertices can hold at most one edge per pair, and there are \\(\\frac{n(n-1)}{2}\\) pairs. The graph that uses every pair (the complete graph \\(K_n\\)) hits the bound exactly."}],"params":[["\\(\\mathbb{N}\\)","the natural numbers \\(\\{0, 1, 2, 3, ...\\}\\) — the model of a discrete, unbounded set"],["\\(\\{a, b, c\\}\\)","set braces: an unordered collection, each element listed once"],["\\(G = (V, E)\\)","a graph: vertex set \\(V\\) of dots, edge set \\(E\\) of connecting lines"],["\\(2^n\\)","the number of subsets of an n-element set — discrete growth doubles per added element"],["\\(\\frac{n(n-1)}{2}\\)","number of unordered pairs among n objects: the raw material of counting"]],"examples":[{"q":"How many handshakes happen when 10 people each shake hands once with everyone else?","a":"\\( \\frac{10 \\times 9}{2} = 45 \\). Multiply 10 people by 9 possible partners, then halve because each handshake was counted from both sides."},{"q":"A password is 3 letters (A–Z, no other rules). How many passwords are possible?","a":"\\( 26^3 = 17576 \\): three independent slots, 26 options each, multiplied by the product rule. Adding one more letter would multiply the total by 26 again."},{"q":"Is the weight of a bag of rice discrete or continuous?","a":"Continuous — it can be 1.37 kg or 1.371 kg. The NUMBER of rice grains in the bag is discrete: whole grains only, no 0.5 of a grain. Same object, different questions."},{"q":"How many subsets does the set \\( \\{a, b, c\\} \\) have?","a":"\\( 2^3 = 8 \\): for each of the 3 elements you independently decide IN or OUT. List them: \\( \\{ \\} \\), \\( \\{a\\} \\), \\( \\{b\\} \\), \\( \\{c\\} \\), \\( \\{a,b\\} \\), \\( \\{a,c\\} \\), \\( \\{b,c\\} \\), \\( \\{a,b,c\\} \\)."}],"mistakes":[{"w":"Treating a discrete quantity as continuous (or the reverse).","r":"Averages of people (“2.4 children per family”) are fine as statistics, but the underlying count is whole numbers. Ask first: can this quantity take half values? If not, use counting tools, not calculus."},{"w":"Trusting a pattern from a few examples.","r":"Checking n = 1, 2, 3 is evidence, not proof. Some patterns break at n = 41 (see the proof-techniques lesson). Only a proof — typically induction — secures “for every n”."},{"w":"Freezing at the notation.","r":"Read symbols as sentences: \\( \\in \\) is “is an element of”, \\( |A| \\) is “the size of A”, \\( G = (V, E) \\) is “dots and lines”. Every symbol in this course has a plain-English reading."}],"edge":["Discrete does not mean small: \\( \\mathbb{N} \\) is infinite yet still discrete — you can always say which element comes next. Countable infinity is a discrete idea.","Real data often mixes both: temperature is continuous, but sensor readings arrive as discrete samples. Knowing which math fits which layer avoids nonsense calculations."],"related":["t08/counting-principles","t08/truth-tables","t08/introduction-to-graph-theory","t03/joint-and-marginal-probability"],"checklist":["I can decide whether a quantity is discrete or continuous and say why.","I can compute the pair count \\( n(n-1)/2 \\) and explain the division by 2.","I can apply the product rule to count simple password or outfit choices.","I can read the notation \\( \\mathbb{N} \\), \\( \\{ \\} \\), \\( G = (V, E) \\) out loud in plain words.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"A password is 3 letters from A–Z. How many passwords are possible?","a":17576,"tol":0.5,"s":"\\( 26^3 = 17576 \\) — three slots, 26 independent choices each."},{"t":"mcq","q":"Which of these is a DISCRETE quantity?","o":["The number of students in a room","The temperature of the room","The exact time on a clock","The weight of the room's air"],"c":0,"s":"Students come in whole units — no 0.5 student. Temperature, time and weight flow continuously."},{"t":"num","q":"How many handshakes when 10 people each shake hands with everyone else once?","a":45,"tol":0.01,"s":"\\( \\frac{10 \\times 9}{2} = 45 \\) — divide by 2 because each pair was counted twice."},{"t":"mcq","q":"Why does computer science lean on discrete mathematics?","o":["Computers store and process whole, separate pieces","Discrete math is easier than calculus","Continuous math has no formulas","Computers cannot work with graphs"],"c":0,"s":"Bits, records, nodes and characters are all separate units — discrete structures match the machine."}],"viz":"mv-t08-discrete-continuous","viz_params":{},"prev":null,"next":{"title":"Mathematical Logic and Propositions","file":"mathematical-logic-and-propositions.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student's t-Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/students-t-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Student's t-Distribution","summary":"The normal with fattened tails for small samples: \\( t_\\nu = Z/\\sqrt{\\chi^2_\\nu/\\nu} \\) — same bell center, more allowance for surprise.","n":16,"total":25,"minutes":19,"definition":"<strong>Student's \\( t_\\nu \\)<\/strong> is the ratio \\( t = \\frac{Z}{\\sqrt{\\chi^2_\\nu/\\nu}} \\) of a standard normal to the square root of an independent scaled chi-square. It is symmetric around 0, has mean 0 for \\( \\nu > 1 \\), and variance \\( \\frac{\\nu}{\\nu - 2} \\) for \\( \\nu > 2 \\) (infinite below that). Its hallmark: <strong>heavier tails<\/strong> than the normal — extreme values get extra probability, exactly compensating for the noise of estimating \\( \\sigma \\) from few observations. As \\( \\nu \\to \\infty \\), \\( t_\\nu \\) melts into \\( N(0, 1) \\).","analogy":"Measuring a machine's precision from only 5 parts: your \\( \\hat{\\sigma} \\) is itself shaky. The t-distribution prices in that extra uncertainty — same center, wider shoulders for shock outcomes. Collect 100+ parts, \\( \\hat{\\sigma} \\) stabilizes, and t quietly becomes the normal. It was born this way: W. S. Gosset published it as “Student” while quality-controlling Guinness beer with tiny samples.","why":"Every small-sample mean question runs on t: one-sample and two-sample t-tests, confidence intervals for means, and the significance stars on EVERY regression coefficient (a t-statistic against \\( t_{n-p} \\)). Outside classical stats, heavy-tailed t likelihoods are the robust noise model that keeps regression and Gaussian processes from being bullied by outliers.","when":"Means of small samples with \\( \\sigma \\) estimated (not known); regression coefficient tests; any situation where the noise scale itself is an estimate from limited data.","applications":["Confidence intervals for a mean when n is small","A/B and before/after t-tests on sample means","Significance of regression coefficients (the t column in every summary table)","Robust ML: t-like likelihoods down-weight outlier influence"],"how":["Compute the statistic in the z-pattern but with \\( s \\) in place of \\( \\sigma \\): \\( t = (\\bar{x} - \\mu_0)/(s/\\sqrt{n}) \\).","Set \\( \\nu = n - 1 \\) for a one-sample mean (each estimated parameter costs a df).","Compare \\( |t| \\) to the \\( t_\\nu \\) distribution: heavier tails mean bigger critical values than 1.96 (e.g. \\( \\nu = 5 \\): about 2.57).","Track the variance \\( \\nu/(\\nu - 2) \\to 1 \\): fatness drains away as df accumulates.","Switch to normal tables once \\( \\nu \\gtrsim 30 \\): the two are practically identical by then."],"math":[{"f":"$$t_\\nu = \\frac{Z}{\\sqrt{\\chi^2_\\nu / \\nu}}$$","e":"The anatomy: a standard normal divided by an independent estimate of ITS OWN spread. The chi-square in the denominator is exactly what makes the tails heavy — when the estimated scale runs small, \\( t \\) explodes."},{"f":"$$\\mathbb{E}[t_\\nu] = 0 \\; (\\nu > 1), \\;\\; \\text{Var}(t_\\nu) = \\frac{\\nu}{\\nu - 2} \\; (\\nu > 2)$$","e":"Symmetry gives mean 0; the variance exceeds 1 until \\( \\nu \\to \\infty \\): \\( \\nu = 5 \\) gives \\( 5/3 \\approx 1.67 \\), \\( \\nu = 10 \\) gives 1.25. Below \\( \\nu = 3 \\), variance is not even finite — the tails are that heavy."},{"f":"$$t_\\nu \\to N(0, 1) \\; \\text{as} \\; \\nu \\to \\infty$$","e":"The convergence law: with unlimited data, estimating \\( \\sigma \\) costs nothing, and t simplifies to z. Practical cutoff: \\( \\nu \\approx 30 \\)."}],"params":[["\\( \\nu \\)","degrees of freedom — small ν = fat tails; large ν ≈ normal"],["\\( \\nu/(\\nu-2) \\)","variance: exceeds 1 while the tails are heavy"],["\\( t_{0.025, \\nu} \\)","two-sided critical value: 12.7 at ν = 1, 2.57 at ν = 5, 1.96 at ν = ∞"],["\\( s/\\sqrt{n} \\)","standard error: the estimated spread that replaces known σ"],["\\( Z, \\chi^2 \\)","the two parents: a normal and an independent scaled chi-square"]],"examples":[{"q":"\\( t_5 \\): variance?","a":"\\( 5/3 \\approx 1.667 \\) — two-thirds extra variance beyond the normal, all in the tails."},{"q":"\\( t_{10} \\): variance?","a":"\\( 10/8 = 1.25 \\) — fatness already fading as df accumulates."},{"q":"The 97.5th percentile of \\( t_5 \\) versus \\( N(0,1) \\)?","a":"About 2.57 versus 1.96: a 5-observation mean needs a wider confidence interval — that is the price of an estimated \\( \\sigma \\)."},{"q":"\\( \\nu = 30 \\): how close to normal?","a":"The 97.5th percentile is about 2.04 versus 1.96 — close enough that normal tables take over in practice."}],"mistakes":[{"w":"Using z when \\( \\sigma \\) is estimated from a small sample.","r":"That understates uncertainty and produces overconfident intervals. The t-distribution exists precisely to fix this."},{"w":"Setting \\( \\nu = n \\) instead of \\( n - 1 \\).","r":"Estimating the mean consumes one degree of freedom. Two-sample and regression settings subtract more — count them."},{"w":"Assuming t is skewed because its tails are heavy.","r":"It is perfectly symmetric about 0. Only the TAILS differ from the normal."}],"edge":["\\( \\nu = 1 \\) is the Cauchy distribution: mean undefined, variance infinite — and famously, averages of Cauchy samples never converge, defying the law of large numbers.","Multivariate t generalizes the idea to matrices and powers robust versions of regression and Gaussian processes: outliers bend it far less than the normal."],"related":["t04/normal-and-standard-normal-distribution","t04/chi-square-distribution","t04/f-distribution","t05/hypothesis-testing"],"checklist":["I can build \\( t_\\nu \\) from \\( Z \\) and \\( \\chi^2_\\nu \\).","I can state when the variance exists and what it converges to.","I can explain why heavier tails compensate for estimated σ.","I can decide when to swap t for normal tables.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( \\text{Var}(t_{10}) = \\) ?","a":1.25,"tol":0.01,"s":"\\( 10/8 = 1.25 \\)."},{"t":"num","q":"\\( \\text{Var}(t_5) = \\) ? (round to 3 decimals)","a":1.667,"tol":0.02,"s":"\\( 5/3 \\approx 1.667 \\)."},{"t":"mcq","q":"Compared to N(0, 1), \\( t_5 \\) has:","o":["Thinner tails","Heavier tails","A shifted mean","Right skew"],"c":1,"s":"Heavier tails — the insurance premium for estimating σ from few observations."},{"t":"mcq","q":"As degrees of freedom go to infinity, \\( t_\\nu \\) converges to:","o":["Uniform","The standard normal","Exponential","Chi-square"],"c":1,"s":"Unlimited data makes the estimated σ exact — z returns."}],"viz":"mv-sampling-dist-gallery","viz_params":{},"prev":{"title":"Chi-Square Distribution","file":"chi-square-distribution.html"},"next":{"title":"F-Distribution","file":"f-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

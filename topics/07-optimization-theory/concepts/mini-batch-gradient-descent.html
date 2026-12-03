@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-Batch Gradient Descent — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t07/mini-batch-gradient-descent","topicId":"t07","topicShort":"Optimization","topicTitle":"Optimization Theory","title":"Mini-Batch Gradient Descent","summary":"Mini-batch SGD averages gradients over a small random chunk (32-512 examples): nearly as cheap as one-sample SGD, but with the noise divided by the batch size. It is the default of modern deep learning.","n":12,"total":29,"minutes":17,"definition":"Mini-batch gradient descent steps on the AVERAGE gradient of \\(b\\) randomly chosen examples: \\( g_B = \\frac{1}{b}\\sum_{i \\in B} \\nabla \\ell_i \\), update \\( x \\leftarrow x - \\eta\\, g_B \\). The estimate stays unbiased while its variance drops like \\(\\sigma^{2}/b\\) — a batch of 8 cuts the wiggle to one eighth. Batch size is the dial trading step cost against step quality, with hardware sweet spots near 32-512.","analogy":"Asking eight friends instead of one: one friend's restaurant tip may be a fluke, eight tips average out the flukes. You still cannot afford to poll the whole city (full batch), but eight opinions cost little and steer well.","why":"GPUs process batches almost as fast as single examples (vectorization), so batching is nearly free hardware-wise while \\(b\\)-fold reducing gradient noise. Too-small batches waste hardware and jitter; too-large batches waste compute per unit of progress and generalize worse — the sweet spot is empirical but stable.","when":"Used in essentially every deep-learning training loop; the unit of work (batch) also defines what counts as one optimizer step and one epoch.","applications":["Default trainer for CNNs, transformers and everything between (batches of 32-512)","Distributed training: one mini-batch per worker, gradients averaged across machines","Epoch accounting: 1024 examples with batch 32 = 32 optimizer steps per epoch","Curriculum pipelines: batches shuffled per epoch to decorrelate updates"],"how":["Choose a batch size \\(b\\) that fits memory and hardware (start at 32 or 64).","Shuffle, then slice the data into consecutive mini-batches; the leftover partial batch still counts.","Average the per-example gradients in the batch — a single vectorized matrix operation on GPU.","Step with \\(x \\leftarrow x - \\eta\\, g_B\\); the variance of \\(g_B\\) is \\(\\sigma^{2}/b\\), so bigger \\(b\\) means smoother paths.","One epoch = all batches once. Tune \\(b\\) with \\(\\eta\\) together (larger batches often tolerate larger \\(\\eta\\)); watch validation, not just train loss."],"math":[{"f":"$$g_B = \\frac{1}{b} \\sum_{i \\in B} \\nabla \\ell_i, \\qquad \\mathbb{E}[g_B] = \\nabla f$$","e":"The batch average remains an unbiased estimate of the true gradient — same target as SGD, tighter error bars. Unbiasedness survives any batch size; only variance responds to \\(b\\)."},{"f":"$$\\text{Var}[g_B] = \\frac{\\sigma^{2}}{b}$$","e":"The key dial: averaging \\(b\\) independent noisy gradients divides variance by \\(b\\). With \\(\\sigma^{2} = 2\\): a batch of 8 wiggles with variance \\(0.25\\), a batch of 64 with \\(0.031\\) — 4-times steadier, 8-times costlier."},{"f":"$$\\text{steps per epoch} = \\left\\lceil \\frac{n}{b} \\right\\rceil$$","e":"Dataset size divided by batch size (round up for the partial last batch). With \\(n = 1024\\) and \\(b = 32\\): exactly \\(1024/32 = 32\\) steps per epoch. Halving the batch doubles the steps — and the compute per epoch stays the same; only noise and scheduling change."}],"params":[["\\(b\\)","batch size: examples per step; the noise-versus-cost dial"],["\\(g_B\\)","mini-batch gradient: unbiased, variance \\(\\sigma^{2}/b\\)"],["\\(\\sigma^{2}\\)","single-example gradient variance: the raw noise being averaged"],["epoch","one full pass: \\(\\lceil n/b \\rceil\\) optimizer steps"],["vectorization","hardware bonus: a batch costs nearly the same as one example on GPU"]],"examples":[{"q":"Single-example gradient variance is \\(\\sigma^{2} = 2\\). Batch of 8: what variance?","a":"\\(2/8 = 0.25\\) — eight-times steadier steps for eight-times the per-step example cost (amortized away by vectorization). This is the mini-batch bargain."},{"q":"Dataset of 1024 examples, batch size 32: steps per epoch?","a":"\\(1024/32 = 32\\) exact steps — no partial batch. With batch 128 it would be 8 steps; with batch 8, 128 steps."},{"q":"Why not just use the biggest batch that fits in memory?","a":"Diminishing returns: variance falls only like \\(1/b\\), while each step's cost grows like \\(b\\) — beyond the sweet spot you pay more compute for the same epoch of progress, and large-batch training is known to reach sharper minima with worse validation."},{"q":"Your GPU does 100 images per forward pass at the same latency as 1. What batch size do you pick and why?","a":"About 100 (or 128 for power-of-two friendliness): free noise reduction. The variance drops 100-fold versus single samples at essentially zero time cost — hardware shape dictates the batch."}],"mistakes":[{"w":"Treating batch size as a pure accuracy knob.","r":"\\(b\\) trades noise, hardware efficiency and generalization; changing it changes the EFFECTIVE learning rate too. When you change \\(b\\), retune \\(\\eta\\) (common rule: scale \\(\\eta\\) with \\(\\sqrt{b}\\))."},{"w":"Dropping the partial last batch without thinking.","r":"With \\(n = 1000\\), \\(b = 32\\), the final 8-example batch carries signal too; dropping it slightly biases each epoch's gradient average toward the first examples."},{"w":"Measuring progress per step across different batch sizes.","r":"Steps are not comparable when \\(b\\) differs — compare per EPOCH (same data seen). A big-batch run showing fewer steps may be perfectly on pace."}],"edge":["Batch size 1 recovers pure SGD; batch size \\(n\\) recovers full-batch GD — mini-batching is the spectrum between, and the endpoints inherit all their parents' traits.","Very large batches need learning-rate warmup: early large-\\(\\eta\\) steps on noisy estimates can destabilize; warmup ramps \\(\\eta\\) while the batch statistics stabilize."],"related":["t07/stochastic-gradient-descent","t07/learning-rate-and-scheduling","t07/neural-network-optimization","t03/variance-and-standard-deviation"],"checklist":["I can compute mini-batch gradient variance as \\(\\sigma^{2}/b\\).","I can count steps per epoch from \\(n\\) and \\(b\\).","I can explain the hardware reason batching is nearly free.","I can name the tradeoffs of too-small and too-large batches.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\(\\sigma^{2} = 2\\) per example. What is the mini-batch gradient variance at batch size 8?","a":0.25,"tol":0.01,"s":"\\(2/8 = 0.25\\) — averaging \\(b\\) samples divides variance by \\(b\\)."},{"t":"num","q":"1024 examples, batch size 32: optimizer steps per epoch = ?","a":32,"tol":0.01,"s":"\\(1024/32 = 32\\) exact steps, no partial batch."},{"t":"mcq","q":"Doubling the batch size (keeping data fixed) makes each epoch:","o":["Twice as many steps","Half as many steps, same total compute","Half the total compute","Unbiased where it was biased"],"c":1,"s":"Steps per epoch = \\(n/b\\), so \\(2b\\) halves the step count; every example is still processed once, so epoch compute is unchanged — only noise and scheduling shift."},{"t":"mcq","q":"Modern hardware makes batching cheap because:","o":["Batches skip the backward pass","Matrix operations process many examples in parallel at near-single latency","Batches need no learning rate","Larger batches remove all noise"],"c":1,"s":"GPUs are vector machines: a batch is one big matrix multiply. The remaining cost of bigger batches is the extra EXAMPLES processed, not overhead."}],"viz":"mv-sgd-noise","viz_params":{},"prev":{"title":"Stochastic Gradient Descent","file":"stochastic-gradient-descent.html"},"next":{"title":"Learning Rate and Scheduling","file":"learning-rate-and-scheduling.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/landscapes.js?v=2"></script>
+<script src="../visualizations/descent.js?v=2"></script>
+<script src="../visualizations/constraints.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

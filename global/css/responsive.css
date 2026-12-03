@@ -1,0 +1,75 @@
+/* ============================================================
+   MathVerse — Responsive rules (responsive.css)
+   Breakpoints: 1180px, 1024px, 900px, 768px, 640px, 480px
+   ============================================================ */
+
+@media (max-width: 1180px) {
+  .subject-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .lesson-grid { grid-template-columns: 1fr; }
+  .lesson-toc { display: none; }
+  .two-col { grid-template-columns: 1fr; }
+  .mv-nav > a, .mv-nav > .mv-navitem { padding: 7px 9px; font-size: 0.8rem; }
+}
+
+@media (max-width: 900px) {
+  :root { --header-h: 58px; }
+  .mv-nav { display: none; }
+  .mv-burger { display: grid; }
+  .mv-footer-inner { grid-template-columns: 1fr; gap: 20px; }
+  .hero { padding: 54px 16px 44px; }
+}
+
+@media (max-width: 768px) {
+  .subject-grid { grid-template-columns: 1fr; }
+  .lesson-pager { grid-template-columns: 1fr; }
+  .pager-card.next { text-align: left; align-items: flex-start; }
+  .topic-nav-bottom { grid-template-columns: 1fr; }
+  .formula-card { grid-template-columns: 1fr; }
+  .formula-card .ex { border-left: none; padding-left: 0; border-top: 2px solid var(--acc-blue); padding-top: 10px; }
+  .mistake-card { grid-template-columns: 1fr; }
+  .mistake-card .wrong { border-right: none; border-bottom: 1px solid var(--line); }
+  .mv-main { padding: 18px 14px 44px; }
+  .home-sec { padding: 10px 14px 26px; }
+  .lesson-hero, .topic-hero { padding: 20px 18px; border-radius: var(--r-lg); }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+}
+
+@media (max-width: 640px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 14px 8px; }
+  .stat-card .v { font-size: 1.35rem; }
+  .concept-row .c-sum { display: none; }
+  .viz-stage.three-holder { min-height: 300px; height: 340px; }
+  .viz-stage canvas.chart-cv { height: 260px !important; }
+  .viz-ctrl { max-width: none; }
+  .hero-actions .btn { width: 100%; max-width: 320px; }
+  .mv-search { max-width: none; }
+  .q-numrow input { width: 130px; }
+}
+
+@media (max-width: 480px) {
+  .rm-card { padding: 12px 14px; }
+  .rm-card .pwrap { flex-basis: 100%; }
+  .roadmap { padding-left: 26px; }
+  .rm-step::before { left: -26px; }
+  .mv-header-inner { padding: 0 14px; gap: 8px; }
+  .mv-brand small { display: none; }
+}
+
+/* Touch friendliness for 3D canvases */
+@media (pointer: coarse) {
+  .viz-stage.three-holder { min-height: 320px; }
+  .mv-iconbtn, .btn { min-height: 40px; }
+}
+
+/* Print — lessons print cleanly */
+@media print {
+  .mv-header, .mv-footer, .lesson-toc, .lesson-pager, .viz-ctrls, .bookmark-btn, .mv-crumbs { display: none !important; }
+  body { background: #fff; color: #111; }
+  body::before, body::after { display: none; }
+  .viz-box { border: 1px solid #ccc; }
+}

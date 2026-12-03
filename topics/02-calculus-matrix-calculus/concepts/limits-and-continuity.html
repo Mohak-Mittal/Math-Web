@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits and Continuity — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t02/limits-and-continuity","topicId":"t02","topicShort":"Calculus","topicTitle":"Calculus and Matrix Calculus","title":"Limits and Continuity","summary":"Where a function is headed, even if it never arrives — the foundation that makes derivatives and continuity precise.","n":4,"total":25,"minutes":24,"definition":"The <strong>limit<\/strong> \\(\\lim_{x \\to a} f(x) = L\\) means: as \\(x\\) slides toward \\(a\\) (without touching it), \\(f(x)\\) heads toward \\(L\\). A function is <strong>continuous<\/strong> at \\(a\\) if the limit equals the actual value: no jumps, no holes — the graph can be drawn without lifting the pen. Limits let calculus talk about “infinitely close” behavior rigorously.","analogy":"Approaching a door: each step halves the remaining distance. You never reach the door in the story, but your position has an obvious destination — the limit. If the floor is seamless you walk through (continuous); if there's a step or a pit (jump or hole), the journey breaks.","why":"The derivative is DEFINED as a limit — the whole machinery of calculus stands on this idea. Continuity matters practically: optimization assumes smooth ground, and discontinuous activations or losses produce unstable gradients. Limits also give the honest answer at domain edges (what does the model do as input → ∞?).","when":"Used in defining derivatives (the \\(h \\to 0\\) limit), analyzing asymptotic behavior (learning rates, temperature schedules), checking continuity of activations and losses, and in numerical methods where convergence-to-a-limit IS the goal.","applications":["Derivative definition: \\(f'(x) = \\lim_{h\\to0}\\) of the difference quotient","Convergence analysis: does training loss settle to a limit?","Numerical methods: iterative methods are judged by their limit behavior","Stability checks: activations and losses must be continuous to train smoothly"],"how":["Evaluate by substitution first: if \\(f(a)\\) exists, the limit is usually just \\(f(a)\\).","For \\(\\frac{0}{0}\\) forms: algebraically simplify (factor and cancel) then substitute — the hole is removable.","One-sided limits: approach from left and right separately; both must agree for the limit to exist.","Continuity test at \\(a\\): (1) \\(f(a)\\) exists, (2) \\(\\lim_{x\\to a} f(x)\\) exists, (3) they are equal. Pass all three = smooth point.","Infinite limits: outputs growing without bound mark vertical asymptotes; inputs \\(x \\to \\infty\\) probe horizontal asymptotes."],"math":[{"f":"$$\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2} = \\lim_{x \\to 2} (x+2) = 4$$","e":"The classic removable hole: substituting \\(x=2\\) gives \\(\\frac{0}{0}\\) (meaningless), but factoring and canceling reveals the true approach value 4. The function never equals 4 AT 2 (undefined there) — the limit describes the destination, not the arrival."},{"f":"$$f \\text{ continuous at } a \\iff \\lim_{x \\to a} f(x) = f(a)$$","e":"The continuity contract: the predicted destination (limit) matches the actual value. Break any part — missing value, mismatched one-sided limits, jump — and the graph has a tear. |x| is continuous everywhere (the corner still connects); a step function is not."}],"params":[["\\(\\lim_{x \\to a}\\)","“the limit as x approaches a” — the destination value of \\(f\\) near \\(a\\)"],["\\(L\\)","the limit value the outputs head toward"],["\\(\\frac{0}{0}\\)","indeterminate form — signals “simplify first”, not “impossible”"],["one-sided limits","approach from left (\\(a^-\\)) or right (\\(a^+\\)) separately; must match"],["continuous","limit exists AND equals the function value — pen never lifts"]],"examples":[{"q":"Evaluate \\(\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}\\).","a":"Substitution gives \\(\\frac{0}{0}\\). Factor: \\(\\frac{(x-3)(x+3)}{x-3} = x + 3\\). Now substitute: \\(6\\). The hole at 3 is removable — the function approaches 6 even though it's undefined AT 3."},{"q":"Is \\(f(x) = \\frac{|x|}{x}\\) continuous at 0?","a":"From the right: \\(\\frac{x}{x} = 1\\). From the left: \\(\\frac{-x}{x} = -1\\). One-sided limits disagree ⇒ the limit doesn't exist ⇒ discontinuous (a jump). This function is the sign function — useful in ML, but non-differentiable at 0 too."},{"q":"What is \\(\\lim_{x \\to \\infty} \\frac{3x + 1}{x}\\)?","a":"Divide top and bottom by \\(x\\): \\(\\frac{3 + 1/x}{1} \\to 3\\) as \\(1/x \\to 0\\). Horizontal asymptote \\(y = 3\\) — this is how long-run behavior (e.g. saturating metrics) is analyzed."},{"q":"Why does ReLU's kink at 0 cause no practical training problem?","a":"ReLU is continuous at 0 (left limit 0, right limit 0, value 0 ✓) — just not differentiable there. Frameworks pick a subgradient (usually 0) and training proceeds; continuity ensures no jumps, only a missing slope at one point."}],"mistakes":[{"w":"Believing the limit equals the function value always.","r":"The limit describes the APPROACH; the value may be different or undefined. \\(\\frac{x^2-4}{x-2}\\) approaches 4 but equals nothing at \\(x=2\\) — holes are exactly this distinction."},{"w":"Canceling \\(\\frac{0}{0}\\) to get a number without simplifying.","r":"\\(\\frac{0}{0}\\) is indeterminate, not zero. Factor, multiply by conjugates, or use L'Hôpital — the \\(0/0\\) is a signal to work, not an answer."},{"w":"Assuming continuity implies differentiability.","r":"\\(|x|\\) is continuous everywhere but has no derivative at the corner. Continuity is the weaker condition — differentiability requires the slope to settle too."}],"edge":["Some limits oscillate forever (\\(\\sin(1/x)\\) near 0) — no destination exists even though outputs stay bounded.","Numerically, limits are approximated by tiny-but-finite steps; below machine precision the difference quotient becomes pure noise — the reason central differences (Topic 09) are used."],"related":["t02/derivatives","t02/functions-domain-and-range","t02/integration","t09/numerical-differentiation"],"checklist":["I can evaluate limits by substitution and by factoring 0/0 forms.","I can state the three-part continuity test.","I can explain the difference between a limit and a value.","I understand why continuity matters for training stability.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Evaluate \\\\(\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1}\\\\).","a":2,"tol":0.01,"s":"Factor: \\\\(\\frac{(x-1)(x+1)}{x-1} = x+1\\) ⇒ limit = 2. A removable hole at \\\\(x=1\\\\)."},{"t":"mcq","q":"A function is continuous at \\\\(a\\\\) when:","o":["The limit as \\(x \\to a\\) exists and equals \\(f(a)\\)","The limit is infinite","\\(f(a) = 0\\)","The graph is a straight line"],"c":0,"s":"Destination matches value — no hole, no jump. Pen-drawing continuity."},{"t":"mcq","q":"\\\\(\\frac{|x|}{x}\\\\) near 0 has one-sided limits +1 and −1, so at 0 the function is:","o":["Discontinuous (jump)","Continuous","Differentiable","Constant"],"c":0,"s":"Mismatched one-sided limits ⇒ no limit ⇒ a jump discontinuity. This is the sign function."},{"t":"mcq","q":"The derivative is defined as:","o":["A limit of difference quotients as the step shrinks to 0","A function value","An integral","The slope of any secant line"],"c":0,"s":"\\\\(f'(x) = \\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}\\\\) — limits are the foundation the derivative stands on."}],"viz":"mv-function-grapher","viz_params":{},"prev":{"title":"Graphs of Functions","file":"graphs-of-functions.html"},"next":{"title":"Derivatives","file":"derivatives.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/functions.js?v=2"></script>
+<script src="../visualizations/derivatives.js?v=2"></script>
+<script src="../visualizations/multivar.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

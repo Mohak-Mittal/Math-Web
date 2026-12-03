@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical and Empirical Probability — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t03/classical-and-empirical-probability","topicId":"t03","topicShort":"Probability","topicTitle":"Probability Theory","title":"Classical and Empirical Probability","summary":"Two ways to assign probabilities: by symmetry reasoning (classical) or by counting observed frequencies (empirical).","n":5,"total":21,"minutes":18,"definition":"<strong>Classical probability<\/strong> assigns \\(P(A) = \\frac{|A|}{|\\Omega|}\\) — favorable outcomes over total — valid when all outcomes are equally likely by symmetry. <strong>Empirical (frequentist) probability<\/strong> uses observed data: \\(P(A) \\approx \\frac{\\#A}{\\#\\text{trials}}\\) — the event's long-run relative frequency. The Law of Large Numbers explains why the second converges to the first.","analogy":"Two ways to learn a bakery's bestseller: reason from the menu design (classical — “6 identical slots, so 1/6 each”) or stand outside counting customers for a month (empirical). Reasoning is instant but assumes symmetry; counting is slow but measures reality.","why":"Before any computation you must decide WHERE probabilities come from: symmetric models (dice, random sampling) allow classical counting — fast and exact; real-world quantities (rain tomorrow, customer churn) have no symmetry, so only data (empirical) can estimate them. ML is overwhelmingly empirical — models ARE frequency learners.","when":"Classical: card games, dice, random sampling, cryptographic randomness — designed symmetry. Empirical: business metrics, medical studies, model training (empirical loss = average error over samples), A/B tests.","applications":["Model training: the loss is an empirical average — empirical probability in disguise","A/B testing: conversion rates are empirical probabilities","Simulation/Monte Carlo: empirical frequencies estimate hard classical quantities","Games and cryptography: classical symmetry guarantees fairness"],"how":["<strong>Classical route<\/strong>: verify symmetry (all outcomes genuinely interchangeable), count \\( |A| \\) and \\( |\\Omega| \\), divide.","<strong>Empirical route<\/strong>: run the experiment (or use recorded data) \\(n\\) times; count successes \\(k\\); estimate \\(\\hat{p} = k/n\\).","Track the estimate's stability: \\(\\hat{p}\\) fluctuates wildly for small \\(n\\) (10 flips) and stabilizes for large \\(n\\) (10,000 flips) — the LLN in action (Topic 03's later lesson).","Connect: when true symmetry exists, \\(\\hat{p} \\to |A|/|\\Omega|\\) as \\(n \\to \\infty\\) — theory and data agree in the long run.","Quantify uncertainty of \\(\\hat{p}\\): standard error \\(\\sqrt{\\hat p(1-\\hat p)/n}\\) — Topic 05's confidence intervals."],"math":[{"f":"$$P_{\\text{classical}}(A) = \\frac{|A|}{|\\Omega|} \\qquad \\hat{P}_{\\text{empirical}}(A) = \\frac{\\#\\{\\text{times A occurred}\\}}{\\#\\{\\text{trials}\\}}$$","e":"Two definitions side by side. Classical: \\(P(\\text{even die}) = 3/6 = 0.5\\) by symmetry. Empirical: after 600 rolls showing 296 evens, \\(\\hat P = 296/600 \\approx 0.493\\) — close, not exact; more rolls close the gap."},{"f":"$$\\hat{P}_n(A) \\xrightarrow{n \\to \\infty} P(A) \\quad \\text{(Law of Large Numbers)}$$","e":"The bridge theorem: empirical frequencies CONVERGE to true probabilities as trials accumulate. This is why data beats opinion eventually — and why ML models improve with more data. Formal statement in the LLN lesson."}],"params":[["\\(|A|\\)","number of favorable outcomes (classical)"],["\\(|\\Omega|\\)","total number of equally likely outcomes (classical)"],["\\(n\\)","number of empirical trials — the estimate's reliability grows with it"],["\\(k\\)","number of observed successes"],["\\(\\hat{p} = k/n\\)","the empirical estimate — a random variable itself"]],"examples":[{"q":"Classical: two fair dice, probability the sum is 8.","a":"Favorable pairs: (2,6),(3,5),(4,4),(5,3),(6,2) — 5 of 36 equally likely pairs. \\(P = 5/36 \\approx 0.139\\). Symmetry (all 36 pairs equally likely) licenses pure counting."},{"q":"Empirical: a website showed checkout to 4,200 visitors; 505 bought. Estimate purchase probability.","a":"\\(\\hat p = 505/4200 \\approx 0.120\\) — about 12%. No symmetry exists to reason from; only data speaks. Uncertainty: \\(\\sqrt{0.12\\cdot0.88/4200} \\approx 0.005\\) — roughly \\(12\\% \\pm 0.5\\%\\)."},{"q":"When can both methods be applied, and do they agree?","a":"Fair coins/dice: classical gives 0.5 for heads; flipping 10,000 times yields \\(\\hat p\\) near 0.5 (say 0.498) — LLN guarantees convergence to the classical value. Agreement is the empirical VALIDATION of the symmetry assumption; a loaded die breaks it (empirical 0.6 ≠ classical 0.5)."},{"q":"Why is ML model training empirical probability in disguise?","a":"The loss \\(\\frac{1}{n}\\sum \\ell(f(x_i), y_i)\\) is an empirical average — an estimated probability/expectation over the data distribution. Training minimizes an empirical probability statement, trusting the LLN (more data ⇒ better estimate). Every gradient step is frequentist statistics in motion."}],"mistakes":[{"w":"Applying classical counting without checking symmetry.","r":"\\(\\frac{|A|}{|\\Omega|}\\) is valid ONLY for equally likely outcomes. Sum-space \\{2,…,12\\} fails it (unequal counts); the 36-pair space satisfies it. Verify interchangeability first."},{"w":"Trusting small-sample empirical frequencies.","r":"3 heads in 5 flips suggests 0.6 — noise. Estimates need large \\(n\\) (and quantified error bars) before informing decisions; that's what sampling theory (Topic 05) provides."}],"edge":["Some quantities have NO stable frequency (one-shot events like “this specific election”) — subjective/Bayesian probability fills the gap (Topic 03's Bayes lesson).","Empirical estimates inherit data biases: a skewed sample's \\(\\hat p\\) converges to the WRONG population value — garbage in, converged garbage out."],"related":["t03/probability-axioms","t03/law-of-large-numbers","t05/sampling-techniques","t03/probability-in-ai-and-ml"],"checklist":["I can state both definitions and when each applies.","I can compute classical probabilities by counting symmetric outcomes.","I can compute empirical estimates from frequency data.","I can explain the LLN bridge between them.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"mcq","q":"Classical probability \\\\(P(A) = |A|/|\\Omega|\\\\) is valid when:","o":["All outcomes are equally likely","The space is infinite","The event is simple","Data is plentiful"],"c":0,"s":"Symmetry is the license for pure counting — without it the ratio is meaningless."},{"t":"num","q":"600 die rolls show 96 sixes. The empirical probability of a six is (3 decimals):","a":0.16,"tol":0.005,"s":"\\\\(96/600 = 0.16\\) — close to the classical 1/6 ≈ 0.167, converging with more rolls."},{"t":"mcq","q":"Customer churn has no physical symmetry. Its probability must be estimated:","o":["Empirically, from historical data","Classically, by counting outcomes","As exactly 0.5","Not at all"],"c":0,"s":"No symmetry ⇒ no classical route. Data (empirical/Bayesian) is the only honest source."},{"t":"mcq","q":"The Law of Large Numbers guarantees:","o":["Empirical frequencies converge to true probabilities as trials grow","Every sample equals the mean","Small samples are reliable","Data is unbiased"],"c":0,"s":"Convergence needs many trials — and says nothing about bias. More data, not automatic truth."}],"viz":"mv-coin-dice","viz_params":{},"prev":{"title":"Probability Axioms","file":"probability-axioms.html"},"next":{"title":"Conditional Probability","file":"conditional-probability.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/experiments.js?v=2"></script>
+<script src="../visualizations/variables.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

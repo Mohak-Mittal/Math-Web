@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mean, Median and Mode — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t05/mean-median-and-mode","topicId":"t05","topicShort":"Statistics","topicTitle":"Statistics and Hypothesis Testing","title":"Mean, Median and Mode","summary":"Three ways to name the “typical” value: the mean balances every observation, the median stands on position alone, the mode is simply the most popular — each shines in a different dataset.","n":6,"total":29,"minutes":20,"definition":"The <strong>mean<\/strong> \\(\\bar{x} = \\frac{1}{n}\\sum x_i\\) is the balance point: add all values, divide by how many. The <strong>median<\/strong> is the middle value of the sorted data — half the values lie below it, half above. The <strong>mode<\/strong> is the most frequent value. They agree on symmetric, clean data and disagree loudly on skewed or outlier-ridden data — and the disagreement is diagnostic.","analogy":"Nine friends split a bar bill evenly: the mean is each person's fair share — every dollar counts. The median is the person in the middle of the queue — one billionaire at the end of the line does not move them. The mode is the most common order at the counter — what most people actually chose.","why":"Choosing a center is choosing what to claim. Incomes, house prices and response times are right-skewed: means inflate “typical” because the tail pulls the balance point. Medians resist. For categories (most popular browser) only the mode exists. Machine learning inherits this: squared-error methods (which generalize the mean) are outlier-sensitive, while median-based methods are robust.","when":"Mean: symmetric, unimodal, no wild outliers — grades, temperatures, measurement averages; also the basis of variance. Median: skewed data or outliers — incomes, prices, latencies (“p50” in engineering dashboards). Mode: categorical data, quality checks (most common defect type), and whenever “most common” is the question.","applications":["Salary reporting: median pay, because a few executives inflate means","Web performance: median (p50) latency instead of the mean, which spikes inflate","Retail: the modal item sold drives shelf and stock decisions","ML preprocessing: imputing missing values with the mean (numeric) or mode (categorical)"],"how":["Mean: add the values, divide by \\(n\\). For 2, 4, 4, 7, 8: \\(\\bar{x} = 25/5 = 5\\). Every observation moved the result — the mean listens to all.","Median: sort, take the middle. Odd \\(n\\): the single middle value; even \\(n\\): the average of the two middle ones. For 2, 4, 4, 7, 8 the median is 4.","Mode: count frequencies. Here 4 appears twice, everything else once — the mode is 4. A dataset can have two modes (bimodal) or none (all values equally rare).","Stress-test with an outlier: change the 8 to 28. The mean jumps from 5 to 9, the median stays 4, the mode stays 4 — the resistance ranking is now visible.","Choose by context: symmetric and clean → mean; skewed or outlier-prone → median; categorical or “most common” → mode. When they disagree, report two and let the gap describe the skew."],"math":[{"f":"$$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i$$","e":"The mean is the least-squares center: moving any point away from it always increases \\(\\sum (x_i - \\bar{x})^2\\). That optimality makes it the anchor of variance and regression — and the reason it inherits outlier sensitivity: one huge deviation carries huge squared weight."},{"f":"$$\\text{median: } n \\text{ odd} \\;\\to\\; x_{(m)}; \\qquad n \\text{ even} \\;\\to\\; \\frac{x_{(n/2)} + x_{(n/2+1)}}{2}$$","e":"Order statistics \\(x_{(k)}\\) are the sorted values. The median is a rank, not a magnitude: replace 8 with 28 and the sorted middle is still 4. Position ignores how extreme the extremes are — that is the resistance."},{"f":"$$\\text{mode} = \\text{value with the highest frequency}$$","e":"The peak of the frequency distribution — the only center defined for nominal data (most popular blood type). For continuous data measured precisely, every value occurs once, so a mode only becomes meaningful after binning (the tallest histogram bar)."}],"params":[["\\(\\bar{x}\\)","mean — balance point; uses every value; outlier-sensitive"],["median","positional middle; resistant; ignores magnitude of extremes"],["mode","most frequent value; the only center for categories"],["\\(x_{(k)}\\)","order statistics — the data sorted; the median's raw material"],["resistance","how much a statistic moves when one extreme point moves"]],"examples":[{"q":"Data 2, 4, 4, 7, 8. Find all three centers.","a":"Mean \\(25/5 = 5\\); median 4 (sorted middle); mode 4 (appears twice). Nearly aligned — a fairly symmetric, compact dataset."},{"q":"Replace the 8 with 28: data 2, 4, 4, 7, 28. Now what?","a":"Mean \\(45/5 = 9\\) — nearly doubled; median still 4; mode still 4. The outlier owns the mean but cannot touch the positional and frequency centers."},{"q":"Six households report monthly grocery bills (in hundreds): 3, 8, 4, 8, 5, 6. Find mean, median, mode.","a":"Sorted: 3, 4, 5, 6, 8, 8. Mean \\(= 34/6 \\approx 5.67\\); median \\(= (5+6)/2 = 5.5\\); mode 8. Close together: mild spread, no wild tail — the mean is defensible here."},{"q":"A support team's response times (minutes): 2, 3, 3, 4, 41. Which center should the report use?","a":"Median 3. The mean \\(53/5 = 10.6\\) is triple the median, manufactured almost entirely by one incident. For latency-type data the median (p50) tells users what a normal request feels like."}],"mistakes":[{"w":"Quoting the mean as “typical” for skewed data like income or prices.","r":"The tail drags the mean beyond where most values live. If the data is skewed (mean far from median), quote the median — or quote both and let the gap tell the story."},{"w":"Hunting for a mode on raw continuous data.","r":"Precise continuous values rarely repeat: the mode is undefined or trivial. Bin the data (histogram) and report the modal bin instead."},{"w":"Assuming every dataset has exactly one of each center.","r":"Data can be bimodal (two peaks — often two hidden populations mixed) or have no mode at all; means and medians are unique, but modes are not."}],"edge":["The median is the least-absolute-deviations center (\\(\\sum |x_i - \\text{median}|\\) is minimized there), the mean the least-squares center — two different optimality criteria explain their different sensitivities.","The mean can equal the median yet the data still be skewed (rare but possible); the mean-minus-median hint is a heuristic — always confirm shape with a picture, not the hint alone."],"related":["t05/descriptive-statistics","t05/range-variance-and-standard-deviation","t05/skewness-and-kurtosis","t03/expected-value"],"checklist":["I can compute mean, median and mode of a small dataset by hand.","I can predict which center an outlier will move and which it will not.","I can choose the right center for skewed, symmetric or categorical data.","I can use mean-median disagreement as a skew diagnostic.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Data 2, 4, 4, 7, 8. The mean \\(\\bar{x}\\) = ?","a":5,"tol":0.01,"s":"\\(25/5 = 5\\) — the balance point of the five values."},{"t":"num","q":"Data 1, 2, 3, 4, 100. The median = ?","a":3,"tol":0.01,"s":"Sorted middle of five values — the 100 cannot move a rank. (The mean, 22, can be moved by it.)"},{"t":"mcq","q":"For household incomes with a long right tail, the best “typical income” is the:","o":["Median","Mean","Mode","Range"],"c":0,"s":"The tail inflates the mean; the median stays where half of households actually are."},{"t":"mcq","q":"The only center defined for nominal data (like blood types) is the:","o":["Mode","Mean","Median","Midrange"],"c":0,"s":"Labels cannot be summed or sorted — “most frequent” is the only meaningful center."}],"viz":"mv-central-tendency","viz_params":{},"prev":{"title":"Descriptive Statistics","file":"descriptive-statistics.html"},"next":{"title":"Range, Variance and Standard Deviation","file":"range-variance-and-standard-deviation.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/descriptive.js?v=2"></script>
+<script src="../visualizations/inference.js?v=2"></script>
+<script src="../visualizations/tests.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

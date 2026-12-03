@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uniform Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/uniform-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Uniform Distribution","summary":"Flat randomness: every value equally likely. Discrete uniform for dice, continuous uniform for intervals — the no-information distribution.","n":9,"total":25,"minutes":16,"definition":"Two flat siblings share the name. <strong>Discrete uniform<\/strong>: \\( n \\) equally likely values from \\( a \\) to \\( b \\), each with \\( P(X = x) = 1/n \\) where \\( n = b - a + 1 \\); mean \\( (a+b)/2 \\), variance \\( (n^2 - 1)/12 \\). <strong>Continuous Uniform(a, b)<\/strong>: density \\( f(x) = 1/(b-a) \\) on \\([a, b]\\) (zero elsewhere); mean \\( (a+b)/2 \\), variance \\( (b-a)^2/12 \\); CDF \\( F(x) = (x-a)/(b-a) \\), a straight ramp from 0 to 1.","analogy":"A perfectly fair roulette of numbers: no value is favored, so all you know is “somewhere in between”. This is what randomness sounds like before any learning happens — and, literally, what a computer's random() function hands you. Every fancier distribution in this topic is manufactured FROM the uniform.","why":"The uniform is the seed of everything. Simulation starts from U(0, 1) (inverse-CDF sampling turns it into any distribution); Bayesian priors of ignorance are uniform; rounding errors are uniform; shuffling and hashing demand uniform indices. It is also the maximum-entropy distribution on a bounded interval — “no assumption” made mathematically precise.","when":"No reason to prefer any value: random PINs and tokens, round-off noise, bootstrap resampling indices, Monte Carlo points scattered over a region, waiting within a known schedule (a bus that arrives “any time in the next 10 minutes”).","applications":["Pseudo-random number generation: U(0,1) feeds every other distribution","Hashing, shuffling, and sampling indices uniformly in ML pipelines","Monte Carlo integration: uniform points probe the region","Rounding-error models in numerical computing (error \\( \\sim \\) Uniform\\((-0.5, 0.5)\\))"],"how":["Decide discrete (a list of values) or continuous (an interval).","Discrete: count \\( n = b - a + 1 \\) values and give each mass \\( 1/n \\).","Continuous: set the density height \\( 1/(b-a) \\); probability of any subinterval is its length times that height.","Center: both versions sit at the midpoint \\( (a+b)/2 \\).","Spread: continuous \\( (b-a)^2/12 \\), discrete \\( (n^2-1)/12 \\) — wider range, quadratically more variance; the divisor 12 is the family's fingerprint."],"math":[{"f":"$$f(x) = \\frac{1}{b - a} \\; \\text{for} \\; a \\le x \\le b, \\;\\; 0 \\; \\text{elsewhere}$$","e":"The continuous density: a flat plateau. Height and width trade off through normalization — squeeze the interval and the plateau must rise so the area stays 1."},{"f":"$$\\mathbb{E}[X] = \\frac{a + b}{2}, \\;\\; \\text{Var}(X) = \\frac{(b - a)^2}{12}$$","e":"Midpoint mean (perfect symmetry) and the \\( /12 \\) variance. The discrete version replaces \\( (b-a)^2 \\) with \\( n^2 - 1 \\): for a die, \\( (36 - 1)/12 = 35/12 \\approx 2.92 \\)."},{"f":"$$P(c \\le X \\le d) = \\frac{d - c}{b - a}$$","e":"The beautiful consequence of flatness: probability is simply the FRACTION of the interval you occupy. \\([0, 10]\\): landing in \\([2, 5]\\) is \\( 3/10 \\). No other family makes intervals this easy."}],"params":[["\\( a, b \\)","endpoints — slide and stretch the flat block"],["\\( 1/(b-a) \\)","density height — rises as the interval narrows"],["\\( (a+b)/2 \\)","midpoint mean, identical in discrete and continuous versions"],["\\( (b-a)^2/12 \\)","continuous variance — the /12 signature"],["\\( F(x) = (x-a)/(b-a) \\)","linear CDF: the ramp that inverse-CDF sampling exploits"]],"examples":[{"q":"A fair die: distribution, mean, variance?","a":"Discrete uniform over 6 values: mean \\( 3.5 \\), variance \\( 35/12 \\approx 2.92 \\), \\( \\sigma \\approx 1.71 \\)."},{"q":"\\( X \\sim \\text{Uniform}(0, 10) \\): find \\( P(X \\le 4) \\) and the variance.","a":"\\( P(X \\le 4) = 4/10 = 0.4 \\); variance \\( 100/12 \\approx 8.33 \\), \\( \\sigma \\approx 2.89 \\)."},{"q":"Rounding to the nearest integer introduces error \\( \\sim \\text{Uniform}(-0.5, 0.5) \\). Its variance?","a":"\\( 1^2/12 \\approx 0.083 \\) — the classic \\( 1/12 \\) quantization-noise figure in signal processing."},{"q":"\\( X \\sim \\text{Uniform}(0, 1) \\): what is \\( P(X > 0.7) \\)?","a":"\\( 0.3 \\) — the tail beyond 0.7 occupies 30% of the interval."}],"mistakes":[{"w":"Treating the density height as a probability.","r":"On \\([0, 10]\\) the height is 0.1; the probability of \\([2, 5]\\) is \\( 3 \\times 0.1 = 0.3 \\). Height × width, always."},{"w":"Proposing a uniform distribution over ALL real numbers.","r":"It cannot be normalized — infinite width forces zero height. Uniforms need finite intervals; on the whole line the closest analogue is improper and unusable."},{"w":"Using \\( (n^2-1)/12 \\) for the continuous case.","r":"That is the discrete formula (in terms of the count \\( n \\)). Continuous variance is \\( (b-a)^2/12 \\) — related, but not interchangeable."}],"edge":["Flatness is fragile: the sum of two independent U(0,1) variables is already triangular, and sums of many turn bell-shaped — the CLT erases uniformity.","Among all distributions on a bounded interval with fixed width, the uniform has the largest entropy — the rigorous meaning of “no information” (Topic 06)."],"related":["t03/pmf-pdf-and-cdf","t04/discrete-and-continuous-distributions","t04/distribution-fitting","t06/entropy-and-shannon-entropy"],"checklist":["I can write the PMF and PDF for both uniform versions.","I can compute means and variances (the /12 rule) from scratch.","I can price any subinterval as a fraction of the range.","I can explain why the uniform underlies random number generation.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( X \\sim \\text{Uniform}(0, 10) \\): \\( \\text{Var}(X) = \\) ? (round to 2 decimals)","a":8.33,"tol":0.05,"s":"\\( 100/12 \\approx 8.333 \\)."},{"t":"num","q":"\\( X \\sim \\text{Uniform}(0, 10) \\): \\( P(2 \\le X \\le 5) = \\) ?","a":0.3,"tol":0.01,"s":"Width 3 out of 10: \\( 0.3 \\)."},{"t":"mcq","q":"The density height of Uniform(a, b) is:","o":["b − a","1/(b − a)","1/12","(a + b)/2"],"c":1,"s":"Normalization forces height × width = 1."},{"t":"mcq","q":"A fair six-sided die is an example of:","o":["Continuous uniform","Discrete uniform","Binomial","Geometric"],"c":1,"s":"Six equally likely isolated values: the discrete uniform in its purest form."}],"viz":"mv-uniform-dice","viz_params":{},"prev":{"title":"Hypergeometric Distribution","file":"hypergeometric-distribution.html"},"next":{"title":"Normal and Standard Normal Distribution","file":"normal-and-standard-normal-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

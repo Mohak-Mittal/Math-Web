@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directional Derivatives — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t02/directional-derivatives","topicId":"t02","topicShort":"Calculus","topicTitle":"Calculus and Matrix Calculus","title":"Directional Derivatives","summary":"The slope in ANY chosen direction — a dot product with the gradient that generalizes partials to every path.","n":12,"total":25,"minutes":18,"definition":"The <strong>directional derivative<\/strong> \\(D_{\\vec{u}} f\\) measures how fast \\(f\\) changes when you step in a specific unit direction \\(\\vec{u}\\): \\(D_{\\vec{u}} f = \\nabla f \\cdot \\vec{u}\\). Partials are the special cases along the coordinate axes; this works for EVERY direction — the slope of the surface sliced along any heading.","analogy":"On a mountainside, your eastward slope and northward slope are fixed facts (partials), but you can walk ANY heading — and each heading has its own steepness. The directional derivative is the steepness of your chosen path; walking with the compass needle (gradient) is steepest.","why":"Optimization and analysis constantly ask slope-in-a-direction: “if I adjust these weights in this particular direction, does the loss fall?” The answer is a dot product with the gradient — and maximizing that dot product over directions proves the gradient is steepest. It's also the math behind line search and projected updates.","when":"Used in line search (evaluate loss decrease along the search direction), conjugate-gradient methods, analyzing sensitivity along feature combinations, and proving that \\(\\nabla f\\) is the steepest-ascent direction.","applications":["Line search in optimization: predict the loss change along the proposed step direction","Sensitivity along any linear combination of inputs (not just single features)","Proof tool: gradient = steepest ascent direction via max dot product","Physics: flux and flow rates across chosen directions"],"how":["Choose the direction \\(\\vec{d}\\) of interest and NORMALIZE it: \\(\\vec{u} = \\vec{d}/\\|\\vec{d}\\|\\) (so speed doesn't pollute the slope).","Compute the gradient \\(\\nabla f\\) at the point.","Take the dot product: \\(D_{\\vec{u}} f = \\nabla f \\cdot \\vec{u}\\) — one number: the slope along that heading.","Interpret: positive = \\(f\\) rises that way; negative = falls; zero = level (that direction is tangent to a contour).","Maximize over all \\(\\vec{u}\\): the best is \\(\\vec{u} = \\nabla f/\\|\\nabla f\\|\\), giving slope \\(\\|\\nabla f\\|\\) — the gradient is the champion direction."],"math":[{"f":"$$D_{\\vec{u}} f = \\nabla f \\cdot \\vec{u} = \\sum_i \\frac{\\partial f}{\\partial x_i} u_i$$","e":"The formula: gradient dotted with the unit direction. For \\(f = x^2 + y^2\\) at \\( (1,1)\\): \\(\\nabla f = (2,2)\\); toward \\(\\vec{u} = (0,1)\\): slope 2; toward \\( (1,1)/\\sqrt2\\): slope \\(2\\sqrt2\\) — diagonal is steeper than any axis."},{"f":"$$D_{\\vec{u}} f = \\|\\nabla f\\| \\cos\\theta$$","e":"The geometric view: slope along \\(\\vec{u}\\) = full steepness \\(\\|\\nabla f\\|\\) times the cosine of the angle between them. Aligned (\\(\\theta=0\\)): full slope; perpendicular (\\(90^\\circ\\)): zero — walking a contour; opposed: steepest descent."}],"params":[["\\(\\vec{u}\\)","the UNIT direction vector of interest (must be normalized!)"],["\\(D_{\\vec{u}} f\\)","the directional derivative: slope of \\(f\\) along \\(\\vec{u}\\)"],["\\(\\theta\\)","angle between \\(\\nabla f\\) and \\(\\vec{u}\\); \\(\\cos\\theta\\) scales the slope"],["\\(\\|\\nabla f\\|\\)","the maximum possible directional slope — achieved along the gradient itself"],["zero directional derivative","direction is tangent to a level set (contour) — no height change"]],"examples":[{"q":"\\(f(x,y) = x^2 + y^2\\) at \\( (1, 2)\\). Find the directional derivative toward \\( (3, 4)\\) (unnormalized).","a":"\\(\\nabla f = (2, 4)\\). Normalize: \\(\\|(3,4)\\| = 5\\), \\(\\vec{u} = (0.6, 0.8)\\). \\(D_{\\vec{u}}f = 2(0.6) + 4(0.8) = 4.4\\) — climbing at slope 4.4 in that heading (further from the origin: uphill)."},{"q":"In which direction does \\(f(x, y) = x^2 + y^2\\) DECREASE fastest at \\( (1, 2)\\)?","a":"Fastest decrease = opposite the gradient: \\(\\vec{u} = -\\nabla f/\\|\\nabla f\\| = -(2,4)/\\sqrt{20}\\) — pointing at the origin, the bowl's bottom, with slope \\( -\\sqrt{20} \\approx -4.47\\). Gradient descent takes exactly this heading."},{"q":"Why must \\(\\vec{u}\\) be a unit vector?","a":"The dot product scales with \\(\\|\\vec{u}\\|\\): a LONGER vector would fake a steeper slope. \\(D_{\\vec{u}}f\\) means “slope per unit distance walked” — only unit vectors measure that honestly. Comparing directions is only fair at equal length."},{"q":"What does \\(D_{\\vec{u}} f = 0\\) tell you?","a":"That heading is level — tangent to the contour through the point. If ALL directions give zero (gradient itself is zero), you're at a flat point: peak, valley floor, or saddle."}],"mistakes":[{"w":"Forgetting to normalize \\(\\vec{u}\\).","r":"Unnormalized directions inflate the slope by their length: \\(\\nabla f\\cdot(3,4)\\) ≠ slope in that direction — it's 5× too big. Always divide by \\(\\|\\vec{d}\\|\\) first."},{"w":"Believing the directional derivative is a new kind of derivative needing new rules.","r":"It's just \\(\\nabla f \\cdot \\vec{u}\\) — partials you already have, combined by a dot product. The new part is only the interpretation (a heading, not an axis)."}],"edge":["At points where the gradient is zero, every directional derivative is zero — the surface is momentarily level in all headings (saddles hide here).","For non-smooth functions, directional derivatives may differ from the limit along curved paths — directional slope ≠ total derivative unless the gradient exists and is continuous."],"related":["t02/gradient-vectors","t02/partial-derivatives","t07/gradient-based-optimization","t01/dot-product-and-cross-product"],"checklist":["I can compute a directional derivative via \\(\\nabla f \\cdot \\vec{u}\\) with proper normalization.","I can explain the \\(\\|\\nabla f\\|\\cos\\theta\\) geometry.","I can prove/argue that the gradient is the steepest direction.","I can interpret a zero directional derivative as a contour direction.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\\\(f = x^2 + y^2\\\\) at \\\\( (1, 1)\\\\), direction \\\\(\\vec{u} = (1, 0)\\\\). \\\\(D_{\\vec{u}} f = \\) ?","a":2,"tol":0.01,"s":"\\\\(\\nabla f = (2, 2)\\\\); dot with (1,0) = 2 — the \\\\(x\\\\)-partial, as expected."},{"t":"mcq","q":"The steepest possible descent direction at a point is:","o":["\\(-\\nabla f / \\|\\nabla f\\|\\)","Any axis direction","The tangent to the contour","\\(+\\nabla f\\)"],"c":0,"s":"Opposite the normalized gradient — maximal descent since alignment maximizes \\\\(\\|\\nabla f\\|\\cos\\theta\\\\) negatively."},{"t":"mcq","q":"\\\\(D_{\\vec{u}} f = 0\\\\) for a specific unit \\\\(\\vec{u}\\) means moving that way:","o":["Keeps \\(f\\) constant to first order — along the contour","Increases \\(f\\) fastest","Is impossible","Guarantees a minimum"],"c":0,"s":"Zero slope along the heading = level direction = tangent to the level set."},{"t":"mcq","q":"Why normalize the direction vector before taking the dot product?","o":["So the result is a true per-unit-distance slope, comparable across directions","To make the math easier","Because gradients require it","To avoid negatives"],"c":0,"s":"Unnormalized vectors scale the dot product by their length — comparing slopes would be unfair."}],"viz":"mv-gradient-surface","viz_params":{},"prev":{"title":"Gradient Vectors","file":"gradient-vectors.html"},"next":{"title":"Jacobian Matrices","file":"jacobian-matrices.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/functions.js?v=2"></script>
+<script src="../visualizations/derivatives.js?v=2"></script>
+<script src="../visualizations/multivar.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

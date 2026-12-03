@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.</title>
+<meta name="description" content="MathVerse: an interactive 3D mathematics learning platform. Level 01 — Mathematical Foundations for AI, Machine Learning and Data Science.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="global/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="global/css/variables.css?v=2">
+<link rel="stylesheet" href="global/css/global.css?v=2">
+<link rel="stylesheet" href="global/css/components.css?v=2">
+<link rel="stylesheet" href="global/css/animations.css?v=2">
+<link rel="stylesheet" href="global/css/responsive.css?v=2">
+</head>
+<body data-page="home" data-depth="0">
+
+<div id="app-header"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div id="hero-canvas" aria-hidden="true"></div>
+  <div class="orb b" style="width:280px;height:280px;top:-80px;left:-60px"></div>
+  <div class="orb v" style="width:240px;height:240px;bottom:-90px;right:6%;animation-delay:-3s"></div>
+  <div class="orb c" style="width:180px;height:180px;top:8%;right:-40px;animation-delay:-6s"></div>
+  <div class="hero-inner">
+    <span class="eyebrow" id="hero-eyebrow">Level 01 · Mathematical Foundations for AI &amp; ML</span>
+    <h1>Understand Mathematics.<br>Visualize Everything.</h1>
+    <p class="sub">A premium interactive laboratory for learning the mathematics behind Artificial Intelligence,
+    Machine Learning and Data Science — from your first vector to Markov chains, with every idea made visible
+    in interactive 3D. No accounts, no installs: your progress lives in your browser.</p>
+    <div class="hero-search mv-search">
+      <span class="s-ico" id="hero-s-ico"></span>
+      <input id="hero-search-input" type="search" placeholder="Search 200+ concepts — try “eigenvector”, “Bayes”, “entropy”…" autocomplete="off" aria-label="Search all concepts">
+      <div class="mv-search-results" id="hero-search-results"></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="topics/01-linear-algebra/index.html" id="cta-start">Start Level 01</a>
+      <a class="btn btn-ghost" href="#roadmap">View the learning roadmap</a>
+    </div>
+    <div class="row-flex mt-3" style="justify-content:center" id="hero-stats"></div>
+  </div>
+</section>
+
+<div class="home-sec">
+
+  <!-- ================= CONTINUE LEARNING ================= -->
+  <section class="anim-in" id="sec-continue" style="margin-top:-30px;position:relative;z-index:3">
+    <div class="continue-card" id="continue-slot"></div>
+  </section>
+
+  <!-- ================= OVERALL PROGRESS ================= -->
+  <section class="mt-3 reveal">
+    <div class="sec-title"><div><span class="kicker">Your dashboard</span><h2>Overall progress</h2></div><div class="line"></div></div>
+    <div class="two-col">
+      <div class="card">
+        <h3 class="panel-title" id="overall-title">Completed lessons</h3>
+        <div class="row-flex" style="gap:22px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <div class="pbar" style="height:12px"><div id="overall-bar" style="width:0%"></div></div>
+            <div class="prog-label"><span id="overall-label">0% of the curriculum mastered</span><span id="overall-count">0 / 0</span></div>
+            <p class="muted mt-1">A lesson counts as mastered only when you personally check every item of its mastery checklist — MathVerse never marks lessons complete on its own.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="panel-title" id="chart-title">Mastery by topic</h3>
+        <div id="topic-progress-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUBJECT CARDS ================= -->
+  <section class="mt-3" id="subjects">
+    <div class="sec-title"><div><span class="kicker">Curriculum</span><h2>Nine subjects, one foundation</h2></div><div class="line"></div></div>
+    <div class="subject-grid" id="subject-grid"></div>
+  </section>
+
+  <!-- ================= LEARNING ROADMAP ================= -->
+  <section class="mt-3" id="roadmap">
+    <div class="sec-title"><div><span class="kicker">Suggested path</span><h2>Learning roadmap</h2></div><div class="line"></div></div>
+    <p class="muted mb-2" style="max-width:760px">Follow the topics in order — each builds on the last. Linear algebra gives you the language, calculus the
+    dynamics, probability the uncertainty, statistics the judgment, and the remaining subjects the advanced machinery used across modern AI.</p>
+    <div class="roadmap" id="roadmap-list"></div>
+  </section>
+
+  <!-- ================= RECENTLY STUDIED + BOOKMARKS ================= -->
+  <section class="mt-3">
+    <div class="two-col">
+      <div class="card reveal">
+        <h3 class="panel-title" id="recent-title">Recently studied</h3>
+        <div id="recent-slot"></div>
+      </div>
+      <div class="card reveal">
+        <h3 class="panel-title" id="bookmarks-title">Bookmarks</h3>
+        <div id="bookmarks-slot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEARNING STATISTICS ================= -->
+  <section class="mt-3" id="stats">
+    <div class="sec-title"><div><span class="kicker">Analytics</span><h2>Learning statistics</h2></div><div class="line"></div></div>
+    <div class="stat-grid" id="stat-grid"></div>
+  </section>
+</div>
+
+<div id="app-footer"></div>
+
+<script src="global/vendor/three/three.min.js?v=2"></script>
+<script src="global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="global/vendor/katex/katex.min.js?v=2"></script>
+<script src="global/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="curriculum/concept-index.js?v=2"></script>
+<script src="curriculum/curriculum.js?v=2"></script>
+<script src="global/js/utilities.js?v=2"></script>
+<script src="global/js/storage.js?v=2"></script>
+<script src="global/js/theme.js?v=2"></script>
+<script src="global/js/progress.js?v=2"></script>
+<script src="global/js/navigation.js?v=2"></script>
+<script src="global/js/search.js?v=2"></script>
+<script src="global/js/quiz.js?v=2"></script>
+<script src="global/js/viz-engine.js?v=2"></script>
+<script src="global/js/app.js?v=2"></script>
+<script>
+  // hero search icon
+  document.getElementById("hero-s-ico").innerHTML = MVU.icon("search", 16);
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditional Mutual Information — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t06/conditional-mutual-information","topicId":"t06","topicShort":"Info Theory","topicTitle":"Information Theory","title":"Conditional Mutual Information","summary":"\\( I(X; Y \\mid Z) \\): the bits X and Y still share AFTER you already know Z — conditioning can create or destroy information.","n":13,"total":22,"minutes":19,"definition":"The <strong>conditional mutual information<\/strong> \\( I(X; Y \\mid Z) = H(X \\mid Z) - H(X \\mid Y, Z) \\) is the average mutual information between X and Y computed inside the subpopulation defined by each value of Z, weighted by \\( P(z) \\). It can be smaller than \\( I(X; Y) \\) (Z explains the connection), larger (Z unlocks a hidden link), or equal. Markov chains give \\( I(X; Y \\mid Z) = 0 \\) for the right conditioning; the XOR construction gives \\( I(X; Y) = 0 \\) but \\( I(X; Y \\mid Z) = 1 \\) bit.","analogy":"Umbrellas and wet streets are correlated — until you condition on the weather forecast; then the direct link collapses (Z explained it away). Reverse: two strangers' arrival times are independent — until you learn they shared a taxi; conditioning on the taxi reveals perfect coordination (Z created the link). Conditioning re-prices everything, including dependence itself.","why":"CMI separates direct from mediated influence: it underlies conditional-independence testing in causal discovery, d-separation in graphical models, redundancy-aware feature selection (mRMR scores relevance minus redundancy), and interaction analysis. It also explains a common modeling surprise: adding a feature changed what the other features mean, because all information statements are now conditional on the new set.","when":"Testing conditional independence (graphs, causal discovery), detecting interactions between features, selecting features with redundancy control, and analyzing what a representation keeps once some variable is already given.","applications":["Causal discovery: the PC algorithm and friends run conditional-independence (CMI) tests","Feature selection: mRMR scores relevance \\( I(f; \\text{label}) \\) minus redundancy with chosen features","Graphical models: d-separation statements are \\( I(X; Y \\mid Z) = 0 \\) claims","Interpretability: does feature Y still matter once Z is already in the model?"],"how":["For each value z of Z: restrict the joint table to that slice and renormalize into conditional distributions.","Compute \\( I(x; y) \\) within the slice from its two-dimensional marginal.","Weight each slice's MI by \\( P(z) \\) and sum: that is \\( I(X; Y \\mid Z) \\).","Cross-check via the entropy formula \\( H(X \\mid Z) - H(X \\mid Y, Z) \\).","Run the XOR sanity check: X, Y independent fair bits, \\( Z = X \\oplus Y \\) written as XOR: \\( I(X; Y) = 0 \\) yet \\( I(X; Y \\mid Z) = 1 \\) — conditioning CREATED a bit of connection."],"math":[{"f":"$$I(X; Y \\mid Z) = H(X \\mid Z) - H(X \\mid Y, Z)$$","e":"Definition: the leftover uncertainty about X given Z, minus what remains when Y also arrives — the bits Y uniquely contributes on top of Z. For the XOR triple: \\( H(X \\mid Z) = 1 \\) (Z alone leaves X fair), \\( H(X \\mid Y, Z) = 0 \\) (X = Y XOR Z exactly), so \\( I = 1 \\) bit."},{"f":"$$I(X; Y, Z) = I(X; Z) + I(X; Y \\mid Z)$$","e":"The chain rule for information: the total bits X shares with the pair (Y, Z) split into what Z alone gives plus what Y adds once Z is known. Conditioning changes WHERE bits are counted, never how many exist — this bookkeeping prevents paradoxes."},{"f":"$$I(X; Y \\mid Z) = 0 \\iff X \\perp Y \\mid Z$$","e":"Conditional independence — the atom of graphical models. Markov chains satisfy it for non-adjacent nodes: in \\( X \\to Z \\to Y \\), past and future are independent given the present. Both surprise directions exist: common causes destroy dependence when conditioned on, colliders (like XOR) create it."}],"params":[["\\( I(X; Y \\mid Z) \\)","average MI between X and Y inside each Z-slice, weighted by P(z)"],["\\( H(X \\mid Z) - H(X \\mid Y, Z) \\)","the entropy route to computing it"],["\\( P(z) \\)","slice weights: rare z-values contribute little to the average"],["explaining away","common cause: dependence before conditioning, independence after"],["collider","XOR-style: independence before conditioning, dependence after"]],"examples":[{"q":"X, Y independent fair bits, Z = X XOR Y: compute I(X; Y | Z).","a":"1 bit: \\( H(X \\mid Z) = 1 \\) and \\( H(X \\mid Y, Z) = 0 \\) — conditioning created a full bit of connection."},{"q":"The same triple: what is I(X; Y)?","a":"0 — before conditioning, the two coins share nothing."},{"q":"X = Y = Z (all the same fair bit). What are I(X; Y) and I(X; Y | Z)?","a":"\\( I(X; Y) = 1 \\) but \\( I(X; Y \\mid Z) = 0 \\) — conditioning on Z explained everything away."},{"q":"How can I(X; Y | Z) exceed I(X; Y)?","a":"Z can reveal the mechanism coupling X and Y (the shared taxi, the XOR key): within each z-slice the pair moves in lockstep, and the weighted average can exceed the marginal connection."}],"mistakes":[{"w":"Assuming conditioning always reduces information, like entropy.","r":"Entropy obeys \\( H(X \\mid Y, Z) \\le H(X \\mid Z) \\), but \\( I(X; Y \\mid Z) \\) versus \\( I(X; Y) \\) has NO fixed ordering: either direction is possible. The XOR and common-cause examples are the two canonical surprises."},{"w":"Testing conditional independence with the marginal test.","r":"\\( I(X; Y) = 0 \\) does not imply \\( I(X; Y \\mid Z) = 0 \\) (XOR proves it), and \\( I(X; Y) > 0 \\) can coexist with \\( I(X; Y \\mid Z) = 0 \\) (common cause). Always condition explicitly."},{"w":"Letting noisy rare slices distort the average.","r":"The definition weights by \\( P(z) \\); with estimated tables, rare slices have unstable MI estimates. Pool or smooth them before averaging."}],"edge":["CMI is symmetric in the pair but NOT in the conditioning variable: \\( I(X; Y \\mid Z) \\ne I(X; Z \\mid Y) \\) in general — Z plays a different role than the pair.","The interaction information \\( I(X; Y) - I(X; Y \\mid Z) \\) can be positive or negative, which is why it is rarely used as a plain magnitude score."],"related":["t06/mutual-information","t06/conditional-entropy","t09/markov-chains","t06/information-gain"],"checklist":["I can compute I(X; Y | Z) from slices of a joint table.","I can state both directions of the conditioning surprise (create and destroy).","I can use the chain rule \\( I(X; Y, Z) = I(X; Z) + I(X; Y \\mid Z) \\).","I can connect CMI = 0 to conditional independence and Markov chains.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"X, Y independent fair bits, Z = X XOR Y: I(X; Y | Z) in bits?","a":1,"tol":0.01,"s":"Conditioning on the XOR key creates 1 full bit of connection."},{"t":"num","q":"The same triple: I(X; Y) in bits?","a":0,"tol":0.01,"s":"Independent inputs share nothing marginally."},{"t":"mcq","q":"For the Markov chain X → Z → Y, I(X; Y | Z) is:","o":["0","1","equal to I(X; Y)","negative"],"c":0,"s":"The present screens the past from the future: conditional independence."},{"t":"mcq","q":"Which statement is TRUE?","o":["I(X; Y | Z) can be larger or smaller than I(X; Y)","Conditioning always reduces MI","CMI is symmetric in Z","CMI is always at most 1 bit"],"c":0,"s":"No fixed ordering exists — that is the whole point of this lesson."}],"viz":"mv-cmi-xor","viz_params":{},"prev":{"title":"Information Gain","file":"information-gain.html"},"next":{"title":"Binary Encoding","file":"binary-encoding.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/entropy.js?v=2"></script>
+<script src="../visualizations/coding.js?v=2"></script>
+<script src="../visualizations/apps.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* MathVerse — Topic styles: Optimization Theory */
+:root {
+  --topic-accent: #d0ab42;
+  --topic-soft: rgba(208,171,66,0.16);
+}
+/* Local topic-page identity */
+.topic-hero h1 { color: var(--tx-1); }
+.topic-hero .icon-big { color: var(--topic-accent); }
+.concept-row .c-n { color: var(--topic-accent); background: var(--topic-soft); }
+.ex-row .e-n { color: var(--topic-accent); }
+a.subject-card:hover { border-color: var(--topic-accent); }

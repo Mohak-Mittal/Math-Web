@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Entropy — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t06/cross-entropy","topicId":"t06","topicShort":"Info Theory","topicTitle":"Information Theory","title":"Cross-Entropy","summary":"Score a model's predictions with the truth's own probabilities: \\( H(p, q) = -\\sum p \\log_2 q \\) — the loss behind classifiers.","n":8,"total":22,"minutes":21,"definition":"The <strong>cross-entropy<\/strong> of the true distribution \\( p \\) under model \\( q \\) is \\( H(p, q) = -\\sum_x p(x) \\log_2 q(x) \\): the average surprise of real data when priced with the model's probabilities. It splits as \\( H(p, q) = H(p) + \\operatorname{KL}(p \\| q) \\ge H(p) \\), with equality only when \\( q = p \\). For one-hot truth (a hard label) it collapses to \\( -\\log_2 q(\\text{true class}) \\) — the familiar log-loss of classification.","analogy":"You print a codebook for distribution q while the world actually speaks p. Symbols q considers likely get short slots; if reality favors different symbols, you waste space. The waste per message is exactly \\( \\operatorname{KL}(p \\| q) \\), the unavoidable cost of speaking p itself is \\( H(p) \\), and the total bill is \\( H(p, q) \\).","why":"Cross-entropy is the default training loss for classification — logistic regression, softmax networks, language models — because minimizing it pushes q toward the true p, with clean gradients and an optimum that coincides with maximum likelihood. It also explains calibration: a confident wrong prediction (tiny q on the truth) is punished without mercy, which is exactly the behavior you want from a loss.","when":"Training and evaluating probabilistic models, comparing two distributions via \\( H(p, q) - H(p) = \\operatorname{KL}(p \\| q) \\), and reporting model quality in bits per symbol (the compression view) or nats per example (the ML view).","applications":["Classification losses: binary and categorical cross-entropy in every framework","Language models: bits per word or character equals the text's cross-entropy under the model","Maximum likelihood: minimizing \\( H(p, q) \\) on data is maximizing the log-likelihood","Knowledge distillation: matching a student model to a teacher's probabilities via cross-entropy"],"how":["Fix the truth p (a label distribution; one-hot for a single example) and the model q (its predicted probabilities).","Check q: it must be positive wherever p is positive — a zero where an event happens means infinite loss.","Compute \\( -\\sum_x p \\log_2 q \\) term by term; one-hot truth keeps a single term, \\( -\\log_2 q(\\text{true class}) \\).","Decompose: \\( H(p) + \\operatorname{KL}(p \\| q) \\). For one-hot p, \\( H(p) = 0 \\), so the loss is pure KL.","Worked 3-class case: truth one-hot on class 1, model (0.7, 0.2, 0.1) gives loss \\( -\\log_2 0.7 \\approx 0.515 \\) bits; a confident model (0.9, 0.05, 0.05) on the same truth gives 0.152 bits."],"math":[{"f":"$$H(p, q) = -\\sum_{x} p(x) \\log_2 q(x)$$","e":"Definition: the truth weights the surprises the MODEL claims. Truth (0.5, 0.5) with model (0.9, 0.1): \\( 0.5 \\times 0.152 + 0.5 \\times 3.322 = 1.737 \\) bits — the model's underdog case gets priced hard when it happens."},{"f":"$$H(p, q) = H(p) + \\operatorname{KL}(p \\| q) \\ge H(p)$$","e":"The decomposition: model cost = true cost + mismatch penalty. For (0.5, 0.5) versus (0.9, 0.1): \\( 1 + 0.737 = 1.737 \\) bits. Equality holds iff \\( q = p \\): a perfect model pays exactly \\( H(p) \\), the compression floor."},{"f":"$$H(p, q) = -\\log_2 q(c) \\qquad \\text{for one-hot p on class c}$$","e":"The classifier special case: with a certain label, the loss collapses to the surprise of the true class under the model. Model (0.7, 0.2, 0.1) with class 1 true: about 0.515 bits; if class 3 were true instead: \\( -\\log_2 0.1 \\approx 3.322 \\) bits — same model, very different bills."}],"params":[["\\( H(p, q) \\)","cross-entropy: average surprise of truth p priced by model q"],["\\( p \\)","the true distribution (one-hot for a single hard label)"],["\\( q \\)","the model's probabilities: must be positive wherever p is"],["\\( H(p) \\)","the floor: cross-entropy can never beat the true entropy"],["\\( \\operatorname{KL}(p \\| q) \\)","the excess \\( H(p, q) - H(p) \\): pure mismatch penalty"]],"examples":[{"q":"Truth one-hot on class 1, model (0.7, 0.2, 0.1). Loss?","a":"\\( -\\log_2 0.7 \\approx 0.515 \\) bits — only the true class's price counts."},{"q":"Truth (0.5, 0.5), model (0.9, 0.1). What is H(p, q)?","a":"\\( 0.5 \\times 0.152 + 0.5 \\times 3.322 \\approx 1.737 \\) bits = \\( H(p) \\) of 1 plus KL of 0.737."},{"q":"Same truth (0.5, 0.5), model (0.5, 0.5). Loss?","a":"Exactly 1 bit = \\( H(p) \\): a perfect model pays the floor and the KL vanishes."},{"q":"Model outputs (0.6, 0.4) but the truth is one-hot on class 2. Loss?","a":"\\( -\\log_2 0.4 \\approx 1.322 \\) bits — betting on the wrong class is expensive."}],"mistakes":[{"w":"Swapping the roles: computing \\( -\\sum q \\log_2 p \\).","r":"The TRUTH does the weighting: \\( H(p, q) \\) prices the world as it is using the model's beliefs. Swapped, you get \\( H(q, p) \\), a different number unless \\( p = q \\)."},{"w":"Letting q hit 0 where the truth is positive.","r":"\\( -\\log_2 0 = \\infty \\): one impossible-but-observed event makes the loss infinite. Libraries clamp probabilities with a small epsilon for exactly this reason."},{"w":"Comparing cross-entropies computed against different truths.","r":"\\( H(p, q) \\) bundles the truth's own entropy with the mismatch. Compare mismatch via KL, or keep p fixed when comparing models."}],"edge":["Soft labels are legitimate truths: distillation uses teacher probabilities as p, and \\( H(p, q) \\) then includes the irreducible \\( H(p) \\) — the student cannot beat the teacher's own uncertainty.","Bits versus nats: frameworks report nats (natural log); multiply by \\( \\log_2 e \\approx 1.443 \\) to read bits."],"related":["t06/kullback-leibler-divergence","t07/cross-entropy-loss","t06/entropy-and-shannon-entropy","t06/information-theory-in-neural-networks"],"checklist":["I can compute H(p, q) for one-hot and soft truths.","I can decompose \\( H(p, q) = H(p) + \\operatorname{KL}(p \\| q) \\) and interpret each part.","I can explain why q = 0 on a possible event is catastrophic.","I can say why cross-entropy (not MSE) trains classifiers.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Truth one-hot on class 1, model (0.7, 0.2, 0.1). Cross-entropy in bits (3 decimals)?","a":0.515,"tol":0.01,"s":"\\( -\\log_2 0.7 \\approx 0.515 \\)."},{"t":"num","q":"Truth (0.5, 0.5), model (0.9, 0.1). H(p, q) in bits (3 decimals)?","a":1.737,"tol":0.01,"s":"\\( 0.5 \\times 0.152 + 0.5 \\times 3.322 = 1.737 \\)."},{"t":"mcq","q":"H(p, q) is minimized over q at:","o":["q = p","q = uniform","q one-hot on the most likely class","q = 0 everywhere"],"c":0,"s":"\\( \\operatorname{KL}(p \\| q) \\ge 0 \\) with equality iff \\( q = p \\); then \\( H(p, q) = H(p) \\), the floor."},{"t":"mcq","q":"Truth one-hot on class 2, model (0.6, 0.3, 0.1). The loss is:","o":["\\( -\\log_2 0.3 \\approx 1.737 \\) bits","\\( -\\log_2 0.6 \\approx 0.737 \\) bits","0.3 bits","1 bit"],"c":0,"s":"The TRUE class does the pricing: \\( -\\log_2 0.3 \\approx 1.737 \\) bits."}],"viz":"mv-cross-entropy","viz_params":{},"prev":{"title":"Conditional Entropy","file":"conditional-entropy.html"},"next":{"title":"Kullback-Leibler Divergence","file":"kullback-leibler-divergence.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/entropy.js?v=2"></script>
+<script src="../visualizations/coding.js?v=2"></script>
+<script src="../visualizations/apps.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

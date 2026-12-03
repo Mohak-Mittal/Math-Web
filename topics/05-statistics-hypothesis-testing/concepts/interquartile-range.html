@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interquartile Range — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t05/interquartile-range","topicId":"t05","topicShort":"Statistics","topicTitle":"Statistics and Hypothesis Testing","title":"Interquartile Range","summary":"The IQR is the width of the box holding the middle 50% of your data — a spread measure the tails cannot touch, and the engine of the outlier fences.","n":9,"total":29,"minutes":16,"definition":"The <strong>interquartile range<\/strong> \\(\\text{IQR} = Q_3 - Q_1\\) is the distance between the 75th and 25th percentiles: the span containing the central half of the data. Because it is built from positions, not magnitudes, extreme values cannot inflate it. Multiplied by 1.5, it becomes the standard <strong>outlier fences<\/strong>: \\(Q_1 - 1.5\\,\\text{IQR}\\) and \\(Q_3 + 1.5\\,\\text{IQR}\\).","analogy":"Measuring a crowd's height by ignoring the basketball players at the door and the children under the table: the IQR describes the bulk of the crowd — the middle half — and refuses to be bossed by the edges. The range would change if one giraffe walked in; the IQR would not even notice.","why":"Real data has tails and typos. For skewed distributions (income, latency, insurance claims) the SD is dominated by exactly the extreme values you least trust, while the IQR stays stable. That stability is why boxplots report the IQR, why robust pipelines use it for outlier screening, and why p25–p75 bands are the honest spread language for skewed metrics.","when":"Used whenever data is skewed or possibly contaminated: salaries, house prices, response times, medical lengths-of-stay; in boxplots (the box width IS the IQR); in the 1.5·IQR outlier rule; and as the default spread for ordinal-friendly reporting where means are debatable.","applications":["Boxplot construction: the box spans \\(Q_1\\) to \\(Q_3\\) by definition","Outlier screening: values beyond \\(Q_1 - 1.5\\,\\text{IQR}\\) or \\(Q_3 + 1.5\\,\\text{IQR}\\) get flagged","Salary and housing reports: p25–p75 bands instead of fragile ranges","Robust data cleaning: scale features by IQR when outliers poison the SD"],"how":["Sort the data and split at the median. For 10, 12, 12, 13, 13, 14, 15, 40 (\\(n = 8\\)): median \\(= (13+13)/2 = 13\\).","Find \\(Q_1\\): median of the lower half 10, 12, 12, 13 → \\(Q_1 = 12\\).","Find \\(Q_3\\): median of the upper half 13, 14, 15, 40 → \\(Q_3 = (14+15)/2 = 14.5\\).","Subtract: \\(\\text{IQR} = 14.5 - 12 = 2.5\\). The middle half of the data spans just 2.5 units.","Compare with the range \\(40 - 10 = 30\\): the single 40 multiplies the range twelvefold while the IQR stays calm — that is resistance in action."],"math":[{"f":"$$\\text{IQR} = Q_3 - Q_1 = 14.5 - 12 = 2.5$$","e":"Box width = span of the middle 50%. About 25% of values lie below \\(Q_1\\), 50% between \\(Q_1\\) and \\(Q_3\\), 25% above \\(Q_3\\). It is a positional quantity — change the 40 into 400 and the IQR does not move a hair."},{"f":"$$\\text{lower fence} = Q_1 - 1.5\\,\\text{IQR} = 12 - 3.75 = 8.25 \\qquad \\text{upper fence} = Q_3 + 1.5\\,\\text{IQR} = 14.5 + 3.75 = 18.25$$","e":"The 1.5·IQR rule: values outside these fences are flagged as outliers. Here 40 clears the upper fence 18.25 by a mile — flagged. The 1.5 is a convention (Tukey's), not a law; 3.0·IQR flags only “far out” points."},{"f":"$$\\text{skew check: } Q_3 - Q_2 \\;\\text{vs}\\; Q_2 - Q_1 \\;\\Rightarrow\\; 1.5 \\;\\text{vs}\\; 1.0 \\;\\Rightarrow\\; \\text{mild right skew}$$","e":"A boxplot bonus: if the upper box half \\((Q_3 - Q_2)\\) is longer than the lower \\((Q_2 - Q_1)\\), the middle bulk itself leans right — skew visible without any formula. Here 14.5 − 13 = 1.5 versus 13 − 12 = 1.0: mild right skew, even before the outlier speaks."}],"params":[["\\(Q_3 - Q_1\\)","the IQR — span of the central 50% of sorted data"],["1.5","the fence multiplier — Tukey's standard outlier threshold"],["\\(Q_1 - 1.5\\,\\text{IQR}\\)","lower fence — values below it are flagged"],["\\(Q_3 + 1.5\\,\\text{IQR}\\)","upper fence — values above it are flagged"],["resistance","positional measures (IQR, median) ignore magnitude of extremes"]],"examples":[{"q":"Data 10, 12, 12, 13, 13, 14, 15, 40. Report both spread measures.","a":"Range \\(= 40 - 10 = 30\\); IQR \\(= 14.5 - 12 = 2.5\\). The 40 owns the range but not the IQR — for describing typical spread, 2.5 is the honest number."},{"q":"Same data: which values do the 1.5·IQR fences flag?","a":"Fences 8.25 and 18.25. Everything lies inside except 40 — flagged as an outlier. Note 10 sits comfortably inside the lower fence: low-but-plausible is not outlier."},{"q":"Data 2, 4, 6, 8, 20: is 20 an outlier by the fence rule?","a":"Median 6; halves 2, 4 and 8, 20 give \\(Q_1 = 3\\), \\(Q_3 = 14\\); IQR \\(= 11\\); upper fence \\(= 14 + 16.5 = 30.5\\). 20 is below it — NOT flagged. Big does not mean outlier; distance from the pattern does."},{"q":"A store reports median basket 52 with IQR 14 (in dollars). Summarize the middle half of shoppers.","a":"Half of all baskets fall between \\(52 - 7 = 45\\) and \\(52 + 7 = 59\\) dollars (approximately — quartiles need not be symmetric around the median, but with symmetric quartiles the band is 45 to 59). A typo'd 5,200 basket would not move this band at all."}],"mistakes":[{"w":"Calling the IQR “the range of the middle half” and then computing \\(Q_3 - Q_1\\) with the wrong halves.","r":"With even \\(n\\) the halves are clean (split at the median). With odd \\(n\\), conventions differ about whether the median joins a half — pick one method (this course excludes the median) and stay consistent."},{"w":"Treating the 1.5 multiplier as a scientifically derived constant.","r":"It is Tukey's convention that works well on real data. What matters is consistency: use the same rule before and after cleaning, and report which you used."},{"w":"Flagging outliers on hugely skewed data and deleting them.","r":"On right-skewed data (latency, claims) high flags are often the real phenomenon, not errors. Fences flag distance from the pattern — the response is investigation, not deletion."}],"edge":["For very small samples the quartiles are coarse and fences unstable: with \\(n = 5\\) the IQR is built from two middle pairs only — flag with care and report raw values.","An entirely constant dataset (all values equal) has IQR 0, so the fences collapse onto the value itself and every deviation from it becomes an “outlier” — fences assume there is spread to measure."],"related":["t05/quartiles-and-percentiles","t05/outliers","t05/range-variance-and-standard-deviation","t05/data-visualization"],"checklist":["I can compute \\(Q_1\\), \\(Q_3\\) and the IQR for a small dataset.","I can build the 1.5·IQR fences and apply them.","I can explain why the IQR resists outliers while the range does not.","I can read skew direction from the halves of a boxplot.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Data 1, 3, 5, 7, 9 (median 5). \\(Q_1\\) and \\(Q_3\\) come from halves 1, 3 and 7, 9. The IQR = ?","a":6,"tol":0.01,"s":"\\(Q_1 = 2\\), \\(Q_3 = 8\\): \\(8 - 2 = 6\\) — the middle half spans 6 units."},{"t":"num","q":"Data 10, 12, 12, 13, 13, 14, 15, 40 (\\(Q_1 = 12\\), \\(Q_3 = 14.5\\)). The upper fence = ?","a":18.25,"tol":0.01,"s":"\\(14.5 + 1.5 \\times 2.5 = 14.5 + 3.75 = 18.25\\) — the 40 is far beyond it."},{"t":"mcq","q":"An extreme value enters the dataset at the top. What happens?","o":["The range jumps; the IQR barely moves","Both jump equally","The IQR jumps; the range stays","Neither changes"],"c":0,"s":"Range reads the extremes; IQR reads positions of the middle 50% — tails cannot move it."},{"t":"mcq","q":"The IQR of a dataset contains roughly what share of the values?","o":["The middle 50%","All of them","The middle 95%","25%"],"c":0,"s":"By construction: 25% below \\(Q_1\\), 25% above \\(Q_3\\) — the box holds the central half."}],"viz":"mv-boxplot-lab","viz_params":{},"prev":{"title":"Quartiles and Percentiles","file":"quartiles-and-percentiles.html"},"next":{"title":"Skewness and Kurtosis","file":"skewness-and-kurtosis.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/descriptive.js?v=2"></script>
+<script src="../visualizations/inference.js?v=2"></script>
+<script src="../visualizations/tests.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

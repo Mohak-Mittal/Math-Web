@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multinomial Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/multinomial-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Multinomial Distribution","summary":"The binomial with many boxes: n trials across k categories — counts that must sum to n and quietly compete for them.","n":20,"total":25,"minutes":20,"definition":"<strong>Multinomial(\\(n; p_1, ..., p_k\\))<\/strong>: \\( n \\) independent trials, each landing in category \\( i \\) with probability \\( p_i \\) (\\( \\sum p_i = 1 \\)). Joint PMF for the count vector: \\( P(N_1 = n_1, ..., N_k = n_k) = \\frac{n!}{n_1! ... n_k!} \\prod_{i=1}^{k} p_i^{n_i} \\) whenever \\( n_1 + ... + n_k = n \\). Each count alone is \\( \\text{Binomial}(n, p_i) \\): mean \\( np_i \\), variance \\( np_i(1 - p_i) \\); and for \\( i \\ne j \\), \\( \\text{Cov}(N_i, N_j) = -n p_i p_j \\) — categories NEGATIVELY correlated because they split a fixed budget.","analogy":"Roll a die 60 times: six bins fight over 60 balls. If the six-face grabs 18 (its fair share is 10), someone else must have less — the negative covariance made visible. A language model does exactly this with words: assign a probability to every possible next token, then let the corpus fill the bins.","why":"The multinomial is the likelihood of categorical data, and categorical data is what classifiers predict: softmax outputs are multinomial parameters, and cross-entropy loss is the negative log-likelihood of the observed class. Chi-square goodness-of-fit statistics are built from multinomial counts; bag-of-words document models are multinomial through and through.","when":"Each observation is one of \\( k \\) categories and you count them over \\( n \\) trials: dice rolls, click distributions over pages, allele counts, word frequencies.","applications":["Softmax classifiers: cross-entropy = negative multinomial log-likelihood","Text modeling: word-count vectors in bag-of-words and topic models","Chi-square goodness-of-fit tests on category counts","Genetics: allele and genotype counts in population samples"],"how":["List the categories and probabilities \\( p_i \\); verify \\( \\sum p_i = 1 \\).","Build the joint PMF: the multinomial coefficient \\( \\frac{n!}{n_1! ... n_k!} \\) counts the orderings that produce the same count vector.","Read each marginal: \\( N_i \\) alone is Binomial\\((n, p_i)\\) — mean \\( np_i \\), variance \\( np_i(1-p_i) \\).","Read the competition: \\( \\text{Cov}(N_i, N_j) = -n p_i p_j \\) — a gain for one category is a loss for another.","Build the expected table \\( np_i \\) per category and compare observed counts (the chi-square test does exactly this)."],"math":[{"f":"$$P(n_1, ..., n_k) = \\frac{n!}{n_1! ... n_k!} \\prod_{i=1}^{k} p_i^{n_i}$$","e":"The binomial PMF with more shelves: the coefficient counts arrangements of the multiset of outcomes, and \\( \\prod p_i^{n_i} \\) weighs each arrangement. Setting \\( k = 2 \\) recovers \\( \\binom{n}{k} p^k (1-p)^{n-k} \\) exactly."},{"f":"$$\\mathbb{E}[N_i] = n p_i, \\;\\; \\text{Var}(N_i) = n p_i (1 - p_i)$$","e":"Every count is secretly a binomial: category \\( i \\) either happens (probability \\( p_i \\)) or not (\\( 1 - p_i \\)), \\( n \\) times. The full multinomial is \\( k \\) binomials stitched together by the fixed total."},{"f":"$$\\text{Cov}(N_i, N_j) = -n p_i p_j, \\; i \\ne j$$","e":"The competition term. With \\( n \\) fixed, no two categories can both over-perform — a plus for one forces a minus elsewhere. For the die (\\( n = 60 \\), \\( p = 1/6 \\) each): \\( \\text{Cov} = -60/36 \\approx -1.67 \\) between any two face-counts."}],"params":[["\\( n \\)","number of trials — the fixed total all counts must sum to"],["\\( p_i \\)","category probabilities — must sum to 1"],["\\( np_i \\)","expected count in category i"],["\\( np_i(1-p_i) \\)","marginal variance of each count"],["\\( -np_i p_j \\)","cross-covariance: the budget-competition term"]],"examples":[{"q":"A fair die rolled 60 times: expected count per face?","a":"\\( 60 \\times 1/6 = 10 \\) for every face — the baseline the chi-square test compares against."},{"q":"A loaded die has \\( p_6 = 0.3 \\), rolled 60 times: expected sixes?","a":"\\( 60 \\times 0.3 = 18 \\) sixes on average — and the other five faces share the remaining 42."},{"q":"\\( n = 12 \\), \\( p_i = 0.5 \\): variance of one category's count?","a":"\\( 12 \\times 0.5 \\times 0.5 = 3 \\) — a plain binomial marginal."},{"q":"\\( n = 90 \\) rolls, \\( p_3 = 1/6 \\): expected count for face 3?","a":"\\( 90/6 = 15 \\)."}],"mistakes":[{"w":"Treating the category counts as independent.","r":"They sum to \\( n \\): the negative covariances are structural. Treating counts as free overstates the information in the data."},{"w":"Forgetting \\( \\sum p_i = 1 \\).","r":"The probabilities must exhaust every trial's outcome; unnormalized weights silently inflate every expected count."},{"w":"Applying the multinomial to continuous outcomes.","r":"Categories only. Bin or round continuous values first — and remember binning loses information."}],"edge":["\\( k = 2 \\) collapses to Binomial\\((n, p_1)\\): the family's entry gate.","As \\( n \\) grows with \\( p \\) fixed, the count vector approaches a multivariate normal (with mean \\( np \\) and that negative-covariance matrix) — the CLT working in \\( k \\) dimensions at once."],"related":["t04/binomial-distribution","t04/hypergeometric-distribution","t04/chi-square-distribution","t04/distributions-in-machine-learning"],"checklist":["I can write the joint PMF with the multinomial coefficient.","I can read each count as a binomial marginal.","I can explain the negative covariance \\( -np_i p_j \\).","I can connect the multinomial to cross-entropy and chi-square tests.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( n = 90 \\), \\( p_3 = 1/6 \\): \\( \\mathbb{E}[N_3] = \\) ?","a":15,"tol":0.01,"s":"\\( 90/6 = 15 \\)."},{"t":"num","q":"\\( n = 12 \\), \\( p_i = 0.5 \\): \\( \\text{Var}(N_i) = \\) ?","a":3,"tol":0.01,"s":"\\( 12 \\times 0.5 \\times 0.5 = 3 \\)."},{"t":"mcq","q":"The covariance between two different category counts is:","o":["Positive","Negative: \\( -n p_i p_j \\)","Always zero","Undefined"],"c":1,"s":"A fixed total forces trade-offs — over-performing in one bin under-performs in another."},{"t":"mcq","q":"Cross-entropy loss in classification is the negative log-likelihood of:","o":["A normal distribution","A categorical/multinomial model","A uniform distribution","An F distribution"],"c":1,"s":"Softmax defines a multinomial; minimizing cross-entropy is maximizing its likelihood."}],"viz":"mv-multinomial-counts","viz_params":{},"prev":{"title":"Weibull Distribution","file":"weibull-distribution.html"},"next":{"title":"Multivariate Normal Distribution","file":"multivariate-normal-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

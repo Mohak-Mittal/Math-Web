@@ -1,0 +1,11 @@
+/* MathVerse — Topic styles: Discrete Mathematics and Graph Theory */
+:root {
+  --topic-accent: #e6cd7f;
+  --topic-soft: rgba(230,205,127,0.16);
+}
+/* Local topic-page identity */
+.topic-hero h1 { color: var(--tx-1); }
+.topic-hero .icon-big { color: var(--topic-accent); }
+.concept-row .c-n { color: var(--topic-accent); background: var(--topic-soft); }
+.ex-row .e-n { color: var(--topic-accent); }
+a.subject-card:hover { border-color: var(--topic-accent); }

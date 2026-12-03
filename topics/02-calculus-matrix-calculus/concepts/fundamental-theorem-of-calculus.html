@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamental Theorem of Calculus — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t02/fundamental-theorem-of-calculus","topicId":"t02","topicShort":"Calculus","topicTitle":"Calculus and Matrix Calculus","title":"Fundamental Theorem of Calculus","summary":"The bridge: differentiation and integration undo each other — rates and totals are two views of one object.","n":17,"total":25,"minutes":18,"definition":"The <strong>Fundamental Theorem of Calculus (FTC)<\/strong> has two parts. Part 1: the accumulated-area function \\(A(x) = \\int_a^x f(t)\\,dt\\) has derivative \\(A'(x) = f(x)\\) — accumulation's rate is the original function. Part 2: \\(\\int_a^b f = F(b) - F(a)\\) for any antiderivative — totals come from endpoint differences of any antiderivative.","analogy":"Odometer and speedometer again, now as a theorem: your odometer's reading rate IS your speed (Part 1), and total trip distance = final odometer − initial odometer (Part 2). Rates and totals reconstruct each other perfectly — that reconstruction IS the theorem.","why":"FTC is the license that makes calculus practical: no one computes areas via infinite sums; everyone finds antiderivatives and subtracts. It also explains net-change reasoning (integral of a rate = net change of the quantity) used across physics, statistics and ML.","when":"Used every time a definite integral is computed via antiderivatives, to justify the CDF–PDF relationship (\\(F' = p\\)), to convert expected-value definitions into computable formulas, and in deriving conservation laws (net change = integral of flow).","applications":["PDF ↔ CDF: \\(F'(x) = p(x)\\) and \\(P(a<X<b) = F(b) - F(a)\\) — FTC both ways","Net change: \\(\\int_{t_1}^{t_2} \\text{rate}\\,dt = \\text{quantity}(t_2) - \\text{quantity}(t_1)\\)","Mean of a distribution: \\(\\mu = \\int x\\,p(x)\\,dx\\) computed via antiderivatives","Every symbolic integration table in every software package"],"how":["Part 1 intuition: grow the accumulation region a tiny bit \\(dx\\) — the added sliver has area \\(\\approx f(x)\\,dx\\), so \\(A'(x) = f(x)\\).","Part 2 application: find \\(F\\) with \\(F' = f\\); then the total over \\( [a,b]\\) is just \\(F(b) - F(a)\\).","Recognize net-change form: \\(\\int_a^b f' = f(b) - f(a)\\) — integrating a rate returns the quantity's net change.","Use it to move between descriptions: have the rate? integrate for totals. Have the total? differentiate for the rate.","Verify with geometry on easy functions (triangles, rectangles) before trusting algebra."],"math":[{"f":"$$\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$$","e":"Part 1: differentiate the accumulation to recover the rate. The dummy variable \\(t\\) marks where the function is integrated; \\(x\\) is where accumulation stops. Increasing \\(x\\) by \\(dx\\) adds a sliver of area \\(f(x)dx\\) — hence the derivative equals \\(f\\)."},{"f":"$$\\int_a^b f'(x)\\,dx = f(b) - f(a)$$","e":"Part 2 in net-change form: the integral of a DERIVATIVE over an interval is the net change of the original function. Loss decreased from 5.0 to 3.2? Total improvement was the integral of the decrease-rate — 1.8. This form quietly runs most applied calculus."}],"params":[["\\(A(x)\\)","accumulation function: area from fixed \\(a\\) to running \\(x\\)"],["\\(F\\)","any antiderivative of \\(f\\); Part 2 needs just one"],["\\(F(b) - F(a)\\)","the definite total — endpoint difference"],["net change","integral of a rate = end value − start value"],["dummy variable \\(t\\)","placeholder inside the integral, distinct from the limit \\(x\\)"]],"examples":[{"q":"Verify FTC for \\(f(x) = 3x^2\\) on \\( [1, 2]\\).","a":"Antiderivative \\(F = x^3\\): \\(F(2) - F(1) = 8 - 1 = 7\\). Direct check via geometry is hard here, but differentiate \\(A(x) = \\int_1^x 3t^2 dt = x^3 - 1\\): \\(A'(x) = 3x^2\\) ✓ Part 1 confirmed, and the Part 2 value 7 follows."},{"q":"Water flows at \\(r(t) = 20 - 2t\\) L/min into a tank holding 100 L. Volume at \\(t = 5\\)?","a":"Net change: \\(\\int_0^5 (20-2t)\\,dt = [20t - t^2]_0^5 = 100 - 25 = 75\\) L added ⇒ total \\(175\\) L. FTC's net-change form turned a rate into a level."},{"q":"How does FTC justify \\(P(a < X \\le b) = F(b) - F(a)\\)?","a":"\\(F\\) (CDF) is the accumulation of density: \\(F(x) = \\int_{-\\infty}^x p\\). Then \\(\\int_a^b p = F(b) - F(a)\\) by Part 2 — probabilities from endpoint CDF values. This is exactly how z-tables work."},{"q":"Why does the choice of antiderivative not matter?","a":"All antiderivatives differ by \\(C\\): \\( (F(b)+C) - (F(a)+C) = F(b) - F(a)\\) — the constant cancels. FTC's subtraction makes the family's freedom irrelevant to totals."}],"mistakes":[{"w":"Believing Part 1 says the derivative of \\(\\int_a^b f\\) (fixed bounds) is \\(f\\).","r":"Part 1 requires the UPPER bound to be the variable (\\(\\int_a^x\\)). With both bounds fixed, the integral is a number — derivative zero."},{"w":"Using FTC when the antiderivative doesn't exist in closed form and giving up.","r":"FTC guarantees the total exists but not that \\(F\\) is expressible. Numerical integration (Trapezoid/Simpson — Topic 09) computes the number directly."}],"edge":["FTC needs \\(f\\) continuous on the interval — jumps break the antiderivative relationship at the seam.","The Lebesgue-generalized version underlies measure-theoretic probability — the rigorous home of densities, expectations, and the theorems ML statistics quietly relies on."],"related":["t02/integration","t02/definite-and-indefinite-integrals","t03/pmf-pdf-and-cdf","t04/distribution-fitting"],"checklist":["I can state both parts of FTC in plain words.","I can compute definite integrals via antiderivative differences.","I can explain the PDF↔CDF relationship via FTC.","I can apply net-change reasoning to a rate problem.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Using FTC, compute \\\\(\\int_0^3 (2x + 1)\\,dx\\\\).","a":12,"tol":0.01,"s":"\\\\(F = x^2 + x\\) ⇒ \\\\( (9+3) - 0 = 12\\\\)."},{"t":"mcq","q":"\\\\(\\frac{d}{dx}\\int_0^x \\cos t\\,dt = \\) ?","o":["\\(\\cos x\\)","\\(-\\sin x\\)","\\(\\cos t\\)","0"],"c":0,"s":"FTC Part 1: differentiating the accumulation returns the integrand evaluated at the upper limit — \\\\(\\cos x\\\\)."},{"t":"mcq","q":"The net-change form says \\\\(\\int_a^b f'(x)\\,dx = \\) ?","o":["\\(f(b) - f(a)\\)","\\(f'(b) - f'(a)\\)","0","\\(f(b) + f(a)\\)"],"c":0,"s":"Integrating a rate of change yields the net change of the quantity itself."},{"t":"mcq","q":"A z-table gives \\\\(P(X \\le b) - P(X \\le a)\\\\) for interval probabilities. This works because:","o":["The CDF is the accumulated integral of the density (FTC Part 2)","Densities are bounded","z-scores are integers","Normal distributions are symmetric"],"c":0,"s":"\\\\(\\int_a^b p = F(b) - F(a)\\\\) — the table lookup is FTC in action."}],"viz":"mv-integral-area","viz_params":{},"prev":{"title":"Definite and Indefinite Integrals","file":"definite-and-indefinite-integrals.html"},"next":{"title":"Integration Techniques","file":"integration-techniques.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/functions.js?v=2"></script>
+<script src="../visualizations/derivatives.js?v=2"></script>
+<script src="../visualizations/multivar.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

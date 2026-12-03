@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stochastic & Numerical — Practice hub — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="exercises" data-topic="t09" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <h1 style="font-size:var(--fs-3xl)">Practice hub — Stochastic Processes and Numerical Methods</h1>
+  <p class="muted mb-3">Every concept has a 4-question quiz with instant feedback and full solutions.
+  Your best score and attempt count are tracked locally. Aim for at least 80% before moving on.</p>
+  <div id="ex-list"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="topic-data">{"id":"t09","short":"Stochastic & Numerical","title":"Stochastic Processes and Numerical Methods","concepts":[{"key":"t09/introduction-to-stochastic-processes","slug":"introduction-to-stochastic-processes","title":"Introduction to Stochastic Processes","n":1},{"key":"t09/deterministic-vs-stochastic-systems","slug":"deterministic-vs-stochastic-systems","title":"Deterministic vs Stochastic Systems","n":2},{"key":"t09/random-processes","slug":"random-processes","title":"Random Processes","n":3},{"key":"t09/discrete-time-and-continuous-time-processes","slug":"discrete-time-and-continuous-time-processes","title":"Discrete-Time and Continuous-Time Processes","n":4},{"key":"t09/state-spaces","slug":"state-spaces","title":"State Spaces","n":5},{"key":"t09/markov-processes-and-markov-property","slug":"markov-processes-and-markov-property","title":"Markov Processes and Markov Property","n":6},{"key":"t09/markov-chains","slug":"markov-chains","title":"Markov Chains","n":7},{"key":"t09/transition-probability-matrices","slug":"transition-probability-matrices","title":"Transition Probability Matrices","n":8},{"key":"t09/state-transition-diagrams","slug":"state-transition-diagrams","title":"State Transition Diagrams","n":9},{"key":"t09/absorbing-markov-chains","slug":"absorbing-markov-chains","title":"Absorbing Markov Chains","n":10},{"key":"t09/stationary-distributions","slug":"stationary-distributions","title":"Stationary Distributions","n":11},{"key":"t09/random-walks","slug":"random-walks","title":"Random Walks","n":12},{"key":"t09/hidden-markov-models","slug":"hidden-markov-models","title":"Hidden Markov Models","n":13},{"key":"t09/poisson-processes","slug":"poisson-processes","title":"Poisson Processes","n":14},{"key":"t09/birth-death-processes","slug":"birth-death-processes","title":"Birth-Death Processes","n":15},{"key":"t09/applications-in-machine-learning","slug":"applications-in-machine-learning","title":"Applications in Machine Learning","n":16},{"key":"t09/introduction-to-numerical-methods","slug":"introduction-to-numerical-methods","title":"Introduction to Numerical Methods","n":17},{"key":"t09/numerical-errors","slug":"numerical-errors","title":"Numerical Errors","n":18},{"key":"t09/absolute-and-relative-errors","slug":"absolute-and-relative-errors","title":"Absolute and Relative Errors","n":19},{"key":"t09/floating-point-representation","slug":"floating-point-representation","title":"Floating-Point Representation","n":20},{"key":"t09/root-finding-methods","slug":"root-finding-methods","title":"Root-Finding Methods","n":21},{"key":"t09/bisection-method","slug":"bisection-method","title":"Bisection Method","n":22},{"key":"t09/regula-falsi-method","slug":"regula-falsi-method","title":"Regula Falsi Method","n":23},{"key":"t09/secant-method","slug":"secant-method","title":"Secant Method","n":24},{"key":"t09/newton-raphson-method","slug":"newton-raphson-method","title":"Newton-Raphson Method","n":25},{"key":"t09/fixed-point-iteration","slug":"fixed-point-iteration","title":"Fixed-Point Iteration","n":26},{"key":"t09/gaussian-elimination","slug":"gaussian-elimination","title":"Gaussian Elimination","n":27},{"key":"t09/gauss-jordan-elimination","slug":"gauss-jordan-elimination","title":"Gauss-Jordan Elimination","n":28},{"key":"t09/lu-decomposition","slug":"lu-decomposition","title":"LU Decomposition","n":29},{"key":"t09/jacobi-iterative-method","slug":"jacobi-iterative-method","title":"Jacobi Iterative Method","n":30},{"key":"t09/gauss-seidel-method","slug":"gauss-seidel-method","title":"Gauss-Seidel Method","n":31},{"key":"t09/numerical-interpolation","slug":"numerical-interpolation","title":"Numerical Interpolation","n":32},{"key":"t09/newtons-interpolation","slug":"newtons-interpolation","title":"Newton's Interpolation","n":33},{"key":"t09/lagrange-interpolation","slug":"lagrange-interpolation","title":"Lagrange Interpolation","n":34},{"key":"t09/numerical-differentiation","slug":"numerical-differentiation","title":"Numerical Differentiation","n":35},{"key":"t09/numerical-integration","slug":"numerical-integration","title":"Numerical Integration","n":36},{"key":"t09/trapezoidal-rule","slug":"trapezoidal-rule","title":"Trapezoidal Rule","n":37},{"key":"t09/simpsons-rule","slug":"simpsons-rule","title":"Simpson's Rule","n":38},{"key":"t09/numerical-optimization","slug":"numerical-optimization","title":"Numerical Optimization","n":39},{"key":"t09/applications-in-ai-and-data-science","slug":"applications-in-ai-and-data-science","title":"Applications in AI and Data Science","n":40}]}</script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+</body>
+</html>

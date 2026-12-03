@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Encoding — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t06/binary-encoding","topicId":"t06","topicShort":"Info Theory","topicTitle":"Information Theory","title":"Binary Encoding","summary":"Turning symbols into 0s and 1s: fixed codes spend k bits for \\( 2^k \\) symbols — and waste most of that on real, skewed data.","n":14,"total":22,"minutes":17,"definition":"<strong>Binary encoding<\/strong> assigns each symbol of an alphabet a string over \\( \\{0, 1\\} \\). A <strong>fixed-length<\/strong> code gives every symbol the same k bits and can therefore serve at most \\( 2^k \\) symbols, so \\( k = \\log_2 N \\) rounded up for N symbols. The price is uniformity: the rarest and the most common symbol cost the same. The gap between the fixed cost and the entropy is exactly what variable-length codes — Huffman and beyond — recover.","analogy":"A parking garage with uniform 2-space slots: every car, motorcycle or truck takes 2 spaces. For a 4-symbol alphabet the garage is exactly full (\\( 2^2 = 4 \\)); for 26 letters you need 5-bit slots (\\( 2^5 = 32 \\)) and 6 of every 32 slots sit empty. Uniform slots are simple and predictable — and wasteful on skewed traffic.","why":"Binary is the universal storage medium (voltage high or low, magnetization, charge), so every encoding question becomes: how many binary digits does this source really need? Fixed-length codes are the baseline every compressor beats; seeing exactly where they waste — capacity spent uniformly on a non-uniform world — is what makes entropy coding feel inevitable rather than magic.","when":"Choosing ID widths (how many bits for 1000 users?), designing fixed protocols and registers, applying the counting bound \\( 2^k \\ge N \\), and as the baseline in compression benchmarks.","applications":["Memory sizing: registers, enums and IDs need \\( \\log_2 N \\) rounded up bits","Character sets: 7-bit ASCII for 128 characters, 8-bit bytes for 256 patterns","Protocol design: fixed opcodes and fields for predictable hardware decoding","Compression baseline: the fixed code is what Huffman and arithmetic coding improve on"],"how":["Count the alphabet: N symbols (four letters: A, B, C, D).","Find the smallest k with \\( 2^k \\ge N \\): \\( k = \\log_2 N \\) rounded up; four letters need 2 bits.","Assign codes: A = 00, B = 01, C = 10, D = 11 — any one-to-one mapping works for fixed length.","Encode a message by concatenation and decode by reading k bits at a time; fixed length makes the split points predictable.","Compare with entropy: for the source (0.5, 0.25, 0.125, 0.125), fixed costs 2 bits per symbol but the entropy is 1.75 — the variable-length code (1, 2, 3, 3) reaches exactly 1.75."],"math":[{"f":"$$2^{k} \\ge N \\quad \\Rightarrow \\quad k = \\text{ceil}(\\log_2 N)$$","e":"The counting bound. Four symbols: 2 bits. Twenty-six letters: 5 bits (32 slots, 6 unused). One thousand users: 10 bits (\\( 2^{10} = 1024 \\)). Each extra bit doubles capacity — the flip side of each yes/no question."},{"f":"$$L_{\\text{fixed}} = k \\cdot n \\; \\text{bits for an n-symbol message}$$","e":"Fixed cost grows linearly with message length and ignores probabilities: the word ABAA under (A = 00, B = 01) costs 8 bits no matter that A dominates. For source (0.5, 0.25, 0.125, 0.125) the entropy floor is 1.75 bits per symbol, so fixed coding overpays by about 14 percent (\\( 2 / 1.75 \\approx 1.143 \\))."},{"f":"$$2^{32} = 4{,}294{,}967{,}296$$","e":"Capacity in storage terms: k bits hold \\( 2^k \\) distinct patterns. A 32-bit word addresses about 4.29 billion locations — the same counting bound that sizes alphabets also sizes memories."}],"params":[["\\( k \\)","fixed code length in bits per symbol"],["\\( 2^k \\)","how many distinct symbols k bits can serve"],["\\( \\text{ceil}(\\log_2 N) \\)","the minimum fixed length for an N-symbol alphabet"],["\\( L_{\\text{fixed}} \\)","total bits for a message: k times the symbol count"],["\\( H \\)","the entropy floor a variable-length code approaches"]],"examples":[{"q":"How many fixed bits per symbol for 1000 user IDs?","a":"\\( \\text{ceil}(\\log_2 1000) = 10 \\), since \\( 2^{10} = 1024 \\ge 1000 \\)."},{"q":"Encode ABAA with A = 00, B = 01. How many bits?","a":"00 01 00 00 = 8 bits — 4 symbols at 2 bits each."},{"q":"Fixed cost versus entropy for source (0.5, 0.25, 0.125, 0.125) over 1000 symbols?","a":"2000 versus 1750 bits: 250 bits, or 12.5 percent, recoverable by a variable-length code."},{"q":"Why does a 26-letter alphabet fit in 5-bit slots only in theory?","a":"\\( 2^5 = 32 \\ge 26 \\), so 5 bits distinguish the letters — but real text also needs spaces, digits and punctuation, which is why 7-bit ASCII (128 patterns) was the historical compromise."}],"mistakes":[{"w":"Forgetting the ceiling.","r":"\\( \\log_2 26 \\approx 4.70 \\) is an average quantity; a fixed length must be a whole number: 5 bits. Fractional costs are realized over long blocks by arithmetic coding, not per symbol with fixed codes."},{"w":"Believing fixed codes can beat entropy on skewed sources.","r":"Uniform cost on a skewed source always pays at least the entropy per symbol on average; the gap between \\( H \\) and k is pure waste on the common symbols."},{"w":"Confusing characters with bits (26 letters need 26 bits?).","r":"Letters are SYMBOLS; their codes are bit strings. Twenty-six letters need 5-bit slots (\\( 2^5 = 32 \\ge 26 \\)), not 26 bits."}],"edge":["Fixed-length codes are instantly decodable (split every k bits) and error-localizing: one flipped bit corrupts exactly one symbol. Variable-length codes trade these comforts for compression.","Degenerate alphabet: N = 1 symbol needs k = 0 bits — a source that always emits the same thing encodes nothing, matching its entropy of 0."],"related":["t06/bits-and-information-units","t06/coding-theory","t06/huffman-coding","t08/boolean-algebra"],"checklist":["I can compute \\( \\text{ceil}(\\log_2 N) \\) fixed bits for any alphabet size.","I can encode and decode short words under a fixed code.","I can compare fixed cost against the entropy floor numerically.","I can explain why fixed codes waste capacity on skewed sources.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Fixed bits per symbol for a 26-letter alphabet?","a":5,"tol":0.01,"s":"\\( 2^5 = 32 \\ge 26 \\); 4 bits serve only 16."},{"t":"num","q":"Encode ABAA (A = 00, B = 01): total bits?","a":8,"tol":0.01,"s":"4 symbols × 2 bits = 8."},{"t":"mcq","q":"For source (0.5, 0.25, 0.125, 0.125), fixed 2-bit coding wastes how much per 1000 symbols against the entropy floor?","o":["250 bits","25 bits","500 bits","0 bits"],"c":0,"s":"Fixed costs 2000 bits, entropy allows 1750: 250 bits, or 12.5 percent."},{"t":"mcq","q":"Adding one extra bit of fixed code width does what to capacity?","o":["Doubles it","Adds 1 symbol","Squares it","Halves the waste"],"c":0,"s":"\\( 2^{k+1} = 2 \\times 2^k \\) — each bit is one more halving question."}],"viz":"mv-binary-encoding","viz_params":{},"prev":{"title":"Conditional Mutual Information","file":"conditional-mutual-information.html"},"next":{"title":"Bits and Information Units","file":"bits-and-information-units.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/entropy.js?v=2"></script>
+<script src="../visualizations/coding.js?v=2"></script>
+<script src="../visualizations/apps.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

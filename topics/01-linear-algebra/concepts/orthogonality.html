@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orthogonality — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t01/orthogonality","topicId":"t01","topicShort":"Linear Algebra","topicTitle":"Linear Algebra","title":"Orthogonality","summary":"Perpendicular vectors and matrices that preserve lengths — the geometry of zero dot products and clean coordinates.","n":27,"total":31,"minutes":20,"definition":"Two vectors are <strong>orthogonal<\/strong> when their dot product is zero (perpendicular). A set of vectors is <strong>orthonormal<\/strong> if they are orthogonal to each other AND each has length 1. An <strong>orthogonal matrix<\/strong> \\(Q\\) has orthonormal columns and satisfies \\(Q^TQ = I\\) — it preserves lengths and angles: pure rotation/reflection.","analogy":"City avenue grid: north-south and east-west streets are orthogonal — position changes on one never interfere with the other. Orthonormal axes are perfectly balanced rulers: every measurement is independent and in the same units.","why":"Orthogonal systems are computational paradise: projections become trivial (\\(\\vec{u}\\cdot\\vec{v}\\) instead of solving systems), numerical errors don’t amplify (norms preserved), and independent coordinates mean independent information. Nearly every stable algorithm (QR, SVD, PCA) is built on orthonormal structures.","when":"Used in QR decomposition, SVD (\\(U, V\\) are orthogonal), PCA (principal components are orthonormal), graphics rotations, Fourier analysis (orthogonal basis functions), and any method wanting numerical stability.","applications":["QR decomposition in regression and eigenvalue algorithms — built on orthonormalization","PCA components: orthonormal axes, each capturing independent variance","Rotation matrices in graphics/robotics: \\(R^TR = I\\) guarantees no distortion","Fourier transforms: orthogonal frequency basis of signals"],"how":["Test orthogonality: compute the dot product; zero ⇒ orthogonal (perpendicular).","Build orthonormal sets: take orthogonal vectors and divide each by its norm.","Recognize orthogonal matrices: \\(Q^TQ = I\\) ⇒ \\(Q^{-1} = Q^T\\) — the transpose IS the inverse (a huge computational gift).","Use the preservation laws: \\(\\|Q\\vec{x}\\| = \\|\\vec{x}\\|\\), angles preserved, \\(\\det Q = \\pm 1\\) (+1 rotation, −1 reflection).","Project onto orthonormal bases trivially: coordinate along \\(\\vec{q}_i\\) is just \\(\\vec{q}_i^T\\vec{v}\\) — a dot product, no division needed."],"math":[{"f":"$$\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$$","e":"The zero-dot-product certificate. From \\(\\vec{u}\\cdot\\vec{v} = \\|u\\|\\|v\\|\\cos\\theta\\): zero forces \\(\\cos\\theta = 0\\), \\(\\theta = 90^\\circ\\). Orthogonality generalizes “perpendicular” to any dimension."},{"f":"$$Q^TQ = I \\;\\;\\Rightarrow\\;\\; \\|Q\\vec{x}\\| = \\|\\vec{x}\\|, \\quad Q^{-1} = Q^T$$","e":"The orthonormal-column identity: columns pair-wise dot to 0, each with itself to 1. Consequences: lengths and angles survive the transformation, determinant is ±1, and inversion is just transposition — free."}],"params":[["\\(\\perp\\)","orthogonality symbol: \\(\\vec{u} \\perp \\vec{v}\\) means zero dot product"],["\\(Q\\)","orthogonal matrix: \\(Q^TQ = I\\); pure rotation/reflection, length-preserving"],["\\(\\hat{q}_i\\)","unit vector — orthonormal sets are made of these (hat = length 1)"],["\\(\\det Q\\)","±1: +1 means rotation (orientation preserved), −1 means reflection"],["orthonormal basis","orthogonal + unit-length basis: projections and coordinates become dot products"]],"examples":[{"q":"Check whether \\(\\vec{u} = [1, 2]\\) and \\(\\vec{v} = [-2, 1]\\) are orthogonal; make an orthonormal pair.","a":"Dot: \\(1(-2) + 2(1) = 0\\) ⇒ orthogonal ✓. Norms: \\(\\sqrt5\\) each. Orthonormal pair: \\(\\hat{u} = [1,2]/\\sqrt5\\), \\(\\hat{v} = [-2,1]/\\sqrt5\\) — same directions, unit lengths."},{"q":"Verify \\(R = \\begin{bmatrix}\\cos\\theta & -\\sin\\theta\\\\ \\sin\\theta & \\cos\\theta\\end{bmatrix}\\) is orthogonal.","a":"Columns: \\( [\\cos\\theta, \\sin\\theta]\\) and \\( [-\\sin\\theta, \\cos\\theta]\\), each of length 1, dot product \\( -\\cos\\theta\\sin\\theta + \\sin\\theta\\cos\\theta = 0\\) ✓. So \\(R^TR = I\\): rotations preserve all lengths — try it in the widget, the grid never distorts."},{"q":"Why do PCA components need to be orthonormal?","a":"Orthonormality makes each component capture UNIQUE variance (no shared information) and makes coordinates comparable (unit axes). Without it, two components could double-count the same direction and “explained variance” would be meaningless."},{"q":"What does \\(\\det Q = -1\\) tell you about a transformation?","a":"Orientation is flipped — it’s a reflection (like a mirror), not a rotation. Still length-preserving (orthogonal), but handedness reverses: a right hand becomes a left hand."}],"mistakes":[{"w":"Believing orthogonal vectors are always orthonormal.","r":"Orthogonal only means perpendicular — lengths can be anything. Dividing by norms is the extra step that makes them orthonormal."},{"w":"Thinking \\(Q^TQ = I\\) implies \\(Q\\) is diagonal or symmetric.","r":"Orthogonal matrices are generally full — rotations mix coordinates. The property is about columns’ inner products, not about zeros."}],"edge":["Orthogonality is defined relative to an inner product — in ML, embeddings use the standard dot product, but other inner products define other “perpendiculars”.","Numerically, orthonormality drifts after many operations; algorithms re-orthogonalize periodically (QR-based methods) to stay stable."],"related":["t01/dot-product-and-cross-product","t01/gram-schmidt-process","t01/singular-value-decomposition","t01/vector-projection"],"checklist":["I can test orthogonality via dot products.","I can turn an orthogonal set into an orthonormal one.","I can state and use \\(Q^TQ = I\\) and its consequences.","I can explain why orthonormal bases simplify projections.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"mcq","q":"Two vectors are orthogonal when:","o":["Their dot product is zero","Their lengths are equal","Their sum is zero","They are parallel"],"c":0,"s":"Zero dot product ⇔ \\\\(\\cos\\theta = 0\\) ⇔ 90° apart — perpendicular in any dimension."},{"t":"num","q":"For an orthogonal matrix \\\\(Q\\\\), \\\\(\\det Q\\\\) is always:","a":1,"tol":0.5,"s":"\\\\(\\det Q = \\pm 1\\\\): ±1 — +1 rotation, −1 reflection. (Accepting the absolute answer: magnitude is exactly 1.)"},{"t":"mcq","q":"The practical magic of \\\\(Q^TQ = I\\\\) is that:","o":["\\(Q^{-1} = Q^T\\) — inversion becomes free transposition","\\(Q\\) must be zero","All entries equal 1","Determinant is 0"],"c":0,"s":"Inverting an orthogonal matrix needs no elimination — just transpose. Huge stability and speed win."},{"t":"mcq","q":"If \\\\(Q\\\\) is orthogonal, \\\\(\\|Q\\vec{x}\\|\\) compared to \\\\(\\|\\vec{x}\\|\\\\) is:","o":["Exactly equal — lengths are preserved","Doubled","Squared","Depends on direction"],"c":0,"s":"Orthogonal transformations are rigid motions: rotation/reflection only, no stretching or shrinking."}],"viz":"mv-gram-schmidt","viz_params":{},"prev":{"title":"Singular Value Decomposition","file":"singular-value-decomposition.html"},"next":{"title":"Gram-Schmidt Process","file":"gram-schmidt-process.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/vectors.js?v=2"></script>
+<script src="../visualizations/matrices.js?v=2"></script>
+<script src="../visualizations/transformations.js?v=2"></script>
+<script src="../visualizations/pca.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

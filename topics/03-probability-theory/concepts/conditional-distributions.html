@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditional Distributions — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t03/conditional-distributions","topicId":"t03","topicShort":"Probability","topicTitle":"Probability Theory","title":"Conditional Distributions","summary":"A variable's behavior WITHIN one slice of another: each table row renormalized into its own full distribution.","n":18,"total":21,"minutes":18,"definition":"The <strong>conditional distribution<\/strong> of \\(Y\\) given \\(X = x\\) is the joint row sliced at \\(x\\), then RENORMALIZED by the row's marginal: \\(P(Y = y \\mid X = x) = \\frac{P(x, y)}{P(x)}\\). Each slice becomes its own complete probability distribution (sums to 1) — \\(Y\\)'s behavior inside that specific world.","analogy":"A medical study table by age group: the overall recovery rate hides everything. The 20–30 row alone, renormalized to sum to 100%, answers “among young patients, how do outcomes distribute?” — a different distribution than the 60+ row. Slices tell stories totals hide.","why":"ML models ARE conditional distributions: a classifier outputs \\(P(\\text{label}\\mid \\text{features})\\) — the label distribution within one feature-slice. Recommenders, language models (\\(P(\\text{next word}\\mid \\text{context})\\)), and every regression head live here. Conditioning is also how Simpson's paradox is diagnosed and fixed.","when":"Used in classifier outputs, HMM emission distributions, segmented analytics (per-cohort behavior), calibration analysis (predicted vs empirical conditional rates), and causal stratification.","applications":["Classifiers: \\(P(y \\mid x)\\) as a vector over labels — softmax output","Language models: next-token distribution given context","Segmentation: conversion rates conditional on device/source/cohort","Calibration: checking predicted conditional probabilities against observed frequencies"],"how":["Pick the slice: fix \\(X = x\\) (one row of the joint table).","Sum the row to get its mass \\(P(x)\\).","Divide each cell in the row by \\(P(x)\\) — the renormalized row IS \\(P(Y\\mid X=x)\\).","Verify: the new row sums to exactly 1 — a legal distribution again.","Compare slices: rows that differ reveal dependence; identical rows ⇒ \\(Y\\) behaves the same in every \\(X\\)-world ⇒ independence."],"math":[{"f":"$$P(Y = y \\mid X = x) = \\frac{P(X = x,\\; Y = y)}{P(X = x)}$$","e":"Row normalization. Spam table: \\(P(\\text{link}\\mid\\text{spam}) = 0.18/0.30 = 0.6\\) versus \\(P(\\text{link}\\mid\\text{ham}) = 0.22/0.70 \\approx 0.314\\) — links are twice as prevalent inside spam; the two rows differ ⇒ dependence."},{"f":"$$\\sum_y P(y \\mid x) = 1 \\quad \\text{for every } x$$","e":"Each conditional slice is a full distribution. This row-stochastic property is what makes transition matrices (Topic 09's Markov chains) and classifier output layers legal: every condition's row is a probability vector."}],"params":[["\\(P(y\\mid x)\\)","the conditional distribution: a whole row, renormalized"],["\\(P(x)\\)","the slice's mass — the renormalization denominator"],["row-stochastic","each conditional row sums to 1"],["\\(P(y\\mid X)\\)","as x varies: a FAMILY of distributions — the full conditional"],["identical rows","\\(P(y\\mid x)\\) constant in x ⟺ independence"]],"examples":[{"q":"Table: \\(P(X{=}1,Y{=}1)=0.1\\), \\(P(X{=}1,Y{=}2)=0.2\\), \\(P(X{=}2,Y{=}1)=0.3\\), \\(P(X{=}2,Y{=}2)=0.4\\). Find \\(P(Y{=}2\\mid X{=}1)\\).","a":"Row \\(X{=}1\\) sums to 0.3. Conditional: \\(0.2/0.3 = 2/3 \\approx 0.667\\). Compare \\(P(Y{=}2\\mid X{=}2) = 0.4/0.7 \\approx 0.571\\) — rows differ, dependence confirmed."},{"q":"In the spam table, compare \\(P(\\text{spam}\\mid\\text{link})\\) and \\(P(\\text{link}\\mid\\text{spam})\\).","a":"\\(P(\\text{spam}\\mid\\text{link}) = 0.18/0.40 = 0.45\\); \\(P(\\text{link}\\mid\\text{spam}) = 0.6\\). Different numbers, different questions — the column-slice vs row-slice distinction that Bayes' theorem navigates."},{"q":"What do IDENTICAL conditional rows across all \\(x\\) mean?","a":"\\(P(y\\mid x) = P(y)\\) for every slice: \\(X\\)'s value carries zero information about \\(Y\\) — independence. Conversely, any row difference is exploitable signal; ML features earn their place by making rows differ."},{"q":"A classifier outputs \\( [0.7, 0.2, 0.1] \\) over three classes for one image. What object is this?","a":"A conditional distribution \\(P(\\text{class}\\mid \\text{this image})\\) — one slice of the joint \\(P(\\text{class}, \\text{image})\\), renormalized by softmax. Its row sums to 1 by construction; its quality is judged against empirical conditional frequencies."}],"mistakes":[{"w":"Dividing by the wrong marginal (row mass when slicing columns).","r":"\\(P(y\\mid x)\\) divides by \\(P(x)\\) — the condition's OWN marginal. Mixing directions produces confidently wrong numbers; label the slice before dividing."},{"w":"Treating one conditional probability as a whole distribution.","r":"\\(P(y\\mid x)\\) is a VECTOR over all \\(y\\) (the full renormalized row). Single entries are its components — models like classifiers output the entire row."}],"edge":["Continuous conditioning on exact values (\\(P(Y\\in\\cdot\\mid X = 2.0000)\\)) hits zero-probability conditions — regular conditional distributions resolve it; practically, models parametrize \\(p(y\\mid x)\\) directly.","Conditioning on many features simultaneously slices thin: sparse data makes row estimates noisy — the reason Naive Bayes and graphical models factor conditionals."],"related":["t03/joint-and-marginal-probability","t03/conditional-probability","t03/bayes-theorem","t09/markov-chains"],"checklist":["I can renormalize a table row into a conditional distribution.","I can verify each conditional row sums to 1.","I can compare rows to detect dependence.","I can identify classifier outputs as conditional distributions.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\\\(P(X{=}1,Y{=}2) = 0.2\\), \\(P(X{=}1) = 0.3\\\\). \\\\(P(Y{=}2\\mid X{=}1) = \\) ? (2 decimals)","a":0.67,"tol":0.02,"s":"\\\\(0.2/0.3 \\approx 0.667\\) — the row renormalized."},{"t":"mcq","q":"A valid conditional distribution \\\\(P(Y\\mid X{=}x)\\) must:","o":["Sum to 1 over all y for each fixed x","Sum to 1 over x","Equal the marginal","Be uniform"],"c":0,"s":"Row-stochastic: every slice is its own complete distribution."},{"t":"mcq","q":"If all conditional rows \\\\(P(Y\\mid X{=}x)\\) are identical, then:","o":["\\(X\\) and \\(Y\\) are independent — slices carry no information","They are maximally dependent","\\(P(X)=0\\)","Bayes fails"],"c":0,"s":"Row-constancy ⇒ \\\\(P(y\\mid x)=P(y)\\) ⇒ independence."},{"t":"num","q":"Spam table: \\\\(P(\\text{link}\\mid\\text{spam}) = 0.18/0.30\\) = ? (2 decimals)","a":0.6,"tol":0.01,"s":"\\\\(0.6\\) — links appear in 60% of spam vs ~31% of ham: the rows differ, so the features are informative."}],"viz":"mv-joint-marginal","viz_params":{},"prev":{"title":"Joint and Marginal Probability","file":"joint-and-marginal-probability.html"},"next":{"title":"Law of Large Numbers","file":"law-of-large-numbers.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/experiments.js?v=2"></script>
+<script src="../visualizations/variables.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

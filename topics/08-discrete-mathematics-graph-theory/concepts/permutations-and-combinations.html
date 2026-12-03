@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permutations and Combinations — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/permutations-and-combinations","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Permutations and Combinations","summary":"Choosing r items from n: order matters and it is a permutation \\( P(n, r) = \\frac{n!}{(n-r)!} \\); order does not and it is a combination \\( C(n, r) = \\frac{n!}{r!(n-r)!} \\).","n":16,"total":33,"minutes":22,"definition":"A <strong>permutation<\/strong> of r items from n is an ORDERED selection: \\( P(n, r) = \\frac{n!}{(n-r)!} = n \\cdot (n-1) \\cdots (n-r+1) \\) — podiums, PINs, rankings. A <strong>combination<\/strong> is an UNORDERED selection: \\( C(n, r) = \\frac{n!}{r! (n-r)!} = \\binom{n}{r} \\) — committees, hands of cards, handshake pairs. Every combination of r items holds \\( r! \\) orderings, hence \\( C(n, r) = \\frac{P(n, r)}{r!} \\). Handy symmetry: \\( C(n, r) = C(n, n - r) \\). Verified numbers: \\( P(10, 3) = 720 \\), \\( C(10, 3) = 120 \\), \\( C(52, 5) = 2598960 \\).","analogy":"Podium versus team photo. Gold-silver-bronze from 10 runners: swapping two medals changes the outcome — order matters, \\( P(10,3) = 720 \\). A 3-person committee from 10 colleagues: the SET of names is what matters — order matters not, \\( C(10,3) = 120 \\). Divide the podium count by \\( 3! = 6 \\) because each committee can line up six ways.","why":"These two formulas are the exit of the counting tunnel: once “order or not?” is answered, the count is mechanical. They power probability (poker hands, lottery odds), statistics (\\( \\binom{n}{k} \\) in the binomial distribution), algorithm analysis (number of pairs an \\( O(n^2) \\) algorithm touches is \\( \\binom{n}{2} \\)), and the binomial theorem's coefficients.","when":"Used wherever selection happens: committees and teams, lottery and card probabilities, subset enumeration, feature selection counts in ML, pair/triple counting in tests and statistics.","applications":["Poker odds: \\( C(52, 5) = 2598960 \\) possible hands — the denominator of every hand probability","Binomial distribution: \\( \\binom{n}{k} p^k (1-p)^{n-k} \\) weights k successes","Pairwise comparisons: \\( \\binom{n}{2} \\) matches in round-robins, \\( \\binom{n}{2} \\) pairs in correlations","Lottery design: \\( C(49, 6) \\) tickets — why jackpots are astronomically unlikely"],"how":["Ask THE question: does swapping two chosen items create a different outcome? Yes → permutation; no → combination.","For permutations, fill ordered slots: \\( n \\), then \\( n-1 \\), ... down r slots: \\( P(n, r) = \\frac{n!}{(n-r)!} \\).","For combinations, take the permutation count and divide by \\( r! \\) — the number of orderings each unordered set owns.","Simplify with \\( C(n, r) = C(n, n - r) \\) when it shortens arithmetic (\\( C(10, 7) = C(10, 3) \\)).","Verify magnitude: \\( P \\ge C \\) always, with equality only at \\( r = 0, 1 \\)."],"math":[{"f":"$$P(n, r) = \\frac{n!}{(n - r)!}$$","e":"Ordered slots shrink the pool: \\( n \\cdot (n-1) \\cdots (n - r + 1) \\). \\( P(10, 3) = 10 \\times 9 \\times 8 = 720 \\). The factorial form divides away the \\( (n - r)! \\) unused tail of \\( n! \\)."},{"f":"$$C(n, r) = \\frac{n!}{r! (n - r)!} = \\frac{P(n, r)}{r!}$$","e":"Un-order the selection: each r-item set was counted \\( r! \\) times by \\( P \\), so divide. \\( C(10, 3) = 720 / 6 = 120 \\). The binomial coefficient \\( \\binom{n}{r} \\) is exactly this number."},{"f":"$$(x + y)^n = \\sum_{k=0}^{n} \\binom{n}{k} x^k y^{n-k}$$","e":"The binomial theorem: choosing which k of the n factors contribute x makes \\( \\binom{n}{k} \\) the coefficient counter. \\( (x + y)^3 = x^3 + 3x^2 y + 3 x y^2 + y^3 \\) — coefficients 1, 3, 3, 1 are \\( C(3, k) \\), Pascal's triangle row 3."}],"params":[["\\(P(n, r)\\)","ordered selections: \\( \\frac{n!}{(n-r)!} \\) — podiums, rankings, sequences"],["\\(C(n, r)\\)","unordered selections: \\( \\frac{n!}{r!(n-r)!} \\) — committees, hands, subsets"],["\\(n!\\)","factorial: \\( n \\cdot (n-1) \\cdots 1 \\), with \\( 0! = 1 \\) by convention"],["\\(C(n, r) = C(n, n-r)\\)","symmetry: choosing r to keep equals choosing \\( n - r \\) to drop"],["order matters?","the single question separating \\( P \\) from \\( C \\) — answer it first"]],"examples":[{"q":"Gold, silver, bronze from 10 runners: how many podiums? A 3-person committee from 10 people: how many?","a":"Podium: \\( P(10, 3) = 10 \\times 9 \\times 8 = 720 \\) (order matters). Committee: \\( C(10, 3) = 720 / 3! = 120 \\) (order does not)."},{"q":"How many 5-card hands from a 52-card deck?","a":"\\( C(52, 5) = \\frac{52 \\cdot 51 \\cdot 50 \\cdot 49 \\cdot 48}{120} = 2598960 \\). Order never matters in a hand — dealing the same 5 cards in another sequence is the same hand."},{"q":"How many handshake pairs among 5 people? Use the formula.","a":"\\( C(5, 2) = \\frac{5 \\cdot 4}{2} = 10 \\). Same as \\( \\frac{5 \\times 4}{2} \\) — the pair-count formula \\( \\frac{n(n-1)}{2} \\) from the first lesson IS \\( C(n, 2) \\)."},{"q":"Compute \\( C(10, 7) \\) the fast way.","a":"Symmetry: \\( C(10, 7) = C(10, 3) = 120 \\). Choosing 7 to KEEP equals choosing 3 to DROP — pick the smaller r and breathe."}],"mistakes":[{"w":"Using \\( P \\) when order does not matter (or \\( C \\) when it does).","r":"Ask the swap question first. Swapping two committee members changes nothing → \\(C\\). Swapping gold and silver changes the podium → \\(P\\). The \\( 720 \\) versus \\( 120 \\) gap is the whole decision."},{"w":"Forgetting to divide by \\( r! \\) after counting orderings.","r":"\\( P(n, r) \\) counts each unordered selection \\( r! \\) times. Skipping the division inflates committees by \\( r! \\): 720 instead of 120 for \\( C(10, 3) \\)."},{"w":"Botching factorial arithmetic.","r":"Cancel before multiplying: \\( C(52, 5) = \\frac{52 \\cdot 51 \\cdot 50 \\cdot 49 \\cdot 48}{5!} \\) — never compute \\( 52! \\) (a 68-digit monster). And remember \\( 0! = 1 \\), not 0."}],"edge":["Boundary values anchor sanity: \\( C(n, 0) = C(n, n) = 1 \\), \\( P(n, n) = n! \\) — one way to take everything, \\( n! \\) ways to order it.","Pascal's rule \\( \\binom{n}{k} = \\binom{n-1}{k-1} + \\binom{n-1}{k} \\) builds the whole triangle and (proven by induction — last lesson!) implies \\( \\sum_k \\binom{n}{k} = 2^n \\)."],"related":["t08/counting-principles","t08/pigeonhole-principle","t04/binomial-distribution","t08/spanning-trees"],"checklist":["I can decide order-matters versus not, then pick \\( P \\) or \\( C \\).","I can compute \\( P(n, r) \\) and \\( C(n, r) \\) for small n, r by hand.","I can explain why \\( C(n, r) = P(n, r) / r! \\).","I can use the symmetry \\( C(n, r) = C(n, n - r) \\) to shortcut computations.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"A 3-person committee from 10 people: how many possible committees?","a":120,"tol":0.01,"s":"\\( C(10, 3) = \\frac{10 \\cdot 9 \\cdot 8}{3!} = \\frac{720}{6} = 120 \\) — order does not matter."},{"t":"num","q":"How many 5-card hands from a 52-card deck?","a":2598960,"tol":10,"s":"\\( C(52, 5) = 2598960 \\): \\( \\frac{52 \\cdot 51 \\cdot 50 \\cdot 49 \\cdot 48}{120} \\)."},{"t":"mcq","q":"Gold-silver-bronze podiums from 10 runners versus 3-person committees from 10 people:","o":["720 podiums, 120 committees","120 podiums, 720 committees","720 each","120 each"],"c":0,"s":"Medal order matters (\\( P = 720 \\)); committee order does not (\\( C = 120 \\)). Same pool, opposite answers — always ask the order question first."},{"t":"mcq","q":"\\( C(n, n) \\) equals:","o":["1 — one way to take everything","0","n","\\( n! \\)"],"c":0,"s":"Taking all n items: exactly one subset. The denominator \\( n! (n-n)! = n! \\cdot 0! = n! \\) cancels \\( n! \\) in the numerator."}],"viz":"mv-t08-perm-comb","viz_params":{},"prev":{"title":"Counting Principles","file":"counting-principles.html"},"next":{"title":"Pigeonhole Principle","file":"pigeonhole-principle.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

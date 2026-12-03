@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSE and MAE — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t07/mse-and-mae","topicId":"t07","topicShort":"Optimization","topicTitle":"Optimization Theory","title":"MSE and MAE","summary":"MSE squares errors — smooth but outlier-hypersensitive; MAE takes absolute values — robust but kinked. One outlier can hijack MSE while MAE barely blinks: choose by what your errors deserve.","n":26,"total":29,"minutes":18,"definition":"Mean Squared Error \\( \\text{MSE} = \\frac{1}{n}\\sum e_i^{2} \\) and Mean Absolute Error \\( \\text{MAE} = \\frac{1}{n}\\sum |e_i| \\) score regression fits. Squaring makes MSE smooth (gradient \\(2e/n\\)) but super-linear: one huge error dominates the sum. MAE grows linearly (gradient \\(\\pm 1/n\\)) so big errors count proportionally — and its minimizer is the MEDIAN, while MSE's is the MEAN. The outlier demo shows one moving point swinging MSE wildly while MAE stays calm.","analogy":"Two judges scoring a gymnast's routine with one disastrous fall among nine clean ones: MSE grades like a strict judge squaring every deduction (the fall obliterates the others), MAE grades like a fair judge adding deductions as-is. If the fall was bad luck, trust the fair judge; if falls matter exponentially, trust the strict one.","why":"The squaring choice decides how much outliers steer your model. Sensor glitches, typos and fraud are real: fitting with MSE lets them dictate the fit (the mean chases them), while MAE anchors to the median and resists. But MAE's kink gives constant gradients near zero — slow fine convergence — which is why Huber's hybrid exists.","when":"Used everywhere regression loss is chosen: MSE as the differentiable default; MAE when outliers are noise; Huber when you want both; quantile losses as MAE's asymmetric cousins.","applications":["Sensor data cleaning: MAE fits survive occasional glitch readings","House price models: MSE where expensive outliers genuinely matter","Forecasting dashboards: MAE reported for interpretability (error in real units)","Deep learning: Huber/MAE losses for regression heads with heavy-tailed targets"],"how":["Compute both on the same errors: \\(\\text{MSE} = \\frac{1}{n}\\sum e_i^{2}\\), \\(\\text{MAE} = \\frac{1}{n}\\sum |e_i|\\) — e.g. errors \\(1, 2, 3\\): MSE \\(= 14/3 \\approx 4.67\\), MAE \\(= 2\\).","Feel the sensitivity: scale ONE error by 10 and recompute — MSE's outlier term grows \\(100\\times\\), MAE's only \\(10\\times\\).","Connect to statistics: minimizing MSE recovers the MEAN; minimizing MAE recovers the MEDIAN — means chase outliers, medians ignore them.","Check gradients: MSE's gradient \\(2e/n\\) vanishes near zero (fine convergence) but explodes for outliers; MAE's gradient is \\(\\pm 1/n\\) always (robust, but never slows down).","Choose by error anatomy: Gaussian-ish noise → MSE; heavy tails or glitches → MAE or Huber; asymmetric costs → quantile/asymmetric losses."],"math":[{"f":"$$\\text{MSE} = \\frac{1}{n} \\sum_{i=1}^{n} (\\hat{y}_i - y_i)^{2}, \\qquad \\text{MAE} = \\frac{1}{n} \\sum_{i=1}^{n} |\\hat{y}_i - y_i|$$","e":"Errors \\(1, 2, 3\\): MSE \\(= (1 + 4 + 9)/3 = 4.67\\), MAE \\(= (1+2+3)/3 = 2\\). Same fit, two reports — and they disagree more the heavier the error tails."},{"f":"$$\\frac{\\partial\\, \\text{MSE}}{\\partial e} = \\frac{2e}{n} \\quad \\text{versus} \\quad \\frac{\\partial\\, \\text{MAE}}{\\partial e} = \\pm\\frac{1}{n}$$","e":"The gradient story: MSE pushes proportionally to error (gentle near zero, violent for outliers); MAE pushes a fixed \\(\\pm 1\\) per point regardless of magnitude (calm under outliers, but it never eases up — convergence near zero is slower and can jitter)."},{"f":"$$\\arg\\min_c \\sum (y_i - c)^{2} = \\bar{y}, \\qquad \\arg\\min_c \\sum |y_i - c| = \\text{median}(y)$$","e":"The deepest difference: MSE's best constant is the MEAN (one outlier of 100 drags it), MAE's best constant is the MEDIAN (immune to any minority of outliers). Predicting a constant with MAE is literally asking for the median — a robustness guarantee MSE cannot offer."}],"params":[["\\(e_i\\)","error of example \\(i\\): prediction minus truth"],["\\(e_i^{2}\\)","MSE's term: quadratic growth — smooth but outlier-amplifying"],["\\(|e_i|\\)","MAE's term: linear growth — robust but kinked at zero"],["mean","MSE's optimal constant prediction: outlier-sensitive"],["median","MAE's optimal constant prediction: outlier-immune"]],"examples":[{"q":"Errors \\(1, 2, 3\\): compute MSE and MAE.","a":"MSE \\(= (1 + 4 + 9)/3 = 14/3 \\approx 4.67\\); MAE \\(= 6/3 = 2\\). MSE exceeds MAE because squaring inflates the biggest error (9 versus 3)."},{"q":"Predictions \\(2, 4, 6, 8\\) against truths \\(2, 4, 6, 20\\): both metrics?","a":"Errors \\(0, 0, 0, -12\\): MSE \\(= 144/4 = 36\\), MAE \\(= 12/4 = 3\\). One outlier made MSE twelve times MAE — the fit will contort to reduce that single squared term."},{"q":"Nine errors of \\(\\pm 1\\) and one of 100: which metric does the model obey?","a":"MSE: the outlier contributes \\(10000\\) versus \\(9\\) from the rest — 99.9 percent of the objective. The model becomes the outlier's servant. MAE: \\(100\\) versus \\(9\\) — influential but not dictatorial."},{"q":"Your regression residuals look Gaussian in the middle but have rare spikes. Which loss, and why?","a":"Huber (MSE near zero for clean convergence, MAE beyond \\(\\delta\\) so spikes cost linearly), or plain MAE if spikes are pure noise. Pure MSE lets each spike tug the fit like a rope."}],"mistakes":[{"w":"Reporting MSE as an interpretable error size.","r":"MSE is in SQUARED units (dollars squared?). For human-readable error use RMSE \\(= \\sqrt{\\text{MSE}}\\) or MAE — same information, sane units."},{"w":"Assuming lower MSE always means the better real-world model.","r":"If outliers are garbage data, MSE-optimal fits are garbage-contaminated. Compare on validation data with the metric matching your true cost — or clean the outliers first."},{"w":"Optimizing MAE with plain gradient descent and expecting speed.","r":"MAE's gradient is \\(\\pm 1/n\\) even for tiny errors — no slowing near the optimum, so iterates jitter. Use smaller \\(\\eta\\), or Huber for the smooth middle."}],"edge":["MAE is not differentiable at \\(e = 0\\) — subgradients (any value in \\([-1, 1]/n\\)) cover it; in practice SGD's minibatch noise makes the kink harmless.","MSE equals MAE squared only for constant errors: with errors \\(1, 3\\), MSE \\(= 5\\), MAE \\(= 2\\), \\(\\text{MAE}^{2} = 4 \\ne 5\\) — Jensen's gap; squaring amplifies spread."],"related":["t07/loss-functions","t07/regularization","t07/objective-functions","t03/variance-and-standard-deviation"],"checklist":["I can compute MSE and MAE from a list of errors.","I can explain the outlier sensitivity ratio between the two.","I can connect MSE to the mean and MAE to the median.","I can choose between MSE, MAE and Huber for a data scenario.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Errors \\(1, 2, 3\\): the MSE is ?","a":4.67,"tol":0.05,"s":"\\((1 + 4 + 9)/3 = 14/3 \\approx 4.67\\)."},{"t":"num","q":"Predictions \\(2,4,6,8\\) vs truths \\(2,4,6,20\\): the MSE is ?","a":36,"tol":0.01,"s":"Errors \\(0,0,0,-12\\): \\(144/4 = 36\\) — versus MAE of just 3: the outlier factor."},{"t":"mcq","q":"Minimizing MAE over a constant prediction recovers the:","o":["Mean","Median","Mode","Maximum"],"c":1,"s":"Absolute errors sum-minimize at the median (any outlier shift moves the mean but not the median). MSE's optimum is the mean."},{"t":"mcq","q":"MAE's gradient for every nonzero error is:","o":["Proportional to the error","Constant \\(\\pm 1/n\\)","Zero near the optimum","Proportional to \\(e^{2}\\)"],"c":1,"s":"The constant push makes MAE outlier-robust — and also never gentle, which is why convergence near zero jitters without smoothing."}],"viz":"mv-mse-mae-outlier","viz_params":{},"prev":{"title":"Loss Functions","file":"loss-functions.html"},"next":{"title":"Cross-Entropy Loss","file":"cross-entropy-loss.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/landscapes.js?v=2"></script>
+<script src="../visualizations/descent.js?v=2"></script>
+<script src="../visualizations/constraints.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

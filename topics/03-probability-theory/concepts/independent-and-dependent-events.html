@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent and Dependent Events — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t03/independent-and-dependent-events","topicId":"t03","topicShort":"Probability","topicTitle":"Probability Theory","title":"Independent and Dependent Events","summary":"When knowledge changes nothing (independence) versus everything (dependence) — and why drawing without replacement breaks symmetry.","n":7,"total":21,"minutes":20,"definition":"Events \\(A\\) and \\(B\\) are <strong>independent<\/strong> when knowing \\(B\\) tells you nothing about \\(A\\): \\(P(A\\mid B) = P(A)\\), equivalently \\(P(A\\cap B) = P(A)P(B)\\). Otherwise they're <strong>dependent<\/strong>. Classic illustration: coin flips are independent; drawing cards WITHOUT replacement is dependent — each draw changes the deck.","analogy":"Two strangers' umbrellas: one person's umbrella tells you nothing about the other's (independent). Cards dealt from one deck: an ace gone means the next draw's ace-odds dropped (dependent) — the shared deck couples them.","why":"Independence is the assumption that makes probability computations tractable: joint probabilities multiply, variances add, sample averages behave. It's also the assumption most often WRONG (correlated features, linked failures, autocorrelated time series) — knowing how to detect and handle dependence separates careful analysts from lucky ones.","when":"Used to justify multiplication rules, in experimental design (repeated trials), in naive Bayes (features assumed independent — bold but effective), in Markov chains (conditionally independent futures), and in testing for dependence (correlation, mutual information).","applications":["Naive Bayes classifiers: the “naive” independence assumption across features","Ensembling: averaging independent models' errors reduces variance","A/B testing requires independent user assignments","Time series: successive values are DEPENDENT — that's what makes forecasting possible"],"how":["Test independence formally: does \\(P(A\\cap B) = P(A)\\,P(B)\\) hold? (Equivalent to \\(P(A\\mid B)=P(A)\\).)","Physical reasoning: does the process SHARE anything (same deck, same sensor, same cause)? Shared mechanisms ⇒ dependence.","Replacement matters: with replacement = independent draws; without = dependent (hypergeometric vs binomial, Topic 04).","Independence extends pairwise vs mutual: \\(n\\) events can be pairwise independent yet jointly dependent — verify all subsets for full independence.","Exploit independence when true: multiply probabilities, add variances; when false, use conditional machinery (chains, copulas, graphical models)."],"math":[{"f":"$$\\text{independent} \\iff P(A \\cap B) = P(A)\\,P(B) \\iff P(A\\mid B) = P(A)$$","e":"Two equivalent definitions. Note the trap: \\(P(A\\cap B) = P(A)P(B)\\) is NOT a general rule — it's the SPECIAL condition defining independence. For dependent events the joint is bigger or smaller than the product."},{"f":"$$\\text{chain (independent): } P(A \\cap B \\cap C) = P(A)\\,P(B)\\,P(C)$$","e":"Full (mutual) independence extends the product across all events. Caution: pairwise independence (each pair product-factoring) does NOT imply mutual independence — classic counterexamples exist with three events."}],"params":[["independent","\\(P(A\\cap B) = P(A)P(B)\\): no information transfer"],["dependent","any deviation from the product — positive (reinforcing) or negative (inhibiting) coupling"],["with replacement","draws return to the pool: independence preserved"],["without replacement","each draw changes the pool: dependence (hypergeometric world)"],["pairwise vs mutual","pairwise products holding for all pairs ≠ full joint factorization"]],"examples":[{"q":"Flip a fair coin twice. Are the flips independent? Compute \\(P(\\text{two heads})\\).","a":"Independent (no shared mechanism): \\(P(HH) = 0.5\\times0.5 = 0.25\\). Each flip forgets the previous — unlike card draws, the coin never changes."},{"q":"Draw 2 cards without replacement. \\(P(\\text{both aces})\\)?","a":"Dependent: \\(P(\\text{first ace}) = 4/52\\); GIVEN that, \\(P(\\text{second ace}) = 3/51\\). Product: \\(4/52\\times3/51 = 12/2652 = 1/221\\). With replacement it would be \\( (4/52)^2 = 1/169\\) — dependence lowered the odds (fewer aces remain)."},{"q":"Are “first child is a boy” and “second child is a boy” independent? What about “first is a boy” and “the couple has exactly two boys”?","a":"First pair: independent (births don't influence each other): \\(P = 1/4\\). Second pair: DEPENDENT — knowing the first is a boy means “exactly two boys” requires the second to be a boy: \\(P(\\text{two boys}\\mid\\text{first boy}) = 1/2\\) vs unconditional \\(1/4\\). Dependence is about information links, not physical causes."},{"q":"Naive Bayes assumes features (words in an email) are independent given the class. Why is this wrong yet useful?","a":"Words correlate (“San” predicts “Francisco”). But the independence assumption makes training/classification a simple product of per-word likelihoods — fast, robust with little data, and often surprisingly accurate. A knowingly-wrong assumption that wins on simplicity: modeling is engineering."}],"mistakes":[{"w":"Using \\(P(A)P(B)\\) for events that share a mechanism.","r":"Shared decks, sensors, causes, or populations create dependence — multiply only with replacement/independence established. Otherwise chain conditionals: \\(P(A)P(B\\mid A)\\)."},{"w":"Assuming mutually exclusive events are dependent (or independent).","r":"Exclusivity and independence are different! Positive-probability mutually exclusive events are ALWAYS dependent (\\(P(A\\cap B)=0 \\ne P(A)P(B)\\)) — exclusivity is extreme dependence, not independence."}],"edge":["Pairwise independence can coexist with joint dependence — three events where any two factor but all three don't; security examples (one-time pads) exploit exactly this.","Independent ≠ uncorrelated: zero correlation is weaker than independence (nonlinear dependence can hide from correlation but not from mutual information — Topic 06)."],"related":["t03/conditional-probability","t03/addition-and-multiplication-rules","t04/binomial-distribution","t04/hypergeometric-distribution"],"checklist":["I can verify independence via the product condition.","I can chain conditionals for without-replacement draws.","I can explain why exclusive events are dependent.","I can critique naive-independence assumptions in models.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Two independent events: \\\\(P(A)=0.5\\), \\(P(B)=0.8\\\\). Find \\\\(P(A\\cap B)\\\\).","a":0.4,"tol":0.01,"s":"\\\\(0.5\\times0.8 = 0.4\\) — the product is legal ONLY under independence."},{"t":"mcq","q":"Drawing 2 cards without replacement makes the draws:","o":["Dependent — the first draw changes the deck","Independent","Mutually exclusive","Complementary"],"c":0,"s":"A shared shrinking pool couples them — hypergeometric territory."},{"t":"num","q":"\\\\(P(\\text{both aces})\\) drawing 2 cards without replacement = \\\\(1/221\\\\) ≈ ? (4 decimals)","a":0.0045,"tol":0.001,"s":"\\\\( (4/52)(3/51) = 1/221 \\approx 0.0045\\\\) — versus \\\\(1/169 \\approx 0.0059\\) with replacement."},{"t":"mcq","q":"Two positive-probability mutually exclusive events are:","o":["Dependent (their joint is 0, not the product)","Independent","Complementary","Unrelated"],"c":0,"s":"\\\\(P(A\\cap B) = 0\\) while \\\\(P(A)P(B) > 0\\) — maximal dependence: one happening forbids the other."}],"viz":"mv-conditional-tree","viz_params":{},"prev":{"title":"Conditional Probability","file":"conditional-probability.html"},"next":{"title":"Addition and Multiplication Rules","file":"addition-and-multiplication-rules.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/experiments.js?v=2"></script>
+<script src="../visualizations/variables.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

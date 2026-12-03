@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/geometric-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Geometric Distribution","summary":"How many trials until the first success? The geometric waits \\( (1-p)^{k-1} \\) steps, then hits with p — mean 1/p, and it forgets the past.","n":5,"total":25,"minutes":17,"definition":"<strong>Geometric(p)<\/strong> counts trials up to and including the first success: \\( P(X = k) = (1-p)^{k-1} p \\) for \\( k = 1, 2, 3, ... \\) — a streak of \\( k-1 \\) failures, then the hit. Mean \\( 1/p \\); variance \\( (1-p)/p^2 \\); CDF \\( F(k) = 1 - (1-p)^k \\) (success within \\( k \\) attempts). It is the only discrete distribution with the <strong>memoryless property<\/strong>: after any run of failures, the future looks exactly like a fresh start.","analogy":"Fishing with a 20% catch rate per cast: on average 5 casts per fish (\\( 1/0.2 \\)), but the tail is long — cold streaks of 10 or more casts are routine, not a curse. The pond has no memory: after 20 fruitless casts, the next cast still succeeds with exactly 20%. Your frustration is human; the distribution is memoryless.","why":"Memorylessness makes the geometric the discrete backbone of waiting-time modeling: retry logic in networking (attempts until a packet goes through), sales pipelines (calls until the first yes), inspection sampling (items until the first defect). It is also the r = 1 member of the negative binomial family and the discrete cousin of the exponential — the two clocks of probability theory.","when":"Waiting for the FIRST occurrence of something: first connection success, first defective item, first conversion. If you need the r-th success, graduate to the negative binomial.","applications":["Retry logic: attempts until a connection or request finally succeeds","Sales: calls or emails until the first conversion","Quality control: items inspected until the first defective appears","Game design: attempts until the first critical hit or rare drop"],"how":["Define one trial and \\( p \\), constant across attempts and independent between them.","Write the PMF: \\( (1-p)^{k-1} \\) failures stack up, then one success worth \\( p \\).","Read the mean \\( 1/p \\): catch rate 20% means about 5 casts per fish.","Read the variance \\( (1-p)/p^2 \\): small \\( p \\) produces long, heavy tails — medians are far below means.","Apply memorylessness: \\( P(X > m + n \\mid X > m) = P(X > n) \\) — surviving \\( m \\) failures buys no information about the future."],"math":[{"f":"$$P(X = k) = (1 - p)^{k - 1} p, \\; k = 1, 2, 3, ...$$","e":"Failure, failure, ..., failure (\\( k-1 \\) times, each worth \\( 1-p \\)), then success (worth \\( p \\)). Independence makes the multiplication legal. The masses form a descending geometric sequence — hence the name."},{"f":"$$\\mathbb{E}[X] = \\frac{1}{p}, \\;\\; \\text{Var}(X) = \\frac{1 - p}{p^2}$$","e":"The mean is the classic 1/p; the variance grows like \\( 1/p^2 \\), so for small \\( p \\) the standard deviation dwarfs the mean — waiting times are wildly erratic. A summation trick (differentiate \\( \\sum q^k = 1/(1-q) \\)) yields both."},{"f":"$$P(X > m + n \\mid X > m) = P(X > n)$$","e":"Memorylessness, stated exactly. Since \\( P(X > m) = (1-p)^m \\), the conditional probability becomes \\( (1-p)^{m+n} / (1-p)^m = (1-p)^n \\) — the past cancels completely. Among discrete distributions, only the geometric manages this."}],"params":[["\\( p \\)","per-trial success probability — larger \\( p \\) pulls the mass toward 1"],["\\( 1/p \\)","expected waiting time in trials"],["\\( (1-p)/p^2 \\)","variance — explodes as \\( p \\) shrinks"],["\\( 1 - (1-p)^k \\)","CDF: probability of success within k attempts"],["\\( k \\ge 1 \\)","support under the trials-until-success convention (the success trial counts)"]],"examples":[{"q":"Rolling a die until a six: expected number of rolls?","a":"\\( p = 1/6 \\), so \\( \\mathbb{E}[X] = 6 \\) rolls on average — the mean is the reciprocal of the rate."},{"q":"\\( p = 0.2 \\): what is \\( P(X = 3) \\)?","a":"\\( 0.8^2 \\times 0.2 = 0.128 \\) — two misses (0.64), then a hit (0.2), multiplied: 12.8%."},{"q":"\\( p = 0.2 \\): variance and standard deviation of the wait?","a":"Variance \\( 0.8/0.04 = 20 \\), so \\( \\sigma \\approx 4.47 \\) — larger than the mean of 5. Waiting counts are extremely spread out."},{"q":"\\( p = 0.5 \\): probability of success within 2 attempts?","a":"\\( F(2) = 1 - 0.5^2 = 0.75 \\). Half hit immediately, a quarter on the second try."}],"mistakes":[{"w":"Writing the PMF as \\( p^k \\).","r":"Failures come FIRST: \\( (1-p)^{k-1} p \\). Only the final trial is a success."},{"w":"Mixing up the two textbook conventions.","r":"One counts trials until success (support \\( k \\ge 1 \\), mean \\( 1/p \\)); the other counts failures before success (support \\( k \\ge 0 \\), mean \\( (1-p)/p \\)). Always state which one you are using."},{"w":"Assuming memorylessness holds for every waiting process.","r":"Only geometric (discrete) and exponential (continuous) have it. Aging systems — machines, people — get riskier with time and need hazard-based families like Weibull."}],"edge":["The distribution is always right-skewed: rare long streaks drag the mean above the median, so “about 1/p attempts” is optimistic half the time.","The sum of \\( r \\) independent Geometric(p) variables is Negative Binomial(r, p) — waiting for the r-th success is \\( r \\) first-success waits stitched together."],"related":["t04/bernoulli-distribution","t04/negative-binomial-distribution","t04/exponential-distribution","t03/conditional-probability"],"checklist":["I can write \\( P(X = k) = (1-p)^{k-1}p \\) and explain each factor.","I can compute the mean \\( 1/p \\) and variance \\( (1-p)/p^2 \\).","I can demonstrate the memoryless property algebraically.","I can state both support conventions and their means.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( p = 0.25 \\): \\( \\mathbb{E}[X] = \\) ?","a":4,"tol":0.01,"s":"\\( 1/0.25 = 4 \\) trials on average."},{"t":"num","q":"\\( p = 0.5 \\): \\( P(X = 3) = \\) ?","a":0.125,"tol":0.01,"s":"\\( 0.5^2 \\times 0.5 = 0.125 \\) — two misses, one hit."},{"t":"mcq","q":"Memorylessness means:","o":["Past failures raise the future success chance","Past failures leave the future untouched: a fresh start","The mean grows with every failure","p changes over time"],"c":1,"s":"After any streak, the next trial still succeeds with probability p — the streak carries no information."},{"t":"mcq","q":"Geometric(p) is the negative binomial with which setting?","o":["r = 1","r = 0","p = 1","n = 2"],"c":0,"s":"Waiting for the first success is waiting for r = 1 successes."}],"viz":"mv-geometric-negbin","viz_params":{},"prev":{"title":"Binomial Distribution","file":"binomial-distribution.html"},"next":{"title":"Negative Binomial Distribution","file":"negative-binomial-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

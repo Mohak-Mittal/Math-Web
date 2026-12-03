@@ -1,0 +1,117 @@
+/* ============================================================
+   MathVerse — Design Tokens (variables.css)
+   "Onyx & Gold" theme: deep black surfaces, warm grey text,
+   gold accents. Professional, quiet, high-contrast.
+   ============================================================ */
+
+:root {
+  /* ---- Base palette: onyx black & charcoal grey ---- */
+  --bg-0: #060607;            /* deepest background */
+  --bg-1: #0b0b0d;            /* page background */
+  --bg-2: #111114;            /* raised surface */
+  --bg-3: #17171a;            /* charcoal panel */
+  --bg-card: rgba(23, 23, 26, 0.72);
+  --bg-glass: rgba(20, 20, 23, 0.55);
+  --bg-glass-strong: rgba(28, 28, 31, 0.82);
+  --bg-input: rgba(12, 12, 14, 0.85);
+
+  /* ---- Accents (gold-forward, grey support) ---- */
+  --acc-blue: #d4af37;        /* primary accent — gold (token name kept for compatibility) */
+  --acc-violet: #e2c25c;      /* light gold */
+  --acc-cyan: #a8a49b;        /* warm grey */
+  --acc-green: #58b98c;       /* muted jade — success states */
+  --acc-amber: #e8c96a;       /* champagne gold */
+  --acc-coral: #e0635e;       /* muted crimson — error states */
+  --acc-orange: #c9a53a;      /* deep gold */
+  --acc-magenta: #c2beb4;     /* silver grey */
+  --acc-teal: #9c988f;        /* stone grey */
+  --acc-red: #e0635e;
+
+  --grad-primary: linear-gradient(135deg, #e8c96a 0%, #d4af37 55%, #a3822a 100%);
+  --grad-cool: linear-gradient(135deg, #e2c25c 0%, #8c8c90 100%);
+  --grad-warm: linear-gradient(135deg, #c9a53a 0%, #e0635e 100%);
+
+  /* ---- Text ---- */
+  --tx-1: #eceae4;            /* primary text — warm white */
+  --tx-2: #b5b1a8;            /* secondary text — warm grey */
+  --tx-3: #84817a;            /* muted text */
+  --tx-4: #55524b;            /* faint text */
+  --tx-link: #dcbd5e;
+
+  /* ---- Lines & glow ---- */
+  --line: rgba(190, 175, 135, 0.14);
+  --line-strong: rgba(190, 175, 135, 0.30);
+  --glow-blue: 0 0 24px rgba(212, 175, 55, 0.30);
+  --glow-cyan: 0 0 22px rgba(190, 175, 135, 0.22);
+  --shadow-1: 0 2px 10px rgba(0, 0, 0, 0.50);
+  --shadow-2: 0 10px 34px rgba(0, 0, 0, 0.60);
+  --shadow-3: 0 18px 60px rgba(0, 0, 0, 0.70);
+
+  /* ---- Topic accents (t01 … t09) — one gold family, graded ---- */
+  --t01: #e2c25c;  --t01-soft: rgba(226, 194, 92, 0.15);
+  --t02: #d9b94e;  --t02-soft: rgba(217, 185, 78, 0.15);
+  --t03: #e8c96a;  --t03-soft: rgba(232, 201, 106, 0.15);
+  --t04: #d4af37;  --t04-soft: rgba(212, 175, 55, 0.15);
+  --t05: #c9a53a;  --t05-soft: rgba(201, 165, 58, 0.15);
+  --t06: #dfc167;  --t06-soft: rgba(223, 193, 103, 0.15);
+  --t07: #d0ab42;  --t07-soft: rgba(208, 171, 66, 0.15);
+  --t08: #e6cd7f;  --t08-soft: rgba(230, 205, 127, 0.15);
+  --t09: #cba945;  --t09-soft: rgba(203, 169, 69, 0.15);
+
+  /* ---- Typography ---- */
+  --font-sans: "Segoe UI", "Inter", "Helvetica Neue", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "SF Mono", ui-monospace, "Roboto Mono", Menlo, monospace;
+  --font-display: var(--font-sans);
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.85rem;
+  --fs-md: 0.95rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.15rem;
+  --fs-xl: 1.4rem;
+  --fs-2xl: clamp(1.5rem, 3.2vw, 2rem);
+  --fs-3xl: clamp(1.9rem, 4.5vw, 2.8rem);
+  --fs-hero: clamp(2.2rem, 6vw, 3.9rem);
+
+  /* ---- Shape ---- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --fast: 0.16s var(--ease);
+  --med: 0.32s var(--ease);
+  --slow: 0.55s var(--ease);
+
+  /* ---- Layout ---- */
+  --header-h: 62px;
+  --max-w: 1240px;
+  --content-w: 900px;
+}
+
+/* ---------- Light theme (warm parchment & gold) ---------- */
+html[data-theme="light"] {
+  --bg-0: #e5e2dc;
+  --bg-1: #f5f3ef;
+  --bg-2: #fdfcfa;
+  --bg-3: #eceae6;
+  --bg-card: rgba(253, 252, 250, 0.88);
+  --bg-glass: rgba(253, 252, 250, 0.65);
+  --bg-glass-strong: rgba(253, 252, 250, 0.92);
+  --bg-input: rgba(246, 244, 240, 0.95);
+
+  --tx-1: #1c1a16;
+  --tx-2: #4a463d;
+  --tx-3: #6e6a60;
+  --tx-4: #99948a;
+  --tx-link: #a3822a;
+
+  --line: rgba(120, 105, 70, 0.16);
+  --line-strong: rgba(120, 105, 70, 0.32);
+  --shadow-1: 0 2px 10px rgba(80, 72, 58, 0.10);
+  --shadow-2: 0 10px 30px rgba(80, 72, 58, 0.14);
+  --shadow-3: 0 18px 50px rgba(80, 72, 58, 0.18);
+}

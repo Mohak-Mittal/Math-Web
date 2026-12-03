@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implicit Differentiation — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t02/implicit-differentiation","topicId":"t02","topicShort":"Calculus","topicTitle":"Calculus and Matrix Calculus","title":"Implicit Differentiation","summary":"Differentiating curves that entangle x and y — like circles — by letting y carry its own derivative.","n":7,"total":25,"minutes":20,"definition":"<strong>Implicit differentiation<\/strong> handles equations where \\(y\\) is tangled inside (\\(x^2 + y^2 = r^2\\)) rather than solved out. Differentiate BOTH sides with respect to \\(x\\), treating \\(y\\) as a function of \\(x\\) (so \\(\\frac{d}{dx}y^2 = 2y\\,\\frac{dy}{dx}\\) — chain rule), then solve algebraically for \\(\\frac{dy}{dx}\\).","analogy":"A ladder sliding down a wall: the ladder's ends are linked by its fixed length — \\(x^2 + y^2 = L^2\\). You can't easily write \\(y\\) alone, but you can still ask “how fast is \\(y\\) changing as \\(x\\) changes?” by differentiating the relationship itself.","why":"Many important curves (circles, ellipses, implicit surfaces in ML losses) have no convenient \\(y = f(x)\\) form. Implicit differentiation extracts slopes from the relationship directly — and its algebraic forms (like \\(\\frac{dy}{dx} = -x/y\\)) reveal geometry (tangent ⟂ radius) that explicit forms hide.","when":"Used for tangent lines to circles/ellipses, related-rates problems, analyzing level sets of functions (contour lines of losses — where \\(f(x,y) = c\\) the gradient is perpendicular), and differentiating implicitly-defined model constraints.","applications":["Tangent lines to circles and ellipses (graphics, collision detection)","Level-set analysis: contours of loss surfaces and their perpendicular gradients","Related rates in physics and engineering","Implicit layers in deep learning (implicit differentiation through fixed points)"],"how":["Differentiate both sides w.r.t. \\(x\\), treating every \\(y\\) as \\(y(x)\\) — its derivatives get a \\(\\frac{dy}{dx}\\) factor via the chain rule.","Collect all \\(\\frac{dy}{dx}\\) terms on one side, everything else on the other.","Factor out \\(\\frac{dy}{dx}\\) and divide to solve for it.","Evaluate at the point of interest by plugging in \\(x\\) and \\(y\\) values.","Sanity check with geometry: for the circle the result \\(\\frac{dy}{dx} = -x/y\\) is the negative reciprocal of the radius slope — tangents are perpendicular to radii."],"math":[{"f":"$$x^2 + y^2 = r^2 \\;\\Rightarrow\\; 2x + 2y\\frac{dy}{dx} = 0 \\;\\Rightarrow\\; \\frac{dy}{dx} = -\\frac{x}{y}$$","e":"The canonical example: differentiating the circle term-by-term (\\(y^2\\) needs the chain: \\(2y\\,y'\\)), then solving. At the point \\( (3, 4)\\) on a radius-5 circle: slope \\( -3/4\\) — the tangent tilts down-right, perpendicular to the radius."},{"f":"$$\\frac{d}{dx}\\,g(y) = g'(y)\\,\\frac{dy}{dx}$$","e":"The operative rule: any function OF \\(y\\) differentiates via the chain rule, tagging on \\(\\frac{dy}{dx}\\). This is the entire trick — \\(y\\) hides a composition with the (unknown) function \\(x \\mapsto y(x)\\)."}],"params":[["\\(\\frac{dy}{dx}\\)","the unknown slope — solved for algebraically at the end"],["\\(y(x)\\)","the assumption that y secretly depends on x — justifies the chain-rule factor"],["\\((x_0, y_0)\\)","the specific point where the slope is evaluated"],["level set","a curve \\(f(x,y) = c\\) of constant output — implicit curves are exactly these"],["related rates","two quantities both changing in time, linked by one equation"]],"examples":[{"q":"Find \\(\\frac{dy}{dx}\\) for \\(x^2 + y^2 = 25\\) at the point \\( (3, 4)\\).","a":"Differentiate: \\(2x + 2y\\,y' = 0\\) ⇒ \\(y' = -x/y\\). At \\( (3,4)\\): \\(y' = -3/4\\). The tangent drops 3 units for every 4 across — perpendicular to the radius (slope 4/3)."},{"q":"Find the tangent slope of the ellipse \\(x^2/4 + y^2/9 = 1\\) at \\( (\\sqrt2, 4.5)\\).","a":"Differentiate: \\(\\frac{2x}{4} + \\frac{2y}{9}y' = 0\\) ⇒ \\(y' = -\\frac{9x}{4y}\\). At the point: \\(y' = -\\frac{9\\sqrt2}{18} = -\\frac{\\sqrt2}{2} \\approx -0.707\\)."},{"q":"A ladder of length 5 leans on a wall: \\(x^2 + y^2 = 25\\). If the base slides out at 0.5 m/s, how fast is the top sliding down when \\(x = 3\\)?","a":"Differentiate in time: \\(2x\\dot{x} + 2y\\dot{y} = 0\\) ⇒ \\(\\dot{y} = -\\frac{x\\dot{x}}{y}\\). At \\(x=3, y=4\\): \\(\\dot{y} = -\\frac{3(0.5)}{4} = -0.375\\) m/s — the top slides down at 0.375 m/s."},{"q":"Why can't we just always solve for \\(y\\) first?","a":"For the circle, \\(y = \\pm\\sqrt{r^2 - x^2}\\) works but splits into two branches, each needing separate treatment (and the derivative blows up at the sides). Many implicit curves (\\(x^3 + y^3 = 6xy\\), the folium) have no closed-form \\(y\\) at all — implicit differentiation always works."}],"mistakes":[{"w":"Differentiating \\(y^2\\) as \\(2y\\) without the \\(\\frac{dy}{dx}\\) factor.","r":"\\(y\\) depends on \\(x\\), so the chain rule applies: \\(\\frac{d}{dx}y^2 = 2y\\,y'\\). Missing the factor is THE classic implicit-differentiation error."},{"w":"Plugging in the point BEFORE differentiating.","r":"Differentiate the whole equation symbolically first, solve for \\(y'\\), THEN substitute the point's \\(x\\) and \\(y\\) — numbers too early freeze the variables you still need."}],"edge":["At points where \\(y = 0\\) (like \\( (5, 0)\\) on the circle) the formula \\( -x/y\\) divides by zero — the tangent is vertical there, slope infinite; implicit differentiation still works, explicit \\(y(x)\\) doesn't.","Some implicit curves pass through a point multiple times or self-intersect — \\(\\frac{dy}{dx}\\) may have several values near one \\(x\\); the implicit form keeps them all in one formula."],"related":["t02/power-product-quotient-chain-rules","t02/derivatives","t02/multivariable-functions","t07/lagrange-multipliers"],"checklist":["I can differentiate both sides of an implicit equation w.r.t. x.","I always attach \\(dy/dx\\) to derivatives of \\(y\\)-terms (chain rule).","I can solve for \\(dy/dx\\) and evaluate at a point.","I can verify the circle result geometrically (tangent ⟂ radius).","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"For \\\\(x^2 + y^2 = 25\\\\) at \\\\( (4, 3)\\\\), \\\\(\\frac{dy}{dx} = \\) ?","a":-1.3333,"tol":0.01,"s":"\\\\(y' = -x/y = -4/3 \\approx -1.333\\\\) — tangent perpendicular to the radius of slope 3/4."},{"t":"mcq","q":"Differentiating \\\\(y^3\\\\) with respect to \\\\(x\\\\) (y depends on x) gives:","o":["\\(3y^2\\,\\frac{dy}{dx}\\)","\\(3y^2\\)","\\(3x^2\\)","\\(y^3\\,\\frac{dy}{dx}\\)"],"c":0,"s":"Chain rule on the \\\\(y\\\\)-composition: outer derivative \\\\(3y^2\\\\) times \\\\(y'\\\\)."},{"t":"mcq","q":"Implicit differentiation is most needed when:","o":["\\(y\\) cannot be conveniently isolated in \\(y = f(x)\\) form","The function is a polynomial","The slope is zero","The domain is all reals"],"c":0,"s":"Circles, ellipses and messy level sets resist explicit solving — differentiate the relationship instead."},{"t":"mcq","q":"For a level set \\\\(f(x,y) = c\\\\) of a loss surface, the tangent direction and the gradient satisfy:","o":["The gradient is perpendicular to the tangent of the level set","They are parallel","The gradient is zero","The tangent equals the gradient"],"c":0,"s":"Implicit differentiation of \\\\(f(x,y)=c\\\\) gives a tangent relation; the gradient \\\\(\\nabla f\\\\) is normal to it — the geometry behind contour plots and gradient descent."}],"viz":"mv-implicit-circle","viz_params":{},"prev":{"title":"Power, Product, Quotient and Chain Rules","file":"power-product-quotient-chain-rules.html"},"next":{"title":"Higher-Order Derivatives","file":"higher-order-derivatives.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/functions.js?v=2"></script>
+<script src="../visualizations/derivatives.js?v=2"></script>
+<script src="../visualizations/multivar.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

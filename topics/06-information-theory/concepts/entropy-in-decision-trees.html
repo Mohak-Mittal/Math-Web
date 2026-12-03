@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy in Decision Trees — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t06/entropy-in-decision-trees","topicId":"t06","topicShort":"Info Theory","topicTitle":"Information Theory","title":"Entropy in Decision Trees","summary":"A decision tree is entropy accounting: every split is chosen to cut label uncertainty the most, child by child.","n":21,"total":22,"minutes":21,"definition":"Decision trees grow by recursive entropy accounting: at each node compute the label entropy \\( H(S) \\), test candidate features, and pick the split with the largest information gain \\( IG(S, A) = H(S) - \\sum_v (|S_v|/|S|) H(S_v) \\). Leaves stop when a node is pure (entropy 0) or no feature helps. ID3 and C4.5 use entropy; CART uses the related Gini index \\( 1 - \\sum_k p_k^2 \\). The full tree is a chain of conditional-entropy reductions — exactly the \\( H(Y \\mid X) \\) machinery of earlier lessons.","analogy":"Twenty Questions played by an accountant with a ledger: each node's page lists the label mix; every candidate question is priced by the bits it removes; the highest-yield question is booked, and the ledger passes one page per branch to the children. The final tree is the complete audit trail of label uncertainty spent and recovered.","why":"Entropy-driven trees were among the first practical ML algorithms and remain a baseline: they make information gain concrete (a split IS a conditional-entropy computation), they expose feature interactions layer by layer, and their biases (many-valued features, greedy myopia) are standing lessons in model design. Random forests and gradient-boosted trees inherit the split criteria directly.","when":"Tabular prediction with mixed feature types, interpretable models with a visible rule path, feature-interaction discovery, and teaching conditional entropy as a decision procedure.","applications":["ID3/C4.5/CART: the original entropy- and Gini-driven tree builders","Random forests and gradient boosting: the same split criteria, averaged over ensembles","Rule extraction: each root-to-leaf path is a human-readable decision rule","Medical triage and credit scoring: auditable splits with entropy bookkeeping"],"how":["At the current node, compute the label entropy \\( H(S) \\) — for the classic 14-sample play-tennis root (9 yes, 5 no): \\( H \\approx 0.940 \\) bits.","For each candidate feature, partition the samples and compute the weighted child entropy.","Subtract: \\( IG \\) per feature. Tennis: Outlook 0.247, Humidity 0.152, Wind 0.048 — Outlook wins and becomes the root.","Recurse into each child with its remaining features; stop at pure nodes (entropy 0) or when no candidate has positive gain.","Prune or set minimum leaf sizes: zero training entropy often means memorized noise, not structure."],"math":[{"f":"$$H(S) = -\\sum_{k} \\frac{|S_k|}{|S|} \\log_2 \\frac{|S_k|}{|S|}$$","e":"Node entropy from the label counts. Tennis root: \\( -(9/14) \\log_2 (9/14) - (5/14) \\log_2 (5/14) \\approx 0.940 \\) bits — the uncertainty the tree must remove."},{"f":"$$IG(S, A) = H(S) - \\sum_{v} \\frac{|S_v|}{|S|} H(S_v)$$","e":"The split score, applied at every node. Tennis Humidity: children (3 yes, 4 no) and (6 yes, 1 no) give \\( (7/14) \\times 0.985 + (7/14) \\times 0.592 \\approx 0.788 \\), so \\( IG \\approx 0.152 \\) — versus Wind at 0.048: the tree prefers Humidity."},{"f":"$$\\text{Gini} = 1 - \\sum_{k} p_k^2$$","e":"CART's cheaper sibling of entropy: for 9/14, 5/14 labels it gives \\( 1 - (9/14)^2 - (5/14)^2 \\approx 0.459 \\). Gini and entropy pick almost always the same splits; Gini avoids logarithms, which mattered in 1984 hardware."}],"params":[["\\( H(S) \\)","node entropy: the uncertainty a split attacks"],["\\( IG(S, A) \\)","the score a split must maximize"],["\\( |S_v| / |S| \\)","branch weights: big branches matter more"],["purity","an entropy-0 leaf: one label only — the stopping goal"],["Gini index","\\( 1 - \\sum p_k^2 \\): CART's logarithm-free entropy stand-in"]],"examples":[{"q":"Tennis root (9 yes, 5 no): parent entropy?","a":"About 0.940 bits — the total uncertainty available for the first split to remove."},{"q":"Tennis: which feature is chosen first and why?","a":"Outlook, \\( IG \\approx 0.247 \\), the largest of Outlook 0.247, Humidity 0.152, Wind 0.048 — it leaves the purest children."},{"q":"A node reaches (4 yes, 0 no). What now?","a":"Entropy 0, information gain 0 for every further split: the node is a pure leaf — recursion stops."},{"q":"Why might entropy-0 training leaves be a warning sign?","a":"With enough features, splitting to purity memorizes noise; pruning or minimum-leaf constraints trade a little training entropy for real generalization."}],"mistakes":[{"w":"Splitting until every leaf is pure without any stopping rule.","r":"Perfect purity on training data usually overfits: control depth, require minimum leaf sizes, or prune. Entropy accounting does not know when the remaining entropy is noise."},{"w":"Using raw information gain with categorical features of many values.","r":"A date or ID column shatters the data into entropy-0 singletons with huge IG. Gain ratio or one-hot discipline is required — the same bias covered in the information-gain lesson."},{"w":"Comparing a parent's entropy with a different node's entropy.","r":"Gains are only comparable within one node's candidate set: each split competes with its siblings, not with splits elsewhere in the tree."}],"edge":["Greedy per-node gain is not globally optimal: the best two-level tree may not contain the best one-level split — tree search is a heuristic, and ensembles smooth its variance.","Entropy-based criteria handle multi-class labels natively (the sum runs over all classes), while regression trees replace entropy with variance reduction — the same reduce-uncertainty idea, different measure."],"related":["t06/information-gain","t06/entropy-and-shannon-entropy","t06/conditional-entropy","t07/loss-functions"],"checklist":["I can compute a node's entropy from label counts.","I can compute weighted child entropies and the gain of a split.","I can explain how a full tree is a chain of conditional-entropy reductions.","I can name the stopping and pruning safeguards and why they matter.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Tennis root with 9 yes and 5 no: H(S) in bits (3 decimals)?","a":0.94,"tol":0.01,"s":"\\( -(9/14) \\log_2 (9/14) - (5/14) \\log_2 (5/14) \\approx 0.940 \\)."},{"t":"num","q":"Tennis: IG of the Humidity split (3 decimals)?","a":0.152,"tol":0.01,"s":"Weighted child entropy \\( \\approx 0.788 \\); \\( 0.940 - 0.788 = 0.152 \\)."},{"t":"mcq","q":"A tree node reaches entropy 0. The correct action is:","o":["stop: it is a pure leaf","split again on the best feature","reset entropy to 1","average the labels"],"c":0,"s":"Zero entropy means one label only — no further gain is possible; (over)eager further splitting only memorizes."},{"t":"mcq","q":"CART uses the Gini index instead of entropy because it:","o":["avoids logarithms while ranking splits almost identically","measures variance of features","is always larger","fixes the many-values bias"],"c":0,"s":"\\( 1 - \\sum p_k^2 \\) is a cheap entropy stand-in; the bias fix is gain ratio, not Gini."}],"viz":"mv-tree-info-gain","viz_params":{},"prev":{"title":"Maximum Entropy Principle","file":"maximum-entropy-principle.html"},"next":{"title":"Information Theory in Neural Networks","file":"information-theory-in-neural-networks.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/entropy.js?v=2"></script>
+<script src="../visualizations/coding.js?v=2"></script>
+<script src="../visualizations/apps.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

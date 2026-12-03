@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scalars and Vectors — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t01/scalars-and-vectors","topicId":"t01","topicShort":"Linear Algebra","topicTitle":"Linear Algebra","title":"Scalars and Vectors","summary":"Scalars are single numbers; vectors are ordered lists of numbers with direction — the atoms of all machine learning data.","n":2,"total":31,"minutes":20,"definition":"A <strong>scalar<\/strong> is a single number — like temperature (7°) or price ($3.50). A <strong>vector<\/strong> is an ordered list of scalars that together carry <strong>direction and magnitude<\/strong>, like “walk 3 km east and 4 km north”. The order matters: [3, 4] and [4, 3] are different vectors, exactly like “3 east, 4 north” differs from “4 east, 3 north”.","analogy":"A scalar is one number on a slip of paper. A vector is a full address: house number, street, floor, city — a list where every entry has a place and a meaning, and swapping entries changes where you end up.","why":"Single numbers cannot describe real things: a song needs many frequency values, a house listing needs area + rooms + price, an image needs thousands of pixel values. Vectors bundle these numbers so they can be added, compared and transformed as one object. Machine learning literally calls its data points “feature vectors”.","when":"Used whenever several quantities belong together: a point in space [x, y, z], a color [red, green, blue], a user profile [age, income, clicks], a word embedding in language models (a vector of hundreds of numbers that encodes meaning). Every row and column of a dataset is a vector.","applications":["Feature vectors: one row of a dataset describing one example (patient, house, transaction)","Embeddings in NLP: words like “king” and “queen” become vectors whose geometry encodes meaning","Physics and graphics: velocity, force and position are vectors with direction","RGB pixels: every screen color is the vector [R, G, B]"],"how":["Identify the <strong>components<\/strong>: decide which numbers describe your object (e.g. [height, weight] for a person).","Fix the <strong>order<\/strong>: component 1 is always the first axis; component 2 the second. Keep the order consistent across all vectors.","Picture it: in 2D, \\(\\vec{v} = [3, 4]\\) is an arrow from the origin to the point (3, 4); in 3D add the z-axis.","Store it: as a column \\(\\begin{bmatrix}3\\\\4\\end{bmatrix}\\) or a row \\([3\\\\; 4]^T\\) — ML usually uses columns.","Operate on the whole list at once (add two vectors component-by-component, scale all components) — coming up in the next lessons."],"math":[{"f":"$$\\vec{v} = \\begin{bmatrix} v_1 \\\\ v_2 \\\\ \\vdots \\\\ v_n \\end{bmatrix} \\in \\mathbb{R}^n$$","e":"Notation: \\(\\vec{v}\\) (a letter with an arrow) or bold \\(\\mathbf{v}\\) denotes a vector; plain \\(v\\) denotes a scalar. \\(\\mathbb{R}^n\\) means “all vectors with \\(n\\) real-number components” — so \\(\\mathbb{R}^2\\) is the plane and \\(\\mathbb{R}^3\\) is 3D space. Each \\(v_i\\) is a scalar component."},{"f":"$$\\vec{v} = [3, 4] \\Rightarrow \\text{arrow from } (0,0) \\text{ to } (3,4)$$","e":"The geometric picture: the vector points from the origin to the point whose coordinates are its components. The arrow’s length is its magnitude (next lessons) and its slope is its direction. Scalars have no arrow — they only say “how much”."}],"params":[["\\(\\vec{v}\\) or \\(\\mathbf{v}\\)","notation for a vector (arrow or bold); scalars are written without them"],["\\(v_i\\)","the \\(i\\)-th component of the vector — a single scalar; \\(v_1\\) is the first entry"],["\\(n\\)","the dimension — how many components the vector has; 2D vectors have \\(n=2\\)"],["\\(\\mathbb{R}^n\\)","the set of all \\(n\\)-component vectors with real entries — the “space” they live in"],["origin","the point \\([0,0,\\dots,0]\\) from which vectors are drawn as arrows"]],"examples":[{"q":"Classify: (a) body temperature 37.2°, (b) wind “12 km/h toward north-east”, (c) a color described as (255, 128, 0).","a":"(a) Scalar — one number, no direction. (b) Vector — has magnitude (12 km/h) AND direction (north-east). (c) Vector — an ordered list of three components; swapping red and blue values changes the color."},{"q":"Write the vector “2 units right and 1 unit up” as a column vector and state its dimension.","a":"\\(\\vec{v} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}\\). It has 2 components, so it lives in \\(\\mathbb{R}^2\\) and is a 2-dimensional vector."},{"q":"Two users are described by [likes-action-movies, likes-documentaries] on a 0–10 scale: Alice [9, 1], Bob [2, 8]. Which user is “similar” to a new viewer [8, 2]?","a":"Compare component-wise: Alice differs by [1, 1], Bob differs by [6, 6]. Alice’s difference vector is much shorter, so Alice is more similar. This is precisely how recommendation systems work — users become vectors and similarity becomes vector geometry."}],"mistakes":[{"w":"Treating a vector as “just several numbers” with no order.","r":"Order is the defining property: \\\\[3, 4]\\) means 3 along axis 1 and 4 along axis 2, and \\\\[4, 3]\\) is a genuinely different vector pointing elsewhere."},{"w":"Confusing scalars and vectors because both are “numbers”.","r":"A scalar is a single magnitude (“how much”); a vector encodes magnitude AND direction (“how much and which way”). Multiplying a vector by a scalar scales it — the two objects play different roles."}],"edge":["A 1-component vector \\\\[5]\\) behaves like the scalar 5, but we still track it as a vector so code stays consistent (e.g. in NumPy, shape (1,) vs scalar).","Vectors need a common coordinate system: comparing [height, weight] with [weight, height] mixes axes and produces nonsense. Dimension order is a contract you must never break."],"related":["t01/introduction-to-linear-algebra","t01/vector-representation","t01/vector-addition-and-subtraction","t01/vector-magnitude-and-norms"],"checklist":["I can define scalar and vector and give one everyday example of each.","I understand why the order of components matters.","I can sketch the vector [2, 3] as an arrow starting at the origin.","I can explain what \\(\\mathbb{R}^n\\) means.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"mcq","q":"Which of these is a vector?","o":["“5 km toward the airport”","The air temperature 21°","Your bank balance $120","The number of students in a class"],"c":0,"s":"Only “5 km toward the airport” has both magnitude and direction — the defining features of a vector. The others are single numbers, i.e. scalars."},{"t":"mcq","q":"The vectors [3, 7, 1] and [7, 3, 1] are:","o":["Different vectors, because component order carries meaning","The same vector written differently","Scalars because they contain only numbers","Invalid vectors"],"c":0,"s":"Same numbers, different positions = different vectors. Component 1 is one axis, component 2 another — swapping them changes the direction."},{"t":"num","q":"How many components does a vector in \\\\(\\mathbb{R}^5\\\\) have?","a":5,"tol":0.01,"s":"The superscript in \\\\(\\mathbb{R}^n\\\\) names the number of components: \\\\(\\mathbb{R}^5\\\\) ⇒ 5 components."},{"t":"mcq","q":"A word embedding that maps each word to a 300-number list represents each word as:","o":["A vector in \\\\(\\mathbb{R}^{300}\\\\)","A scalar","A 300×300 matrix","A set of unrelated numbers"],"c":0,"s":"A fixed-length ordered list of numbers is a vector; 300 numbers means the vector lives in 300-dimensional space."}],"viz":"mv-vectors-3d","viz_params":{},"prev":{"title":"Introduction to Linear Algebra","file":"introduction-to-linear-algebra.html"},"next":{"title":"Vector Representation","file":"vector-representation.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/vectors.js?v=2"></script>
+<script src="../visualizations/matrices.js?v=2"></script>
+<script src="../visualizations/transformations.js?v=2"></script>
+<script src="../visualizations/pca.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

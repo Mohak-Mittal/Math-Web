@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kullback-Leibler Divergence — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t06/kullback-leibler-divergence","topicId":"t06","topicShort":"Info Theory","topicTitle":"Information Theory","title":"Kullback-Leibler Divergence","summary":"KL divergence is the extra bits you pay for modeling the world with q when it actually speaks p — zero only when q = p.","n":9,"total":22,"minutes":22,"definition":"The <strong>Kullback-Leibler divergence<\/strong> \\( \\operatorname{KL}(p \\| q) = \\sum_x p(x) \\log_2 \\frac{p(x)}{q(x)} = H(p, q) - H(p) \\) measures how much distribution q differs from p, in bits: the expected excess surprise of using q as a model when the data truly follows p. Properties: always \\( \\ge 0 \\) (Gibbs inequality), zero exactly when \\( q = p \\), asymmetric — \\( \\operatorname{KL}(p \\| q) \\ne \\operatorname{KL}(q \\| p) \\) in general — and infinite if q assigns zero probability where p is positive.","analogy":"A publisher prints weather odds for q-city while you live in p-city. Your daily newspaper surprise exceeds the unavoidable \\( H(p) \\) by exactly \\( \\operatorname{KL}(p \\| q) \\) bits on average. Move the printing press to the right city (q toward p) and the waste disappears.","why":"KL is the workhorse of statistics and ML: maximum likelihood equals minimizing \\( \\operatorname{KL}(\\text{data} \\| \\text{model}) \\); variational inference and VAEs penalize \\( \\operatorname{KL}(\\text{approx} \\| \\text{true}) \\); reinforcement learning trust regions bound KL steps; distillation matches teacher to student. Its asymmetry is informative: forward KL is mode-covering, reverse KL is mode-seeking — knowing which direction you minimize changes what the model does.","when":"Comparing a model to data (MLE), regularizing toward a prior (KL penalty terms), measuring how far a Bayesian posterior moved from its prior, and auditing distribution drift between two time windows or two populations.","applications":["Maximum likelihood estimation: minimizing \\( \\operatorname{KL}(\\text{empirical} \\| \\text{model}) \\) equals maximizing log-likelihood","Variational autoencoders and Bayesian deep learning: KL regularization terms","Drift monitoring: KL between today's and the baseline feature distributions","Bayesian updating: the information gain of a posterior over its prior is a KL"],"how":["Fix the direction: \\( \\operatorname{KL}(p \\| q) \\) means truth p, model q. Getting this backwards is the classic error.","Compute the ratio \\( p(x)/q(x) \\) at each outcome — above 1 where q underestimates, below 1 where it overestimates.","Weight by the TRUTH \\( p(x) \\) and sum: \\( \\sum_x p \\log_2 (p/q) \\). Worked pair \\( p = (0.5, 0.5) \\), \\( q = (0.8, 0.2) \\): \\( 0.5 \\log_2 0.625 + 0.5 \\log_2 2.5 = -0.339 + 0.661 = 0.322 \\) bits.","Cross-check with the identity \\( \\operatorname{KL} = H(p, q) - H(p) = 1.322 - 1 = 0.322 \\).","Compute the reverse direction \\( \\operatorname{KL}(q \\| p) = 0.278 \\) bits for the same pair — a different number, proving the asymmetry."],"math":[{"f":"$$\\operatorname{KL}(p \\| q) = \\sum_{x} p(x) \\log_2 \\frac{p(x)}{q(x)} = H(p, q) - H(p)$$","e":"Two equivalent forms. The log-ratio version asks, at each outcome: how wrong is q, judged where p actually lives? For \\( p = (0.5, 0.5) \\), \\( q = (0.8, 0.2) \\): 0.322 bits of avoidable waste per message."},{"f":"$$\\operatorname{KL}(p \\| q) \\ge 0, \\quad \\text{equality iff } q = p$$","e":"Gibbs inequality — Jensen's inequality applied to the logarithm. No model can beat the truth on average; the best it can do is be the truth. This single fact makes KL usable as a loss and as a divergence score (though it is NOT a metric: no symmetry, no triangle inequality)."},{"f":"$$\\operatorname{KL}(p \\| q) = \\infty \\quad \\text{if } q(x) = 0 \\text{ where } p(x) > 0$$","e":"The support-coverage requirement: a model that assigns zero chance to something that happens is infinitely wrong. In practice libraries add epsilon smoothing; in theory this forces the support of q to cover the support of p."}],"params":[["\\( \\operatorname{KL}(p \\| q) \\)","expected extra bits per message when modeling truth p with q"],["\\( p(x)/q(x) \\)","the belief ratio: above 1 where q underestimates, below 1 where it overestimates"],["asymmetry","\\( \\operatorname{KL}(p \\| q) \\ne \\operatorname{KL}(q \\| p) \\): direction is part of the definition"],["\\( H(p) \\)","the irreducible floor: KL is the amount paid ABOVE it"],["support coverage","q must be positive wherever p is, or KL diverges to infinity"]],"examples":[{"q":"p = (0.5, 0.5), q = (0.8, 0.2). Compute KL(p || q).","a":"\\( 0.5 \\log_2 0.625 + 0.5 \\log_2 2.5 \\approx -0.339 + 0.661 = 0.322 \\) bits."},{"q":"Same pair, reverse direction: KL(q || p)?","a":"\\( 0.8 \\log_2 1.6 + 0.2 \\log_2 0.4 \\approx 0.542 - 0.264 = 0.278 \\) bits — asymmetry in one line."},{"q":"p = (0.5, 0.25, 0.125, 0.125), q = uniform over the four outcomes. KL?","a":"\\( \\log_2 4 - H(p) = 2 - 1.75 = 0.25 \\) bits — for uniform q, KL always equals \\( \\log_2 N - H(p) \\)."},{"q":"q = p exactly. What is the KL?","a":"0 — every ratio is 1 and every log is 0: a perfect model pays nothing extra."}],"mistakes":[{"w":"Treating KL as a distance you can flip freely.","r":"\\( \\operatorname{KL}(p \\| q) \\ne \\operatorname{KL}(q \\| p) \\) (0.322 versus 0.278 above). The direction names the truth and the model; swapping silently changes the question. JSD (next lesson) is the symmetric repair."},{"w":"Averaging the log-ratios without the truth weights.","r":"The weight is \\( p(x) \\), not \\( q(x) \\) and not an unweighted mean. The truth decides how much each mispricing matters."},{"w":"Allowing q(x) = 0 where p(x) > 0.","r":"The term \\( p \\log_2 (p/0) \\) diverges: infinite loss. Clamp or smooth in code; respect support coverage in theory."}],"edge":["KL is unbounded above — it can exceed any number of bits — but exactly 0 only at \\( q = p \\); the bounded alternative is JSD.","For uniform q over N outcomes, \\( \\operatorname{KL}(p \\| q) = \\log_2 N - H(p) \\): the shortfall of p's entropy from the uniform ceiling — a quick mental shortcut worth memorizing."],"related":["t06/cross-entropy","t06/jensen-shannon-divergence","t06/mutual-information","t07/loss-functions"],"checklist":["I can compute KL(p || q) from a table of p and q.","I can explain the direction and demonstrate the asymmetry with numbers.","I can use \\( \\operatorname{KL} = H(p, q) - H(p) \\) as a cross-check.","I can state Gibbs inequality and when KL is 0 or infinite.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"p = (0.5, 0.5), q = (0.8, 0.2). KL(p || q) in bits (3 decimals)?","a":0.322,"tol":0.01,"s":"\\( 0.5 \\log_2 0.625 + 0.5 \\log_2 2.5 = -0.339 + 0.661 = 0.322 \\)."},{"t":"num","q":"p = (0.5, 0.25, 0.125, 0.125), q uniform over 4 outcomes. KL in bits (3 decimals)?","a":0.25,"tol":0.01,"s":"\\( \\log_2 4 - H(p) = 2 - 1.75 = 0.25 \\)."},{"t":"mcq","q":"KL(p || q) = 0 exactly when:","o":["q = p","q is uniform","p is uniform","q is one-hot"],"c":0,"s":"Every ratio \\( p/q = 1 \\) — the equality case of Gibbs inequality."},{"t":"mcq","q":"KL(p || q) is:","o":["asymmetric and always at least 0","symmetric and always at least 0","asymmetric and sometimes negative","a true metric with triangle inequality"],"c":0,"s":"Non-negative by Gibbs, not symmetric (so not a metric); the symmetric alternative is JSD."}],"viz":"mv-kl-jsd","viz_params":{},"prev":{"title":"Cross-Entropy","file":"cross-entropy.html"},"next":{"title":"Jensen-Shannon Divergence","file":"jensen-shannon-divergence.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/entropy.js?v=2"></script>
+<script src="../visualizations/coding.js?v=2"></script>
+<script src="../visualizations/apps.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

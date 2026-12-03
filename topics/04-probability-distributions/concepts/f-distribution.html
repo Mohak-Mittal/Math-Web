@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F-Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/f-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"F-Distribution","summary":"The variance comparator: \\( F(d_1, d_2) \\) is a ratio of two scaled independent chi-squares — the referee of ANOVA and regression significance.","n":17,"total":25,"minutes":18,"definition":"If \\( U = \\chi^2_{d_1}/d_1 \\) and \\( V = \\chi^2_{d_2}/d_2 \\) are independent, then \\( F = U/V \\) follows the <strong>F-distribution with \\( (d_1, d_2) \\) degrees of freedom<\/strong> — a ratio of two averaged squared dispersions. Mean \\( \\frac{d_2}{d_2 - 2} \\) for \\( d_2 > 2 \\) (slightly above 1); right-skewed, support \\( F > 0 \\). A neat symmetry: \\( 1/F(d_1, d_2) \\sim F(d_2, d_1) \\) — swap the ratio and you swap the labels.","analogy":"Two workshops claim equal precision. Measure each one's average squared error across its jobs, then divide one by the other. A ratio near 1 supports equality; a ratio far above it says one workshop is genuinely noisier. The F-distribution is the legal table for “how far from 1 can pure chance push a variance ratio?” — asking that question once per experiment, in every ANOVA and every regression significance test.","why":"F is the distribution of variance RATIOS: ANOVA compares between-group to within-group variance; regression's overall F-test asks whether the model beats a flat line; variance-equality checks precede t-tests. And there is a beautiful family tie — \\( t^2_\\nu = F(1, \\nu) \\), so the t-test is just a two-group ANOVA wearing different clothes.","when":"Comparing two independent variance estimates; testing whether several group means differ (ANOVA); testing overall significance of a regression model; nested model comparisons.","applications":["ANOVA: do three or more treatment means really differ?","Overall F-test in regression: is the model useful at all?","Equality-of-variance checks before t-tests","Nested model comparison: does adding these features help?"],"how":["Compute two independent variance estimates: \\( s^2_{\\text{model/between}} \\) and \\( s^2_{\\text{residual/within}} \\).","Form \\( F = s^2_1 / s^2_2 \\) with their degrees of freedom \\( (d_1, d_2) \\) — order matters.","Compare to \\( F(d_1, d_2) \\): right-tail values far above 1 signal a real difference.","Sanity-check the mean \\( d_2/(d_2 - 2) \\approx 1 \\) for large \\( d_2 \\): a fair ratio hovers just above 1.","Handle left tails with the flip trick: \\( P(F(d_1,d_2) < c) = P(F(d_2,d_1) > 1/c) \\)."],"math":[{"f":"$$F = \\frac{\\chi^2_{d_1}/d_1}{\\chi^2_{d_2}/d_2}$$","e":"The construction: each chi-square is divided by its own df (an average squared deviation per unit), then ratioed. Both numerator and denominator are nonnegative, so \\( F > 0 \\) always."},{"f":"$$\\mathbb{E}[F(d_1, d_2)] = \\frac{d_2}{d_2 - 2}, \\; d_2 > 2$$","e":"Curiously the mean depends only on the DENOMINATOR df — and sits slightly above 1 (\\( d_2 = 10 \\): 1.25). Under the null of equal variances, expect ratios hugging 1."},{"f":"$$\\frac{1}{F(d_1, d_2)} \\sim F(d_2, d_1)$$","e":"The reciprocal symmetry. Flip the ratio and you flip the df pair — the standard trick for reading left-tail probabilities from right-tail-only tables."}],"params":[["\\( d_1 \\)","numerator df — the model/between degrees of freedom"],["\\( d_2 \\)","denominator df — the residual/within df; fixes the mean \\( d_2/(d_2-2) \\)"],["\\( \\chi^2 \\) ratio","the underlying construction (two independent, scaled chi-squares)"],["\\( d_2/(d_2-2) \\)","mean — slightly above 1 under the null"],["\\( F > 0 \\)","support: variances are squares, so ratios of them are positive"]],"examples":[{"q":"\\( F(5, 10) \\): mean?","a":"\\( 10/8 = 1.25 \\) — under equal variances, expect ratios near 1.25 on average."},{"q":"\\( F(4, 20) \\): mean?","a":"\\( 20/18 \\approx 1.111 \\): a heavy denominator pulls the mean toward 1."},{"q":"What is the relation between \\( t_\\nu \\) and F?","a":"\\( t^2_\\nu = F(1, \\nu) \\): squaring a t-statistic gives an F with 1 numerator df — the t-test is two-group ANOVA."},{"q":"ANOVA yields \\( F = 6.2 \\) with \\( (3, 40) \\) df. Reading?","a":"The between-group variance is 6.2 times the within-group variance — far beyond chance levels for \\( F(3, 40) \\): group means genuinely differ."}],"mistakes":[{"w":"Swapping the degrees-of-freedom order.","r":"\\( F(3, 20) \\ne F(20, 3) \\): the numerator df belongs to the model, the denominator to the residual."},{"w":"Hunting for left-tail critical values in standard tables.","r":"Tables are right-tail only; invert via \\( 1/F(d_1, d_2) \\sim F(d_2, d_1) \\) instead."},{"w":"Forming F from dependent variance estimates.","r":"The construction assumes independent chi-squares — matched-pair designs violate this and need paired tests."}],"edge":["\\( t^2_\\nu = F(1, \\nu) \\): one family, many costumes — ANOVA with two groups IS the t-test.","A negative F is a red flag, not a result: variances are squared quantities, so a negative ratio means a computation error."],"related":["t04/chi-square-distribution","t04/students-t-distribution","t05/anova","t05/hypothesis-testing"],"checklist":["I can build F from two scaled independent chi-squares.","I can state the mean \\( d_2/(d_2-2) \\) and why df order matters.","I can use the reciprocal trick for left-tail questions.","I can connect \\( t^2 \\) to \\( F(1, \\nu) \\).","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( F(5, 10) \\): \\( \\mathbb{E} = \\) ?","a":1.25,"tol":0.01,"s":"\\( 10/8 = 1.25 \\)."},{"t":"num","q":"\\( F(4, 20) \\): \\( \\mathbb{E} = \\) ? (round to 3 decimals)","a":1.111,"tol":0.02,"s":"\\( 20/18 \\approx 1.111 \\)."},{"t":"mcq","q":"\\( F(d_1, d_2) \\) is the ratio of:","o":["Two normals","Two scaled independent chi-squares","Two exponentials","A normal and a uniform"],"c":1,"s":"Each chi-square is scaled by its own df before the division."},{"t":"mcq","q":"The overall significance test of a multiple regression uses:","o":["The F-statistic","The geometric mean","A z-score of R-squared","The interquartile range"],"c":0,"s":"The model's explained variance is compared to residual variance via an F ratio."}],"viz":"mv-sampling-dist-gallery","viz_params":{},"prev":{"title":"Student's t-Distribution","file":"students-t-distribution.html"},"next":{"title":"Log-Normal Distribution","file":"log-normal-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

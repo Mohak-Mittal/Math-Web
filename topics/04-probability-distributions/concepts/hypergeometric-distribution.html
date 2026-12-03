@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypergeometric Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/hypergeometric-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Hypergeometric Distribution","summary":"Drawing WITHOUT replacement from a finite pool: the hypergeometric counts hits when every draw changes the odds.","n":8,"total":25,"minutes":19,"definition":"<strong>Hypergeometric(N, K, n)<\/strong>: draw \\( n \\) items without replacement from a pool of \\( N \\) items, \\( K \\) of which are “successes”; \\( X \\) counts successes drawn. PMF: \\( P(X = k) = \\frac{\\binom{K}{k}\\binom{N-K}{n-k}}{\\binom{N}{n}} \\) — choose \\( k \\) from the successes, the rest from the failures, over all possible samples. Mean \\( n\\frac{K}{N} \\); variance \\( n \\frac{K}{N}(1 - \\frac{K}{N}) \\frac{N-n}{N-1} \\): the binomial variance shrunk by the finite-population correction \\( \\frac{N-n}{N-1} \\).","analogy":"A deck of 52 cards holds 4 aces; draw 5. Once an ace leaves the deck, the next draw faces different odds — the pool remembers what happened. That memory (dependence between draws) is the entire difference from the binomial: lotteries, card games, audits, and ecological captures all live in this remembering world.","why":"Any sampling from a finite population without replacement is hypergeometric: audit samples, wildlife capture-recapture, card hands. The finite-population correction it contributes explains why surveys can be astonishingly small — once \\( n \\) approaches \\( N \\), randomness dries up and the sample variance collapses. It is also the honest correction when ML validation sets are carved out of finite datasets.","when":"\\( n \\) draws WITHOUT replacement from a pool with \\( K \\) tagged items. Use the binomial instead when draws are with replacement, or when the pool is so vast relative to \\( n \\) that the odds barely move.","applications":["Lottery odds: how many of your 6 numbers match the 6 drawn","Quality audits: defective items found in a sampled batch","Ecology: marked animals recaptured in a field sample","Card games: the composition of a dealt hand"],"how":["Identify the three numbers: pool size \\( N \\), successes in the pool \\( K \\), draws made \\( n \\).","Build the PMF with three binomial coefficients: \\( \\binom{K}{k} \\) ways to pick the hits, \\( \\binom{N-K}{n-k} \\) for the misses, divided by \\( \\binom{N}{n} \\) total samples.","Center: \\( \\mathbb{E}[X] = nK/N \\) — the same mean the binomial would give, since the AVERAGE draw still sees fraction \\( K/N \\).","Spread: multiply the binomial variance \\( n \\frac{K}{N}(1 - \\frac{K}{N}) \\) by the correction \\( \\frac{N-n}{N-1} < 1 \\) — without replacement is MORE predictable.","Take the limit: when \\( N \\) dwarfs \\( n \\), the correction tends to 1 and the hypergeometric melts into Binomial\\((n, K/N)\\)."],"math":[{"f":"$$P(X = k) = \\frac{\\binom{K}{k} \\binom{N - K}{n - k}}{\\binom{N}{n}}$$","e":"Counting made explicit: favorable samples (hits from \\( K \\), misses from \\( N - K \\)) divided by all samples. Unlike the binomial there is no \\( p^k \\) — the “probability” changes with every removal, so we count combinations directly."},{"f":"$$\\mathbb{E}[X] = n \\frac{K}{N}, \\;\\; \\text{Var}(X) = n \\frac{K}{N} \\left(1 - \\frac{K}{N}\\right) \\frac{N - n}{N - 1}$$","e":"The mean matches Binomial\\((n, K/N)\\) exactly; the variance carries the finite-population correction \\( (N - n)/(N - 1) \\), which equals 0 for a full census (\\( n = N \\): no randomness left) and 1 when \\( N \\) is effectively infinite."},{"f":"$$\\text{Hypergeom}(N, K, n) \\to \\text{Binomial}(n, K/N) \\; \\text{when} \\; N \\gg n$$","e":"The bridge to the binomial: a pool of millions sampled 20 times barely notices the removals — draws become effectively independent. Rule of thumb: if \\( n/N \\) is under a few percent, the binomial approximation is harmless."}],"params":[["\\( N \\)","population size — as N grows, the correction \\( (N-n)/(N-1) \\to 1 \\)"],["\\( K \\)","successes sitting in the pool"],["\\( n \\)","number of draws made"],["\\( K/N \\)","success fraction — fixes the center \\( nK/N \\)"],["\\( (N-n)/(N-1) \\)","finite-population correction — shrinks the variance"]],"examples":[{"q":"A batch of 20 items holds 5 defectives; inspect 4 without replacement. What is \\( P(X = 0) \\)?","a":"\\( \\binom{15}{4}/\\binom{20}{4} = 1365/4845 \\approx 0.282 \\). All four draws must dodge the 5 bad items."},{"q":"Same batch: expected number of defectives found?","a":"\\( 4 \\times 5/20 = 1 \\) — inspecting 20% of a pool with 25% bad items finds 20% × 25% × 4 = 1 on average."},{"q":"Same batch: variance, and what the binomial would claim?","a":"Hypergeometric: \\( 4 \\times 0.25 \\times 0.75 \\times (16/19) \\approx 0.632 \\). Binomial: \\( 4 \\times 0.25 \\times 0.75 = 0.75 \\). Sampling without replacement is less random."},{"q":"A 5-card hand from 52 cards (4 aces): probability of exactly one ace?","a":"\\( \\binom{4}{1}\\binom{48}{4}/\\binom{52}{5} = 778320/2598960 \\approx 0.30 \\) — the most likely single ace-count."}],"mistakes":[{"w":"Using the binomial for card draws or small-batch sampling.","r":"Those draws are dependent: the binomial overstates the variance. For aces, the honest model is hypergeometric."},{"w":"Swapping \\( K \\) and \\( n \\).","r":"\\( K \\) describes the POOL (how many tagged items exist); \\( n \\) describes the SAMPLE. The mean \\( nK/N \\) is symmetric in them, but the PMF and variance are not."},{"w":"Letting \\( k \\) run beyond its legal range.","r":"The support truncates to \\( \\max(0, \\, n - (N - K)) \\le k \\le \\min(n, K) \\): you cannot draw more aces than exist, nor more items than you drew."}],"edge":["The correction factor \\( (N-n)/(N-1) \\) hits exactly 0 when \\( n = N \\): counting the whole population leaves zero uncertainty.","Sampling WITH replacement from the same pool is precisely Binomial\\((n, K/N)\\) — replacement is what restores independence."],"related":["t04/binomial-distribution","t03/independent-and-dependent-events","t04/multinomial-distribution","t05/sampling-techniques"],"checklist":["I can assemble the three binomial coefficients in the PMF.","I can compute the mean \\( nK/N \\) and apply the finite-population correction.","I can decide between hypergeometric and binomial for a sampling scenario.","I can state the legal range of \\( k \\).","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( N = 20, K = 4, n = 10 \\): \\( \\mathbb{E}[X] = \\) ?","a":2,"tol":0.01,"s":"\\( 10 \\times 4/20 = 2 \\)."},{"t":"num","q":"\\( N = 20, K = 5, n = 4 \\): \\( P(X = 0) = \\) ? (round to 3 decimals)","a":0.282,"tol":0.02,"s":"\\( \\binom{15}{4}/\\binom{20}{4} = 1365/4845 \\approx 0.2817 \\)."},{"t":"mcq","q":"Compared to Binomial(n, K/N), the hypergeometric variance is:","o":["Larger","Smaller, by the factor (N−n)/(N−1)","Identical","Zero"],"c":1,"s":"Removing items pins down part of the answer — variance shrinks by the finite-population correction."},{"t":"mcq","q":"Drawing 5 cards from 52 without replacement is modeled by:","o":["Binomial","Hypergeometric","Poisson","Geometric"],"c":1,"s":"Finite pool, no replacement, dependent draws — hypergeometric territory."}],"viz":"mv-hypergeo-draws","viz_params":{},"prev":{"title":"Poisson Distribution","file":"poisson-distribution.html"},"next":{"title":"Uniform Distribution","file":"uniform-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

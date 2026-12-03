@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability Distributions — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="topic" data-topic="t04" data-depth="2">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <section class="topic-hero" id="topic-hero" style="--tacc:#d4af37;--tsoft:rgba(212,175,55,0.16)"></section>
+  <div class="row-flex mb-3" id="topic-start"></div>
+  <div class="filter-chips" id="filter-chips">
+    <button class="chip on" data-f="all">All concepts</button>
+    <button class="chip" data-f="todo">Not mastered</button>
+    <button class="chip" data-f="done">Mastered</button>
+  </div>
+  <div class="concept-list" id="concept-list"></div>
+  <div class="topic-nav-bottom" id="topic-nav-bottom"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="topic-data">{"id":"t04","label":"Topic 04","short":"Distributions","title":"Probability Distributions","description":"The shapes of randomness: Bernoulli, Binomial, Poisson, Normal and beyond — the models every data scientist must know.","accent":"#d4af37","status":"live","planned":["Introduction to Distributions","Discrete and Continuous Distributions","Bernoulli Distribution","Binomial Distribution","Geometric Distribution","Negative Binomial Distribution","Poisson Distribution","Hypergeometric Distribution","Uniform Distribution","Normal and Standard Normal Distribution","Z-Scores","Exponential Distribution","Gamma Distribution","Beta Distribution","Chi-Square Distribution","Student's t-Distribution","F-Distribution","Log-Normal Distribution","Weibull Distribution","Multinomial Distribution","Multivariate Normal Distribution","Distribution Parameters","Distribution Fitting","Maximum Likelihood Estimation","Distributions in Machine Learning"],"concepts":[{"key":"t04/introduction-to-distributions","slug":"introduction-to-distributions","title":"Introduction to Distributions","n":1,"summary":"A distribution is the shape of randomness: a complete rule for which values a random variable takes and how much probability lives on each."},{"key":"t04/discrete-and-continuous-distributions","slug":"discrete-and-continuous-distributions","title":"Discrete and Continuous Distributions","n":2,"summary":"Two regimes of randomness: countable values summed as point masses, or continuous ranges measured as areas under a density."},{"key":"t04/bernoulli-distribution","slug":"bernoulli-distribution","title":"Bernoulli Distribution","n":3,"summary":"The atom of chance: one yes/no trial — X = 1 with probability p, X = 0 otherwise, mean p, variance p(1−p)."},{"key":"t04/binomial-distribution","slug":"binomial-distribution","title":"Binomial Distribution","n":4,"summary":"Count successes over n independent trials: the binomial gives the odds of exactly k hits, with mean np and spread np(1−p)."},{"key":"t04/geometric-distribution","slug":"geometric-distribution","title":"Geometric Distribution","n":5,"summary":"How many trials until the first success? The geometric waits \\( (1-p)^{k-1} \\) steps, then hits with p — mean 1/p, and it forgets the past."},{"key":"t04/negative-binomial-distribution","slug":"negative-binomial-distribution","title":"Negative Binomial Distribution","n":6,"summary":"How many trials until the r-th success? NegBin(r, p) generalizes the geometric, with mean r/p — and doubles as the model for overdispersed counts."},{"key":"t04/poisson-distribution","slug":"poisson-distribution","title":"Poisson Distribution","n":7,"summary":"Counts of independent events per interval: Poisson(λ) with mean = variance = λ — the law of rare events and the backbone of queueing."},{"key":"t04/hypergeometric-distribution","slug":"hypergeometric-distribution","title":"Hypergeometric Distribution","n":8,"summary":"Drawing WITHOUT replacement from a finite pool: the hypergeometric counts hits when every draw changes the odds."},{"key":"t04/uniform-distribution","slug":"uniform-distribution","title":"Uniform Distribution","n":9,"summary":"Flat randomness: every value equally likely. Discrete uniform for dice, continuous uniform for intervals — the no-information distribution."},{"key":"t04/normal-and-standard-normal-distribution","slug":"normal-and-standard-normal-distribution","title":"Normal and Standard Normal Distribution","n":10,"summary":"The bell curve: symmetric, fully described by a mean μ and spread σ — and the destination toward which averaged randomness drifts (CLT)."},{"key":"t04/z-scores","slug":"z-scores","title":"Z-Scores","n":11,"summary":"The great translator: \\( z = (x - \\mu)/\\sigma \\) measures any value in standard deviations, making wildly different scales comparable."},{"key":"t04/exponential-distribution","slug":"exponential-distribution","title":"Exponential Distribution","n":12,"summary":"Waiting time until the next event: the exponential decays at rate λ, averages 1/λ, and is the memoryless clock behind Poisson processes."},{"key":"t04/gamma-distribution","slug":"gamma-distribution","title":"Gamma Distribution","n":13,"summary":"Waiting until the k-th event, generalized: gamma(k, θ) morphs from exponential decay to bell-like humps, with mean kθ — a hub connecting five families."},{"key":"t04/beta-distribution","slug":"beta-distribution","title":"Beta Distribution","n":14,"summary":"A probability describing a probability: Beta(α, β) lives on [0,1] and reshapes from U to bell to J — the Bayesian dial for rates and proportions."},{"key":"t04/chi-square-distribution","slug":"chi-square-distribution","title":"Chi-Square Distribution","n":15,"summary":"Squares of standard normals pile up: \\( \\chi^2_\\nu \\) with mean \\( \\nu \\) and variance \\( 2\\nu \\) — the engine of goodness-of-fit and variance tests."},{"key":"t04/students-t-distribution","slug":"students-t-distribution","title":"Student's t-Distribution","n":16,"summary":"The normal with fattened tails for small samples: \\( t_\\nu = Z/\\sqrt{\\chi^2_\\nu/\\nu} \\) — same bell center, more allowance for surprise."},{"key":"t04/f-distribution","slug":"f-distribution","title":"F-Distribution","n":17,"summary":"The variance comparator: \\( F(d_1, d_2) \\) is a ratio of two scaled independent chi-squares — the referee of ANOVA and regression significance."},{"key":"t04/log-normal-distribution","slug":"log-normal-distribution","title":"Log-Normal Distribution","n":18,"summary":"When multiplication rules: \\( X = e^Z \\) with Z normal — always positive, right-skewed, mean \\( e^{\\mu+\\sigma^2/2} \\) pulled above the median."},{"key":"t04/weibull-distribution","slug":"weibull-distribution","title":"Weibull Distribution","n":19,"summary":"Reliability's shape-shifter: one dial k turns Weibull into infant-mortality decay, exponential, or wear-out — the language of failure times."},{"key":"t04/multinomial-distribution","slug":"multinomial-distribution","title":"Multinomial Distribution","n":20,"summary":"The binomial with many boxes: n trials across k categories — counts that must sum to n and quietly compete for them."},{"key":"t04/multivariate-normal-distribution","slug":"multivariate-normal-distribution","title":"Multivariate Normal Distribution","n":21,"summary":"The bell in many dimensions: a mean vector and covariance matrix draw elliptical clouds — every slice stays normal, and linear algebra runs the show."},{"key":"t04/distribution-parameters","slug":"distribution-parameters","title":"Distribution Parameters","n":22,"summary":"The dials behind every family: location slides, scale stretches, shape bends — learn to read what each knob controls."},{"key":"t04/distribution-fitting","slug":"distribution-fitting","title":"Distribution Fitting","n":23,"summary":"Match a model to data: read the histogram, shortlist a family, estimate parameters, then check the fit — the modeling loop behind every simulation."},{"key":"t04/maximum-likelihood-estimation","slug":"maximum-likelihood-estimation","title":"Maximum Likelihood Estimation","n":24,"summary":"Choose the parameter that makes your data LEAST surprising: maximize the likelihood — the master principle behind most estimation and most ML losses."},{"key":"t04/distributions-in-machine-learning","slug":"distributions-in-machine-learning","title":"Distributions in Machine Learning","n":25,"summary":"The payoff: classifiers output categorical distributions, regression assumes Gaussian noise, generative models learn whole densities — ML is applied probability."}]}</script>
+<script src="../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../curriculum/concept-index.js?v=2"></script>
+<script src="../../curriculum/curriculum.js?v=2"></script>
+<script src="../../global/js/utilities.js?v=2"></script>
+<script src="../../global/js/storage.js?v=2"></script>
+<script src="../../global/js/theme.js?v=2"></script>
+<script src="../../global/js/progress.js?v=2"></script>
+<script src="../../global/js/navigation.js?v=2"></script>
+<script src="../../global/js/search.js?v=2"></script>
+<script src="../../global/js/quiz.js?v=2"></script>
+<script src="../../global/js/viz-engine.js?v=2"></script>
+<script src="visualizations/discrete.js?v=2"></script>
+<script src="visualizations/continuous.js?v=2"></script>
+<script src="visualizations/fitting.js?v=2"></script>
+<script src="script.js?v=2"></script>
+<script src="../../global/js/app.js?v=2"></script>
+</body>
+</html>

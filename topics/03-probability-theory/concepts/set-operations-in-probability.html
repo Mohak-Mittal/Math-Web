@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Operations in Probability — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t03/set-operations-in-probability","topicId":"t03","topicShort":"Probability","topicTitle":"Probability Theory","title":"Set Operations in Probability","summary":"Union, intersection, complement and De Morgan's laws — the algebra that combines event claims correctly.","n":3,"total":21,"minutes":18,"definition":"Events combine by set algebra: <strong>union<\/strong> \\(A \\cup B\\) = “\\$$A$$ or \\(B\\) (or both)”; <strong>intersection<\/strong> \\(A \\cap B\\) = “both”; <strong>complement<\/strong> \\(A^c\\) = “not \\(A\\)”. <strong>De Morgan's laws<\/strong> — \\( (A \\cup B)^c = A^c \\cap B^c \\) and \\( (A \\cap B)^c = A^c \\cup B^c \\) — translate “not (or)” into “and of nots”, and vice versa.","analogy":"Traffic lights: “red OR yellow” = union (stop-or-slow); “red AND rainy” = intersection (miserable commute). “NOT (red or yellow)” = “green AND not-yellow” — De Morgan translating negations without loss.","why":"Real-world queries and ML conditions are compositions: “fraud AND unusual hour”, “not (click or conversion)”. Getting the algebra right decides correct probability formulas; De Morgan's laws also underlie Boolean logic and digital circuits (Topic 08) — the same algebra in two costumes.","when":"Used whenever events are combined: filter chains, error analysis (precision = TP/(TP∪FP-ish accounting)), risk aggregation (“any of these failures”), and building compound hypotheses in Bayes' theorem setups.","applications":["Query building: search engines and databases combine predicates with this algebra","Alert systems: \\(P(\\text{any alarm})\\) from unions of trigger events","Metrics: precision/recall accounting over intersections of prediction and truth events","Logic circuits and code conditions: same laws as probability events"],"how":["Translate words to sets: “or (inclusive)” = \\(\\cup\\), “and” = \\(\\cap\\), “not” = \\(\\,^c\\).","Draw a Venn diagram: overlaps visible instantly; the union splits into three disjoint pieces \\(A\\) alone, \\(B\\) alone, \\(A\\cap B\\).","Apply De Morgan to push negations inward: “not (A and B)” = “not-A or not-B”.","Remember disjoint decomposition: \\(A \\cup B = A \\cup (B \\cap A^c)\\) — useful for clean probability sums.","Verify with a tiny example space (a die) — plug in outcomes and check the identity."],"math":[{"f":"$$(A \\cup B)^c = A^c \\cap B^c \\qquad (A \\cap B)^c = A^c \\cup B^c$$","e":"De Morgan's laws. “Not (rain or snow)” = “no rain AND no snow”. The negation flips ∪↔∩ — one of the most-used identities in all of applied mathematics, from probability to SQL to circuit design."},{"f":"$$|A \\cup B| = |A| + |B| - |A \\cap B|$$","e":"Inclusion–exclusion for outcome COUNTS (fair finite spaces): the overlap is counted once, so subtract it once. Directly yields \\(P(A\\cup B) = P(A) + P(B) - P(A\\cap B)\\) when outcomes are equally likely — the general addition rule's skeleton."}],"params":[["\\(A \\cup B\\)","union: outcomes in A or B or both — “at least one”"],["\\(A \\cap B\\)","intersection: outcomes in both — “jointly”"],["\\(A^c\\)","complement: everything outside A"],["\\(A \\setminus B\\)","difference: in A but not B (= \\(A \\cap B^c\\))"],["disjoint pieces","\\(A\\) alone, \\(B\\) alone, overlap — the three regions of any two-event Venn"]],"examples":[{"q":"Die roll: \\(A\\) = even, \\(B\\) = greater than 3. Describe \\(A\\cup B\\), \\(A\\cap B\\), and compute their probabilities.","a":"\\(A = \\{2,4,6\\}\\), \\(B = \\{4,5,6\\}\\). Union \\(\\{2,4,5,6\\}\\) (P = 4/6); intersection \\(\\{4,6\\}\\) (P = 2/6). Note \\(P(A)+P(B) = 1\\) but the union is only \\(2/3\\) — the overlap \\(2/6\\) was double-counted, exactly why inclusion–exclusion subtracts it."},{"q":"Translate “the alarm fails to detect at least one of fire or gas” into set algebra.","a":"Detection events: \\(F\\) (fire detected), \\(G\\) (gas detected). “Detects both” = \\(F \\cap G\\). Failure = its complement: \\( (F\\cap G)^c = F^c \\cup G^c\\) by De Morgan — missed fire OR missed gas. One law, one clear requirement for the alarm design."},{"q":"A user session: \\(C\\) = clicks an ad, \\(V\\) = views a video. Given \\(P(C)=0.3\\), \\(P(V)=0.4\\), \\(P(C\\cap V)=0.15\\) — find \\(P(\\text{neither})\\).","a":"\\(P(C\\cup V) = 0.3+0.4-0.15 = 0.55\\). “Neither” is the complement: \\(1 - 0.55 = 0.45\\). Two operations (inclusion–exclusion then complement) chain into the answer."},{"q":"Prove: if \\(A\\) and \\(B\\) are mutually exclusive, then \\(P(A \\cap B^c) = P(A)\\).","a":"\\(A \\cap B^c = A \\setminus B\\). With \\(A \\cap B = \\emptyset\\), nothing of \\(A\\) lies in \\(B\\), so \\(A \\setminus B = A\\) — probabilities equal. Exclusive events are entirely outside each other."}],"mistakes":[{"w":"Reading “or” as exclusive-or (either-but-not-both) in probability.","r":"Set union is INCLUSIVE or: both counts. Exclusive-or needs \\(P(A) + P(B) - 2P(A\\cap B)\\). Vague “or” is the top source of union mistakes."},{"w":"Applying De Morgan's laws to complements of unions incorrectly (\\( (A\\cup B)^c = A^c\\cup B^c \\)).","r":"Negation SWAPS the connective: ∪ becomes ∩ and vice versa. “Not (A or B)” = “not A and not B” — the swap is the whole law."}],"edge":["For three events inclusion–exclusion grows: \\(P(A\\cup B\\cup C) = \\sum P(\\cdot) - \\sum P(\\cap\\cap) + P(A\\cap B\\cap C)\\) — alternating signs.","In infinite/continuous spaces, count-based intuition can fail (infinite sets compare by measure, not cardinality) — the axioms of Topic 04 handle it rigorously."],"related":["t03/events-and-event-types","t03/addition-and-multiplication-rules","t08/set-theory-and-set-operations","t08/logical-operators"],"checklist":["I can translate English claims into ∪/∩/complement notation.","I can apply De Morgan's laws in both directions.","I can compute union probabilities with inclusion–exclusion.","I can decompose a Venn diagram into three disjoint regions.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"mcq","q":"\\\\( (A \\cap B)^c = \\) ?","o":["\\(A^c \\cup B^c\\)","\\(A^c \\cap B^c\\)","\\(A \\cup B\\)","\\(A^c \\cap B\\)"],"c":0,"s":"De Morgan: negation swaps ∩ to ∪. “Not both” = “at least one is missing”."},{"t":"num","q":"\\\\(P(A)=0.5\\), \\(P(B)=0.4\\), \\(P(A\\cap B)=0.2\\\\). Find \\\\(P(A\\cup B)\\\\).","a":0.7,"tol":0.01,"s":"\\\\(0.5 + 0.4 - 0.2 = 0.7\\\\) — inclusion–exclusion removes the double-counted overlap."},{"t":"mcq","q":"“Neither A nor B occurs” equals:","o":["\\((A \\cup B)^c = A^c \\cap B^c\\)","\\(A \\cap B\\)","\\(A \\cup B\\)","\\(A^c \\cup B^c\\)"],"c":0,"s":"Not (A or B) — complement of the union — equals the intersection of complements."},{"t":"mcq","q":"On a fair die, \\\\(P(\\text{even} \\cup \\text{>3}) = \\) ?","o":["4/6","1 (the sum 3/6+3/6)","5/6","2/6"],"c":0,"s":"Union = {2,4,5,6}: \\\\(4/6\\). The naive sum 1 double-counts {4,6} — inclusion–exclusion subtracts 2/6."}],"viz":"mv-events-venn","viz_params":{},"prev":{"title":"Events and Event Types","file":"events-and-event-types.html"},"next":{"title":"Probability Axioms","file":"probability-axioms.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/experiments.js?v=2"></script>
+<script src="../visualizations/variables.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

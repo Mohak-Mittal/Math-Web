@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bernoulli Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/bernoulli-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Bernoulli Distribution","summary":"The atom of chance: one yes/no trial — X = 1 with probability p, X = 0 otherwise, mean p, variance p(1−p).","n":3,"total":25,"minutes":16,"definition":"A <strong>Bernoulli(p)<\/strong> random variable takes the value 1 (“success”) with probability \\( p \\) and 0 (“failure”) with probability \\( 1-p \\). Its PMF is just two spikes: \\( P(X=1) = p \\), \\( P(X=0) = 1-p \\). The mean is \\( \\mathbb{E}[X] = p \\) and the variance is \\( \\text{Var}(X) = p(1-p) \\). It is the two-point atom of probability theory: clicks, fraud flags, spam labels, pass/fail outcomes — anything answerable by a single yes or no.","analogy":"A light switch with a slightly faulty spring: flip it once and it either works (1) or does not (0). Alone it is trivial — two values, one dial. But wire a million of these switches together and you get the binomial, the geometric, the Poisson limit, and the entire machinery of binary classification. The Bernoulli is the hydrogen atom of statistics: one proton, endless chemistry.","why":"Everything binary in ML is Bernoulli: the label \\( y \\in \\{0, 1\\} \\) in logistic regression, the dropout mask deciding which neurons survive, the latent bits in generative models. Cross-entropy loss IS the negative log-likelihood of Bernoulli data — once you see that, the “arbitrary” loss function of neural networks becomes a probability statement. And its variance \\( p(1-p) \\) explains why a fair coin (p = 0.5) is the maximally unpredictable event there is.","when":"Any single yes/no event: did the user click the ad, did the email bounce, is the tumor malignant, did the component survive this mission. For sequences of such trials, the Bernoulli is the brick and the binomial is the wall.","applications":["Click-through and conversion modeling: logistic regression outputs the Bernoulli parameter p","Spam and fraud flags: one binary indicator per message or transaction","Bernoulli dropout in neural networks: each unit is kept with probability p","Reliability: does a component survive a single mission (yes/no)?"],"how":["Identify ONE binary trial and agree on which outcome counts as success (value 1).","Set or estimate \\( p \\), the success probability — the family's only dial.","Read probabilities straight off the PMF: \\( P(1) = p \\), \\( P(0) = 1-p \\). Nothing else can happen.","Expectation: \\( \\mathbb{E}[X] = 1 \\cdot p + 0 \\cdot (1-p) = p \\) — the long-run mean IS the success rate.","Variance: \\( p(1-p) \\) — uncertainty peaks at \\( p = 0.5 \\) (value 0.25) and vanishes as \\( p \\to 0 \\) or 1."],"math":[{"f":"$$P(X = 1) = p, \\;\\; P(X = 0) = 1 - p$$","e":"The entire PMF in one line: two values, two masses, summing to \\( p + (1-p) = 1 \\). The parameter \\( p \\) lives in \\([0, 1]\\) and completely determines the distribution — a one-parameter family."},{"f":"$$\\mathbb{E}[X] = p, \\;\\; \\text{Var}(X) = p(1 - p)$$","e":"The mean equals the success rate (a fraction between 0 and 1, not an integer). The variance is largest at \\( p = 0.5 \\) and goes to zero at the extremes: a coin that never surprises cannot have spread. This single expression powers the binomial's variance."},{"f":"$$\\text{Var}(X) = \\mathbb{E}[X^2] - \\mathbb{E}[X]^2 = p - p^2$$","e":"Why the variance formula is true: since \\( X \\) is 0 or 1, \\( X^2 = X \\) always, so \\( \\mathbb{E}[X^2] = \\mathbb{E}[X] = p \\). The shortcut rule from Topic 03 then gives \\( p - p^2 = p(1-p) \\) — the indicator trick, worth remembering."}],"params":[["\\( p \\)","success probability — the only dial; sets both mean and spread"],["\\( 1 - p \\)","failure probability — the complement closing the PMF to 1"],["\\( \\mathbb{E}[X] = p \\)","mean equals the probability itself (not 0, not 1 — the rate)"],["\\( \\text{Var}(X) = p(1-p) \\)","spread, maximal 0.25 at \\( p = 0.5 \\), zero at the extremes"],["\\( x \\in \\{0, 1\\} \\)","support: exactly two values — the definition of a binary trial"]],"examples":[{"q":"A fair coin toss modeled as Bernoulli(0.5). Mean and variance?","a":"Mean \\( 0.5 \\), variance \\( 0.5 \\times 0.5 = 0.25 \\), so \\( \\sigma = 0.5 \\). The most spread-out Bernoulli there is."},{"q":"An ad is clicked with probability \\( p = 0.04 \\). Mean and variance of the click indicator?","a":"Mean \\( 0.04 \\); variance \\( 0.04 \\times 0.96 = 0.0384 \\) (\\( \\sigma \\approx 0.196 \\)). Rare events: small mean, even smaller relative spread."},{"q":"A student passes each exam with probability \\( p = 0.7 \\). Variance of the pass indicator?","a":"\\( 0.7 \\times 0.3 = 0.21 \\). Less than the fair-coin 0.25 — leaning toward certainty trims variance."},{"q":"100 users each click independently with \\( p = 0.04 \\). Expected total clicks?","a":"The total is a sum of 100 Bernoulli indicators: \\( 100 \\times 0.04 = 4 \\) clicks on average — and that sum is exactly Binomial(100, 0.04)."}],"mistakes":[{"w":"Calling \\( p \\) the outcome of the trial.","r":"\\( p \\) is the long-run success RATE; a single trial outputs 0 or 1. Over many trials the average output approaches \\( p \\) — not the other way around."},{"w":"Reporting \\( \\sigma = p(1-p) \\).","r":"That is the variance. The standard deviation is \\( \\sqrt{p(1-p)} \\) — e.g. for \\( p = 0.3 \\), variance 0.21 but \\( \\sigma \\approx 0.458 \\)."},{"w":"Assuming two Bernoulli trials are independent just because both are Bernoulli.","r":"The family says nothing about dependence — correlated clicks (one ad influencing another) break the sum-to-binomial shortcut. Independence is an extra modeling assumption."}],"edge":["\\( p(1-p) \\le 0.25 \\) always: no Bernoulli variable is ever more spread than a fair coin — a hard ceiling with no continuous analogue.","The indicator trick scales: any count of successes is a sum of Bernoulli indicators, which is why binomial expectations and variances follow from this one little distribution."],"related":["t03/expected-value","t03/variance-and-standard-deviation","t04/binomial-distribution","t04/distributions-in-machine-learning"],"checklist":["I can write the Bernoulli PMF from \\( p \\).","I can compute its mean and variance and explain the \\( p(1-p) \\) peak at 0.5.","I can explain why \\( X^2 = X \\) for indicators.","I can connect Bernoulli to cross-entropy and logistic regression.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( X \\sim \\text{Bernoulli}(0.3) \\). \\( \\text{Var}(X) = \\) ?","a":0.21,"tol":0.01,"s":"\\( 0.3 \\times 0.7 = 0.21 \\)."},{"t":"num","q":"\\( X \\sim \\text{Bernoulli}(0.04) \\). \\( \\text{Var}(X) = \\) ?","a":0.0384,"tol":0.01,"s":"\\( 0.04 \\times 0.96 = 0.0384 \\) — rare events barely vary."},{"t":"mcq","q":"Which value of \\( p \\) makes a Bernoulli trial MOST unpredictable?","o":["0.1","0.5","0.9","0.99"],"c":1,"s":"Variance \\( p(1-p) \\) is maximized at \\( p = 0.5 \\): maximum genuine uncertainty."},{"t":"mcq","q":"The sum of \\( n \\) independent, identical Bernoulli(p) variables follows:","o":["Geometric(p)","Binomial(n, p)","Poisson(p)","Uniform(0, n)"],"c":1,"s":"Counting successes over n independent trials is exactly the binomial — the Bernoulli's most famous offspring."}],"viz":"mv-bernoulli-binomial","viz_params":{},"prev":{"title":"Discrete and Continuous Distributions","file":"discrete-and-continuous-distributions.html"},"next":{"title":"Binomial Distribution","file":"binomial-distribution.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

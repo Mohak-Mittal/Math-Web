@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positive Definite Matrices — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t01/positive-definite-matrices","topicId":"t01","topicShort":"Linear Algebra","topicTitle":"Linear Algebra","title":"Positive Definite Matrices","summary":"Symmetric matrices that stretch every direction positively — the “always uphill” shapes behind covariance, kernels and Hessians.","n":29,"total":31,"minutes":20,"definition":"A symmetric matrix \\(A\\) is <strong>positive definite (PD)<\/strong> if \\(\\vec{x}^TA\\vec{x} > 0\\) for every nonzero vector \\(\\vec{x}\\) — every direction gets stretched with positive energy. <strong>Positive semi-definite<\/strong> allows zeros (\\(\\ge 0\\)). Geometrically, PD matrices define bowl-shaped quadratic forms: convex, minimum-bearing surfaces.","analogy":"A hammock that always pulls you back to the center no matter where you sit — every direction of lean costs energy (positive). A saddle lets you lean some ways for free (zero) or gain (negative) — not positive definite.","why":"PD-ness certifies well-behavedness: covariance matrices (always PSD) define valid probability distributions; PD Hessians certify a local minimum in optimization; PD systems guarantee unique solutions and stable algorithms (Cholesky factorization). Checking PD-ness tells you whether your optimization landscape is a bowl or a trap.","when":"Used in optimization (second-order conditions: PD Hessian at a point ⇒ strict local minimum), statistics (covariance/correlation matrices must be PSD), Gaussian processes and kernel methods (PD kernel matrices), and factorization algorithms (Cholesky).","applications":["Optimization: PD Hessian ⟹ strict local minimum; PSD Hessian ⟹ convexity locally","Multivariate Gaussians: covariance \\(\\Sigma\\) must be PSD for a valid distribution","Kernel methods (SVM/GP): kernel matrices must be PSD to be valid similarity measures","Cholesky decomposition: fast stable solves available exactly for PD matrices"],"how":["Test 1 (energy): pick candidate vectors \\(\\vec{x}\\) and compute \\(\\vec{x}^TA\\vec{x}\\) — must be positive for ALL nonzero \\(\\vec{x}\\) (can’t enumerate; use other tests).","Test 2 (eigenvalues): \\(A\\) is PD ⇔ ALL eigenvalues \\(> 0\\); PSD ⇔ all \\(\\ge 0\\).","Test 3 (leading minors): all leading principal determinants positive ⇔ PD (Sylvester’s criterion) — \\(a_{11}>0\\), \\(\\det\\begin{bmatrix}a_{11}&a_{12}\\\\a_{21}&a_{22}\\end{bmatrix}>0\\), etc.","Test 4 (Cholesky): try \\(A = LL^T\\) with real \\(L\\) — succeeds exactly for PD matrices.","Apply: covariance matrices of real data are automatically PSD (sums of squares); verify numerical covariance estimates before using them in simulations."],"math":[{"f":"$$\\vec{x}^TA\\vec{x} > 0 \\quad \\forall\\, \\vec{x} \\neq \\vec{0}$$","e":"The definition via quadratic form: \\(\\vec{x}^TA\\vec{x}\\) is a scalar “energy” of direction \\(\\vec{x}\\). PD means every nonzero direction costs positive energy — the surface \\(f(\\vec{x}) = \\vec{x}^TA\\vec{x}\\) is a bowl touching zero only at the origin."},{"f":"$$A \\text{ PD} \\iff \\lambda_i > 0 \\;\\; \\forall i$$","e":"The eigenvalue test — the most practical one. Since \\(\\vec{x}^TA\\vec{x} = \\sum\\lambda_i (\\vec{x}\\cdot\\hat{v}_i)^2\\) in the eigenbasis, positivity of every direction reduces to positivity of every eigenvalue. Zero eigenvalue ⇒ some direction costs nothing (semi-definite, singular matrix)."}],"params":[["\\(\\vec{x}^TA\\vec{x}\\)","quadratic form: scalar energy of direction \\(\\vec{x}\\) under the symmetric matrix \\(A\\)"],["\\(\\lambda_i\\)","eigenvalues: all positive ⟺ PD; all nonnegative ⟺ PSD"],["leading minors","determinants of top-left \\(k\\times k\\) submatrices — all positive ⟺ PD (Sylvester)"],["\\(\\Sigma\\)","covariance matrix: always symmetric PSD by construction"],["Cholesky","\\(A = LL^T\\) with lower-triangular \\(L\\) — exists iff \\(A\\) is PD; fast and stable"]],"examples":[{"q":"Is \\(A = \\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}\\) positive definite?","a":"Eigenvalues: trace 4, det 3 ⇒ \\(\\lambda^2-4\\lambda+3=0\\): \\(\\lambda = 3, 1\\) — both positive ⇒ PD ✓. (Minors: \\(2>0\\), \\(\\det=3>0\\) ✓.) Its quadratic form is an elliptical bowl opening upward."},{"q":"Is \\(B = \\begin{bmatrix}1&0\\\\0&-4\\end{bmatrix}\\) positive definite?","a":"Eigenvalues 1 and −4 — a negative one exists ⇒ NOT PD. Direction \\(\\vec{e}_2\\) has energy \\(\\vec{x}^TB\\vec{x} = -4x_2^2 < 0\\): a saddle, not a bowl. Optimization at such a point means you’re at a maximum along that axis."},{"q":"Why is a covariance matrix always PSD?","a":"\\(\\Sigma = \\frac{1}{n}X_c^TX_c\\) (centered data). For any \\(\\vec{a}\\): \\(\\vec{a}^T\\Sigma\\vec{a} = \\frac{1}{n}\\|X_c\\vec{a}\\|^2 = \\) average squared projection of the data onto direction \\(\\vec{a}\\) — a sum of squares, hence \\(\\ge 0\\). Variance along ANY direction cannot be negative."},{"q":"What does a zero eigenvalue in a covariance matrix reveal about the data?","a":"Zero variance along that eigendirection: all data points project to the same value — the data lives in a lower-dimensional subspace (redundant feature). Practical consequence: \\(\\Sigma\\) is singular, \\(\\Sigma^{-1}\\) doesn’t exist, and Gaussian sampling/inference needs regularization."}],"mistakes":[{"w":"Checking only the signs of the entries (e.g. “all positive entries ⇒ PD”).","r":"Entry signs don’t decide PD-ness: \\(\\begin{bmatrix}1&10\\\\10&1\\end{bmatrix}\\) has all-positive entries but eigenvalues 11 and −9 — a saddle! Test eigenvalues or minors, not entries."},{"w":"Applying PD tests to asymmetric matrices.","r":"PD is defined for symmetric matrices (only \\(\\vec{x}^TA\\vec{x}\\), which depends on the symmetric part, matters). For general \\(A\\), test \\( (A + A^T)/2\\)."}],"edge":["Numerically estimated covariance matrices can come out slightly non-PSD due to rounding — libraries “repair” them by clipping small negative eigenvalues.","Strictly PD vs PSD matters operationally: PSD-but-singular matrices break inversions and Cholesky, requiring pseudo-inverses or jitter regularization."],"related":["t01/eigenvalues-and-eigenvectors","t01/principal-component-analysis","t07/hessian-based-optimization","t04/multivariate-normal-distribution"],"checklist":["I can state the quadratic-form definition of PD.","I can test PD-ness via eigenvalues and leading minors.","I can explain why covariance matrices are always PSD.","I can connect PD Hessians to local minima in optimization.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\\\(A\\\\) has eigenvalues 3, 2, 0.5. Is the product of eigenvalues (the determinant) positive?","a":3,"tol":0.01,"s":"\\\\(3\\times2\\times0.5 = 3 > 0\\\\) — all eigenvalues positive confirms \\\\(A\\\\) is PD and \\\\(\\det = 3\\\\)."},{"t":"mcq","q":"A symmetric matrix is positive semi-definite (PSD) when:","o":["All eigenvalues \\(\\ge 0\\) (zero allowed)","All entries are positive","It is diagonal","All eigenvalues > 1"],"c":0,"s":"PSD permits zero energy directions (singular); PD requires strictly positive. All-positive ENTRIES is not the criterion."},{"t":"mcq","q":"At an optimization candidate point, a PD Hessian means:","o":["Strict local minimum — the landscape is a bowl there","Maximum","Saddle point","Gradient is undefined"],"c":0,"s":"Positive curvature in EVERY direction ⇒ any small step increases the loss ⇒ the point is a strict local minimum."},{"t":"mcq","q":"Which matrix is guaranteed PSD?","o":["A covariance matrix of real data","Any diagonal matrix","Any rotation matrix","Any random matrix"],"c":0,"s":"\\\\(\\vec{a}^T\\Sigma\\vec{a} = \\) average squared projection ≥ 0 by construction — variances can’t be negative."}],"viz":"mv-pca-2d","viz_params":{},"prev":{"title":"Gram-Schmidt Process","file":"gram-schmidt-process.html"},"next":{"title":"Principal Component Analysis (PCA)","file":"principal-component-analysis.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/vectors.js?v=2"></script>
+<script src="../visualizations/matrices.js?v=2"></script>
+<script src="../visualizations/transformations.js?v=2"></script>
+<script src="../visualizations/pca.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

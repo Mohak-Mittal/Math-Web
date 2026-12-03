@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector Representation — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t01/vector-representation","topicId":"t01","topicShort":"Linear Algebra","topicTitle":"Linear Algebra","title":"Vector Representation","summary":"Column vectors, row vectors, points vs arrows, coordinate systems and the notation used throughout machine learning.","n":3,"total":31,"minutes":18,"definition":"Vector representation is the set of standard ways to write and store a vector: as a <strong>column<\/strong> (stacked numbers, the ML default), a <strong>row<\/strong> (side-by-side), a <strong>point<\/strong> (a location), or an <strong>arrow<\/strong> (a displacement with direction). Same numbers, different costumes — and a simple operation called the <strong>transpose<\/strong> flips between column and row.","analogy":"The same person can be described in a passport (column of fields), in a sentence, or by where they stand on a map. The information is identical; the format changes what is convenient. Column format is the “passport” that machine learning libraries standardize on.","why":"Code, papers and courses all assume one shared format. Matrix multiplication rules depend on whether a vector is a column or a row, so mixing them silently produces wrong results or dimension errors. Mastering representation removes the single most common beginner bug in ML code: the shape mismatch.","when":"Every time you load a dataset (rows = observations as row vectors), feed data into a model (inputs as column vectors), or read ML formulas (\\(W\\vec{x}\\) requires column \\(\\vec{x}\\)). Spreadsheets, NumPy arrays and tensors all follow these conventions.","applications":["NumPy/PyTorch shape conventions: (n,) vs (n,1) — the classic silent bug","Feature matrix layout: each row is one sample’s feature vector","Formula reading: \\(W\\vec{x}\\) in papers assumes column vectors","Graphics engines: positions and velocities as coordinate vectors"],"how":["Choose an <strong>origin<\/strong> and <strong>axes<\/strong>: representation always means “coordinates relative to some agreed frame”.","Write the components in a fixed order: \\(\\vec{v} = [v_1, v_2, v_3]^T\\) with \\(v_i\\) the coordinate along axis \\(i\\).","Prefer the <strong>column<\/strong> form in ML: \\(\\begin{bmatrix} v_1 \\\\ v_2 \\end{bmatrix}\\); a row \\(\\begin{bmatrix} v_1 & v_2 \\end{bmatrix}\\) is its transpose.","Interpret geometrically: the column gives the tip of an arrow from the origin (free vector) or the location of a point (position vector).","Check shapes before computing: a 2-component column times a 2×2 matrix is legal; a 2-component row times it is not, unless you transpose."],"math":[{"f":"$$\\vec{v} = \\begin{bmatrix} 2 \\\\ -1 \\\\ 3 \\end{bmatrix}, \\qquad \\vec{v}^T = \\begin{bmatrix} 2 & -1 & 3 \\end{bmatrix}$$","e":"The <strong>transpose<\/strong> symbol \\(\\,^T\\) flips rows into columns. Column → row and back. The entries themselves do not change; only their arrangement does."},{"f":"$$\\vec{p} = \\begin{bmatrix} x \\\\ y \\end{bmatrix} \\;\\text{(position vector)} \\qquad \\vec{d} = \\begin{bmatrix} \\Delta x \\\\ \\Delta y \\end{bmatrix} \\;\\text{(displacement vector)}$$","e":"A <strong>position vector<\/strong> points from the origin to a location \\(p\\) — it answers “where?”. A <strong>displacement vector<\/strong> points from one place to another — it answers “how to get there?”. Subtraction of two position vectors produces the displacement between them."}],"params":[["\\(\\vec{v}^T\\)","the transpose of \\(\\vec{v}\\): a column becomes a row (and vice versa)"],["\\(v_i\\)","component along the \\(i\\)-th axis of the chosen coordinate system"],["\\(\\vec{0}\\)","the zero vector \\([0,0,\\dots]^T\\) — no displacement, the origin itself"],["shape (n,1)","in code, a column vector with \\(n\\) rows and 1 column; (1,n) is a row vector"],["\\(\\Delta\\)","delta — “change in”, used for displacement components \\(\\Delta x\\)"]],"examples":[{"q":"Convert the row vector \\(\\begin{bmatrix} 4 & -2 & 7 \\end{bmatrix}\\) into column form.","a":"Transpose it: \\(\\begin{bmatrix} 4 & -2 & 7 \\end{bmatrix}^T = \\begin{bmatrix} 4 \\\\ -2 \\\\ 7 \\end{bmatrix}\\). Same three numbers, now stacked — ready for formulas of the form \\(W\\vec{x}\\)."},{"q":"You stand at (1, 2) and walk with displacement [3, −1]. Where do you end up?","a":"Add displacement to position: \\(\\begin{bmatrix}1\\\\2\\end{bmatrix} + \\begin{bmatrix}3\\\\-1\\end{bmatrix} = \\begin{bmatrix}4\\\\1\\end{bmatrix}\\). You end at (4, 1). This is exactly vector addition — next lesson."},{"q":"A NumPy array has shape (3,) and another has shape (3,1). Which behaves as a column vector in matrix products, and why does the difference matter?","a":"Shape (3,1) is a column vector; (3,) is a flat array whose orientation is ambiguous. Matrix multiplication checks shapes: \\(W(3\\times3) \\cdot x(3\\times1)\\) is valid, while mixing (3,) can broadcast unexpectedly and produce wrong results without an error. Explicit shapes prevent silent bugs."}],"mistakes":[{"w":"Treating row and column vectors as interchangeable in formulas.","r":"\\(\\vec{x}^T W\\) and \\(W\\vec{x}\\) compute different things with different shapes. Check which orientation each formula assumes before applying it."},{"w":"Thinking a vector’s representation changes its value.","r":"Column, row, point or arrow are presentations of the same object. What changes value is a different coordinate system or different component order."}],"edge":["In some fields (older statistics texts, some graphics libraries) row vectors are standard, so the same matrix acts on the right instead of the left.","Complex-valued vectors (used in signal processing) follow the same rules but the transpose becomes the conjugate transpose \\(\\,^H\\)."],"related":["t01/scalars-and-vectors","t01/vector-addition-and-subtraction","t01/matrices-and-matrix-representation","t01/transpose-of-a-matrix"],"checklist":["I can write a vector in column form and convert it to a row with transpose.","I can explain the difference between a position vector and a displacement vector.","I know why ML libraries use column vectors and why shapes matter in code.","I can place the vector [2, −1] correctly on a 2D grid.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"mcq","q":"What does the transpose operation do to a vector?","o":["Flips a column vector into a row vector (or back), keeping the same entries","Multiplies every entry by 2","Reverses the order of the entries","Converts the vector into a matrix"],"c":0,"s":"Transpose re-arranges rows ↔ columns without changing the numbers themselves."},{"t":"mcq","q":"The position vectors of P and Q are \\\\(\\begin{bmatrix}2\\\\3\\end{bmatrix}\\\\) and \\\\(\\begin{bmatrix}5\\\\7\\end{bmatrix}\\\\). Which expression gives the displacement from P to Q?","o":["\\(\\begin{bmatrix}5\\\\7\\end{bmatrix} - \\begin{bmatrix}2\\\\3\\end{bmatrix}\\)","\\(\\begin{bmatrix}2\\\\3\\end{bmatrix} + \\begin{bmatrix}5\\\\7\\end{bmatrix}\\)","\\(\\begin{bmatrix}5\\\\7\\end{bmatrix}\\)","\\(\\begin{bmatrix}2\\\\3\\end{bmatrix}\\)"],"c":0,"s":"Displacement = destination − start = \\\\(\\begin{bmatrix}3\\\\4\\end{bmatrix}\\\\). Subtracting position vectors gives the “how to get there” vector."},{"t":"num","q":"A column vector has 7 components. How many rows does it have when written as (rows, columns) = (7, 1)?","a":7,"tol":0.01,"s":"A column vector with 7 components is a 7×1 object — 7 rows, 1 column."},{"t":"mcq","q":"Why do machine learning libraries distinguish shape (3,) from shape (3,1)?","o":["Because orientation affects matrix multiplication and broadcasting rules","Because (3,) uses more memory","Because (3,1) is always wrong","They are always treated identically"],"c":0,"s":"(3,1) is explicitly a column; (3,) is orientation-neutral. Operations that require column orientation behave differently — a classic source of silent bugs."}],"viz":"mv-vectors-3d","viz_params":{},"prev":{"title":"Scalars and Vectors","file":"scalars-and-vectors.html"},"next":{"title":"Vector Addition and Subtraction","file":"vector-addition-and-subtraction.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/vectors.js?v=2"></script>
+<script src="../visualizations/matrices.js?v=2"></script>
+<script src="../visualizations/transformations.js?v=2"></script>
+<script src="../visualizations/pca.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

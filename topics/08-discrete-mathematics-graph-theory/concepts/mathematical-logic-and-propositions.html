@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematical Logic and Propositions — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/mathematical-logic-and-propositions","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Mathematical Logic and Propositions","summary":"A proposition is a sentence that is definitely true or definitely false. Logic gives exact rules for combining such sentences — no guessing, no vibes.","n":2,"total":33,"minutes":15,"definition":"A <strong>proposition<\/strong> is a declarative sentence with a definite truth value: “7 is prime” is a proposition (true), “8 is prime” is a proposition (false). Questions (“is it raining?”), commands (“close the door”) and open sentences (“\\( x + 1 = 2 \\)” — depends on \\(x\\)) are not propositions. Atomic propositions \\( p, q, r \\) are joined into <strong>compound propositions<\/strong> with connectives: \\( \\lnot p \\) (not), \\( p \\land q \\) (and), \\( p \\lor q \\) (or).","analogy":"A proposition is a light switch state: it is either ON or OFF, never both, never half. A question is like asking about the switch — a command is like reaching for it; neither one IS a state. Logic is the wiring diagram that combines switch states into a single ON/OFF result.","why":"Every line of code with an if, every database filter, every contract clause and every mathematical argument is built from propositions. If you cannot tell what counts as a statement and how NOT, AND, OR behave, conditions in programs silently misbehave — for example writing \\( \\land \\) where \\( \\lor \\) belongs.","when":"Used whenever truth must be evaluated mechanically: program conditions (if / while), SQL WHERE clauses, search filters, assertion checks in testing, and the first step of every mathematical proof.","applications":["Boolean conditions in code: if, while, guard clauses","Database queries: WHERE clauses combine row tests with AND / OR","Digital circuit design: every chip is a compound proposition in hardware","Automated theorem provers and SAT solvers: logic at industrial scale"],"how":["Check the sentence is a proposition: one definite truth value, no free variables, no self-contradiction loop.","Name the atomic parts \\( p, q, r \\) and write down exactly what each stands for.","Rebuild the sentence with connectives: \\( \\lnot \\), \\( \\land \\), \\( \\lor \\) — parentheses settle the order.","Evaluate by substitution: plug each atom's truth value in and compute outward, NOT first, then AND, then OR.","Simplify the result using identities such as \\( p \\lor \\lnot p \\) always true."],"math":[{"f":"$$p \\lor \\lnot p \\text{ is always true}$$","e":"The law of excluded middle. Whatever truth value \\(p\\) has, one of the two halves holds, so the OR is true for every assignment — a <strong>tautology<\/strong>. Tautologies are the safe rearrangements logic and proofs rely on."},{"f":"$$p \\land \\lnot p \\text{ is always false}$$","e":"The law of contradiction: no assignment makes \\(p\\) and its negation simultaneously true. A <strong>contradiction<\/strong> is the engine of proof by contradiction — assuming the opposite and hitting this wall."},{"f":"$$\\lnot(\\lnot p) \\leftrightarrow p$$","e":"Double negation cancels: “it is not the case that it is not raining” means it is raining. Both columns of the truth table match, so the two formulas are interchangeable — the first of many equivalences."}],"params":[["\\(p, q, r\\)","atomic propositions: the smallest statements, each with one truth value"],["\\(\\lnot p\\)","negation: flips the truth value — true becomes false and back"],["\\(p \\land q\\)","conjunction (AND): true only when BOTH parts are true"],["\\(p \\lor q\\)","disjunction (OR): true when at least one part is true"],["tautology","a formula true for every assignment of its variables — always a safe move in a proof"]],"examples":[{"q":"Which of these are propositions: (a) “7 is prime”, (b) “x + 1 = 2”, (c) “Close the door”, (d) “8 is prime”?","a":"(a) yes, TRUE. (d) yes, FALSE — a false sentence is still a proposition. (b) no: \\(x\\) is a free variable, truth depends on it (fix \\(x = 1\\) and it becomes one). (c) no: commands have no truth value."},{"q":"Evaluate \\( p \\land \\lnot q \\) when \\(p\\) = “7 is prime” (true) and \\(q\\) = “8 is prime” (false).","a":"\\( \\lnot q \\) = false flipped = TRUE. Then \\( p \\land \\lnot q \\) = TRUE AND TRUE = TRUE. Step order matters: negation first, conjunction second."},{"q":"Is “this sentence is false” a proposition?","a":"No — the classic liar paradox. If it is true then it says it is false; if false then it claims truly. The truth value cannot settle, so the sentence fails the definition. Logic's fix is to ban self-referencing sentences of this shape."},{"q":"Rewrite “the file is not unreadable” as a simpler proposition.","a":"Let \\(p\\) = “the file is readable”. The sentence is \\( \\lnot(\\lnot p) \\), which equals \\(p\\) by double negation: simply “the file is readable”."}],"mistakes":[{"w":"Calling questions or commands propositions.","r":"“What time is it?” and “Save the file” cannot be true or false. Only declarative sentences with a settled truth value qualify."},{"w":"Treating open sentences like “x > 3” as propositions.","r":"Their truth depends on the free variable \\(x\\). They are predicates — turn them into propositions by fixing \\(x\\) or by adding a quantifier (for all x, for some x), covered in the predicates lesson."},{"w":"Assuming “false statement” means “not a proposition”.","r":"Propositions are allowed to be false — “8 is prime” is a perfectly good proposition with value FALSE. “Not a proposition” means no truth value exists at all."}],"edge":["Self-reference can break truth assignments (the liar paradox); formal logic sidesteps this by ruling such sentences out of the language.","Propositions stay true or false once fixed — they do not change over time. “It is raining” is a proposition only after a specific time and place is pinned down."],"related":["t08/logical-operators","t08/truth-tables","t08/logical-equivalence","t06/entropy-and-shannon-entropy"],"checklist":["I can decide whether a sentence is a proposition and justify the decision.","I can identify atomic propositions and rebuild a sentence with \\( \\lnot \\), \\( \\land \\), \\( \\lor \\).","I can evaluate a compound proposition step by step, negations first.","I can explain tautology and contradiction in one plain sentence each.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"How many of the 4 possible (p, q) assignments make \\( p \\land q \\) true?","a":1,"tol":0.01,"s":"AND needs both true: only (T, T) works — exactly 1 of 4 rows."},{"t":"mcq","q":"Which of these IS a proposition?","o":["2 + 2 = 5","What time is it?","Please sit down","x + 1 = 2"],"c":0,"s":"It is declarative with a definite value (false — but still a proposition). The others are a question, a command and an open sentence."},{"t":"mcq","q":"The formula \\( p \\lor \\lnot p \\) is:","o":["A tautology — true for every p","A contradiction — false for every p","True only when p is true","Neither true nor false"],"c":0,"s":"Either p is true or its negation is — one of the two always holds. That is the law of excluded middle."},{"t":"num","q":"With p = true and q = false, what is the truth value of \\( p \\land \\lnot q \\)? (1 = true, 0 = false)","a":1,"tol":0.01,"s":"\\( \\lnot q \\) = true, and true AND true = true, so the value is 1."}],"viz":"mv-t08-propositions","viz_params":{},"prev":{"title":"Introduction to Discrete Mathematics","file":"introduction-to-discrete-mathematics.html"},"next":{"title":"Logical Operators","file":"logical-operators.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

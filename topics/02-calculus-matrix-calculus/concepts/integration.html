@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t02/integration","topicId":"t02","topicShort":"Calculus","topicTitle":"Calculus and Matrix Calculus","title":"Integration","summary":"Adding up infinitely many infinitely small pieces — the mathematics of totals, areas, and accumulated change.","n":15,"total":25,"minutes":24,"definition":"Integration sums the output of a function over an interval, weighted by infinitesimal slice width: \\(\\int_a^b f(x)\\,dx\\) — the area between the curve and the axis (below-axis counts negative). It is differentiation's inverse: given a rate, integration recovers the accumulated total.","analogy":"Filling a pool: the inflow rate varies hour by hour (the function); the integral is the total water added. Each instant's rate × a tiny time slice = a sliver of water; all slivers together = the pool's contents.","why":"Totals from rates are everywhere: total loss over a dataset (averages are integrals), probabilities from density curves (\\(P(a < X < b) = \\int\\) the density), expected values, and model training signals. The expected value formula — the backbone of statistics — is an integral.","when":"Used to compute probabilities from PDFs, expected values and variances, areas and volumes, work/energy in physics, and in Bayesian ML (evidence integrals, expectations under posterior distributions).","applications":["Probability: \\(P(a \\le X \\le b) = \\int_a^b p(x)\\,dx\\) from any density function","Expected value: \\(E[g(X)] = \\int g(x)p(x)\\,dx\\) — the master formula of statistics","AUC of ROC curves: the standard classifier-quality metric is an integral","Continuous learning signals: rewards, energies, attention weights summed continuously"],"how":["Slice the interval \\( [a, b] \\) into \\(n\\) thin strips of width \\(\\Delta x\\).","On each strip, the function's height \\(f(x_i)\\) times width gives a rectangle area — the Riemann sum \\(\\sum f(x_i)\\Delta x\\).","Let \\(n \\to \\infty\\): rectangles become infinitely thin, the staircase becomes the exact area.","Sign convention: area below the axis counts negative — integrals measure SIGNED area.","In practice, use antiderivatives (Fundamental Theorem) instead of limits — differentiation in reverse."],"math":[{"f":"$$\\int_a^b f(x)\\,dx = \\lim_{n \\to \\infty} \\sum_{i=1}^{n} f(x_i)\\,\\Delta x$$","e":"The Riemann sum definition. For \\(f(x) = x\\) on \\( [0, 2]\\): triangles/rectangles give exactly \\(\\frac{1}{2}\\cdot 2 \\cdot 2 = 2\\). The integral notation literally means “sum (∫-ish S) of \\(f(x)\\) pieces of width \\(dx\\)”."},{"f":"$$\\int_a^b f(x)\\,dx = F(b) - F(a), \\quad \\text{where } F' = f$$","e":"The practical route (Fundamental Theorem): find ANY antiderivative \\(F\\) whose derivative is \\(f\\), then subtract endpoint values. For \\(f(x) = x\\): \\(F = \\tfrac{x^2}{2}\\) ⇒ \\(\\int_0^2 x\\,dx = 2 - 0 = 2\\) ✓ matching the geometry."}],"params":[["\\(\\int_a^b\\)","definite integral bounds: accumulate from \\(a\\) to \\(b\\)"],["\\(dx\\)","the infinitesimal slice width along \\(x\\)"],["\\(F\\)","antiderivative of \\(f\\): any function with \\(F' = f\\)"],["signed area","below-axis area counts negative; total can be zero with cancelling lobes"],["\\(\\Delta x\\)","finite slice width in Riemann sums — shrinks toward \\(dx\\)"]],"examples":[{"q":"Compute \\(\\int_0^3 2x\\,dx\\) geometrically and by antiderivative.","a":"Geometry: triangle of base 3, height 6 ⇒ area \\(9\\). Antiderivative: \\(F = x^2\\) ⇒ \\(9 - 0 = 9\\) ✓. Both routes agree — the Fundamental Theorem in action."},{"q":"A car's speed is \\(v(t) = 10 + 2t\\) m/s for 5 seconds. How far does it travel?","a":"Distance = \\(\\int_0^5 (10 + 2t)\\,dt = \\left[10t + t^2\\right]_0^5 = 50 + 25 = 75\\) m. The rate accumulated into a total — integration's core job."},{"q":"For a uniform density on \\( [0, 4]\\) (\\(p(x) = 0.25\\)), what is \\(P(1 \\le X \\le 3)\\)?","a":"\\(\\int_1^3 0.25\\,dx = 0.25 \\times 2 = 0.5\\). Probability = area under the density — integration is how continuous probabilities are computed at all."},{"q":"What does \\(\\int_{-1}^{1} x\\,dx = 0\\) mean, given the curve is clearly nonzero?","a":"Signed area: the left lobe (\\(x<0\\)) lies below the axis (negative area \\( -0.5\\)), the right lobe above (\\(+0.5\\)) — they cancel. Zero integral can mean “nothing” or “symmetric cancellation”; check the geometry."}],"mistakes":[{"w":"Treating integrals as always-positive areas.","r":"Integrals are SIGNED: below-axis regions subtract. Absolute (geometric) area needs \\(\\int |f|\\) — splitting at the crossings."},{"w":"Forgetting the integration bounds when using an antiderivative.","r":"\\(F\\) alone is a family of functions; the definite integral is the DIFFERENCE \\(F(b) - F(a)\\). Writing just \\(\\tfrac{x^2}{2}\\) answers a different question."}],"edge":["Some integrals have no elementary antiderivative (\\(e^{-x^2}\\) — the Gaussian!) — numerical integration or special functions handle them; the normal distribution's probabilities all come from tables/numerics.","Improper integrals over infinite ranges can diverge — checking convergence matters for probability densities (total area must equal 1)."],"related":["t02/definite-and-indefinite-integrals","t02/fundamental-theorem-of-calculus","t03/pmf-pdf-and-cdf","t05/mean-median-and-mode"],"checklist":["I can explain integrals as limits of Riemann sums.","I can compute simple definite integrals via antiderivatives.","I can connect integrals to probability areas.","I can interpret signed area correctly.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Compute \\\\(\\int_0^4 3x\\,dx\\\\).","a":24,"tol":0.01,"s":"\\\\(F = \\tfrac{3x^2}{2}\\) ⇒ \\\\(\\tfrac{3\\cdot16}{2} - 0 = 24\\\\). Geometry check: triangle base 4, height 12 ⇒ 24 ✓."},{"t":"mcq","q":"The integral of a probability density over \\\\( [a,b] \\\\) gives:","o":["The probability of falling in \\([a,b]\\)","The density at \\(a\\)","The mean","The variance"],"c":0,"s":"Densities integrate to probabilities — the continuous analog of summing bar heights."},{"t":"mcq","q":"\\\\(\\int_{-2}^{2} x^3\\,dx = \\) ?","o":["0 — odd symmetry cancels","8","4","16"],"c":0,"s":"\\\\(x^3\\\\) is odd; left lobe below axis cancels right lobe above: \\\\(\\left[\\tfrac{x^4}{4}\\right]_{-2}^{2} = 4 - 4 = 0\\\\)."},{"t":"mcq","q":"Integration relates to differentiation as:","o":["Inverse operations (Fundamental Theorem)","Identical operations","Unrelated","Both give slopes"],"c":0,"s":"\\\\(F' = f\\\\): integrating a rate returns the accumulated total; differentiating a total returns the rate."}],"viz":"mv-integral-area","viz_params":{},"prev":{"title":"Hessian Matrices","file":"hessian-matrices.html"},"next":{"title":"Definite and Indefinite Integrals","file":"definite-and-indefinite-integrals.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/functions.js?v=2"></script>
+<script src="../visualizations/derivatives.js?v=2"></script>
+<script src="../visualizations/multivar.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

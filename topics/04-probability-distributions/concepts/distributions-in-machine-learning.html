@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributions in Machine Learning — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/distributions-in-machine-learning","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Distributions in Machine Learning","summary":"The payoff: classifiers output categorical distributions, regression assumes Gaussian noise, generative models learn whole densities — ML is applied probability.","n":25,"total":25,"minutes":24,"definition":"Modern ML is distribution engineering. <strong>Classification<\/strong>: the network emits logits \\( z \\), and the <strong>softmax<\/strong> \\( P(y = i) = \\frac{e^{z_i}}{\\sum_j e^{z_j}} \\) turns them into a categorical/multinomial distribution; <strong>cross-entropy<\/strong> loss is the negative log-likelihood of the true class under that model. <strong>Regression<\/strong>: minimizing MSE is exactly maximum likelihood under Gaussian noise. <strong>Generative models<\/strong> learn whole distributions: VAEs place Gaussian structure on latents, diffusion models learn to reverse gradual Gaussian noising. <strong>Naive Bayes<\/strong> multiplies per-feature likelihoods into posteriors.","analogy":"A neural classifier is a nervous probability machine: inside, raw scores (logits) hum; softmax converts them into a legal probability distribution over classes; training nudges the scores so the true class gets mass 1 — which is literally maximizing likelihood. Everything the network “believes” is a distribution, and every loss it minimizes is a probability claim in disguise.","why":"This is where the whole topic pays out. Understanding softmax as a multinomial parameter, cross-entropy as Bernoulli/multinomial MLE, MSE as Gaussian MLE, and temperature as reshaping a categorical's concentration means losses, activations, and sampling tricks stop being folklore and become consequences of the mathematics you now own.","when":"Designing or debugging models: choosing losses, interpreting predicted probabilities, calibrating confidence, sampling from language models, and building uncertainty estimates.","applications":["Softmax classification and calibrated confidence in vision and NLP","Language-model sampling with temperature over categorical outputs","Diffusion and VAE generative models built on Gaussian structure","Naive Bayes spam filters and Naive-Bayes-style baselines"],"how":["Recognize the distributional assumption hiding in each loss: MSE ↔ Gaussian noise; cross-entropy ↔ categorical/Bernoulli data.","Read softmax as parameterizing a multinomial: bigger logit gaps → more concentrated probabilities.","Control sampling with temperature \\( T \\): divide logits by \\( T \\) — \\( T > 1 \\) flattens (more randomness), \\( T \\to 0 \\) sharpens toward argmax.","Score a model by negative log-likelihood on held-out data: \\( -\\ln p(\\text{true class}) \\) — 0 is perfect, larger is worse.","See the through-line: fitting (last lesson) = MLE = training; every topic-04 family is a candidate output layer or noise model."],"math":[{"f":"$$P(y = i) = \\frac{e^{z_i}}{\\sum_j e^{z_j}} \\;\\; \\text{(softmax)}$$","e":"Exponentiation makes scores positive and monotone; division normalizes them into a probability vector. For logits \\( (2, 1, 0.5) \\): probabilities \\( \\approx (0.63, 0.23, 0.14) \\) — the 2-unit gap dominates."},{"f":"$$\\text{loss} = -\\ln P(\\text{true class})$$","e":"Cross-entropy, unveiled: if the model gives the true class probability \\( 0.9 \\), the loss is \\( -\\ln 0.9 \\approx 0.105 \\); if it gives \\( 0.1 \\), the loss balloons to \\( \\approx 2.303 \\). Minimizing it IS maximum likelihood training."},{"f":"$$\\text{MSE} = \\frac{1}{n} \\sum (y_i - \\hat{y}_i)^2 \\; \\Leftrightarrow \\; \\text{Gaussian-noise MLE}$$","e":"Assuming \\( y_i = \\hat{y} + \\epsilon \\) with \\( \\epsilon \\sim N(0, \\sigma^2) \\), maximizing the likelihood is equivalent to minimizing squared error: the square in MSE is the Gaussian exponent in costume."}],"params":[["\\( z_i \\)","logits: unnormalized scores; gaps between them set confidence"],["\\( T \\)","temperature: > 1 flattens the categorical, < 1 sharpens it"],["\\( -\\ln p \\)","the loss: 0 when the model is sure and right; explodes as p → 0"],["\\( \\sigma \\) (noise)","the Gaussian noise scale assumed behind MSE"],["\\( \\theta \\)","model weights: the parameters being maximum-likelihood-estimated"]],"examples":[{"q":"Logits (2, 1, 0.5): softmax probabilities?","a":"\\( e^2 / (e^2 + e^1 + e^{0.5}) \\approx 0.63 \\), then \\( \\approx 0.23 \\) and \\( \\approx 0.14 \\) — a legal distribution summing to 1."},{"q":"Logits (2, 0): probability of the top class?","a":"\\( e^2/(e^2 + 1) \\approx 0.881 \\) — a two-logit gap of 2 buys 88% confidence."},{"q":"Model assigns 0.9 to the true class: cross-entropy loss?","a":"\\( -\\ln 0.9 \\approx 0.105 \\) — low loss. At 0.1 it would be \\( \\approx 2.303 \\): the asymmetry punishes confident errors."},{"q":"What does temperature \\( T = 2 \\) do to sampling?","a":"Halves the logit gaps before softmax: flatter distribution, more diverse (and riskier) samples — the creativity dial of language models."}],"mistakes":[{"w":"Reading softmax outputs as calibrated probabilities.","r":"They are likelihood-derived confidences that can be overconfident on unseen data — calibration (temperature scaling) is a separate step."},{"w":"Using MSE for binary targets.","r":"Binary data is Bernoulli, not Gaussian: use cross-entropy. MSE is the MLE choice only for (approximately) Gaussian residuals."},{"w":"Forgetting that the product-of-likelihoods view needs independence.","r":"Naive Bayes is “naive” precisely because it assumes feature independence — powerful baseline, wrong when features correlate."}],"edge":["Temperature scaling trained on held-out data (calibration) often fixes overconfident softmax classifiers without touching accuracy.","Diffusion models flip the usual direction: they define a FIXED noising process (Gaussian steps) and learn the reverse conditional — distribution thinking in both directions."],"related":["t04/bernoulli-distribution","t04/multinomial-distribution","t03/probability-in-ai-and-ml","t04/maximum-likelihood-estimation"],"checklist":["I can explain softmax as a categorical distribution parameterization.","I can compute a cross-entropy loss from a predicted probability.","I can connect MSE to Gaussian maximum likelihood.","I can describe temperature's effect on sampling.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Model gives the true class probability 0.9: cross-entropy \\( -\\ln(0.9) \\approx \\) ? (round to 3 decimals)","a":0.105,"tol":0.02,"s":"\\( -\\ln 0.9 \\approx 0.1054 \\) — a small, healthy loss."},{"t":"num","q":"Logits (2, 0): probability of the top class = \\( e^2/(e^2+1) \\approx \\) ? (round to 3 decimals)","a":0.881,"tol":0.02,"s":"\\( 7.389/8.389 \\approx 0.8808 \\)."},{"t":"mcq","q":"Minimizing MSE is maximum likelihood under which noise assumption?","o":["Uniform noise","Gaussian noise","Bernoulli data","No noise"],"c":1,"s":"The squared error is the Gaussian exponent: MSE is Gaussian MLE in disguise."},{"t":"mcq","q":"Raising the sampling temperature above 1:","o":["Sharpens toward argmax","Flattens the distribution for more diverse samples","Fixes overconfidence","Removes the softmax"],"c":1,"s":"Dividing logits by T > 1 shrinks the gaps: flatter probabilities, more variety."}],"viz":"mv-ml-dist-apps","viz_params":{},"prev":{"title":"Maximum Likelihood Estimation","file":"maximum-likelihood-estimation.html"},"next":null}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

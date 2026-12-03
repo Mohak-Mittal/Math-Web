@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribution Parameters — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/distribution-parameters","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Distribution Parameters","summary":"The dials behind every family: location slides, scale stretches, shape bends — learn to read what each knob controls.","n":22,"total":25,"minutes":18,"definition":"A distribution's <strong>parameters<\/strong> are the knobs that turn one member of a family into another. Three jobs recur: <strong>location<\/strong> (slides the graph sideways: normal \\( \\mu \\), uniform \\( a \\)), <strong>scale<\/strong> (stretches it: normal \\( \\sigma \\), uniform \\( b - a \\), gamma \\( \\theta \\)), and <strong>shape<\/strong> (bends it: gamma \\( k \\), beta \\( \\alpha, \\beta \\), Weibull \\( k \\), t's \\( \\nu \\)). Some dials do double duty: Poisson's \\( \\lambda \\) is location, scale, AND shape at once. Nearly every location-scale family fits the template \\( f(x) = \\frac{1}{\\sigma} g\\left(\\frac{x - \\mu}{\\sigma}\\right) \\) around a standardized shape \\( g \\).","analogy":"A projector: location moves the slide on the wall, zoom stretches it, and the lens' curvature bends it. \\( \\mu \\) slides, \\( \\sigma \\) zooms, \\( k \\) bends. A family is called parametric precisely because a handful of numbers pins down an infinite curve — and reading a formula like Gamma(\\( k, \\theta \\)) as “k bends, θ stretches, mean kθ” makes the whole zoo of distributions navigable.","why":"Every estimator is a parameter-guesser; every optimizer tunes parameters; hyperparameters are parameters of the training process itself. Interpreting a fitted model means translating \\( \\hat{\\sigma} = 3 \\) or \\( \\hat{k} = 0.8 \\) back into physical statements (“typical spread”, “infant-mortality regime”). Parameter literacy turns distributions from formulas into controls you can actually turn.","when":"Choosing families, interpreting fitted models, designing priors, running sensitivity analyses, and setting (or log-parameterizing) optimization boundaries.","applications":["Interpreting fitted models: what does \\( \\hat{\\sigma} = 3 \\) mean physically?","Hyperparameter intuition: learning rates and regularizers as scale dials","Bayesian prior design: choosing location vs concentration knobs","Sensitivity analysis: which parameter moves the output most?"],"how":["Name the family and count its parameters — one (Poisson), two (normal), three (Weibull with an offset).","Classify each: does it shift (location), stretch (scale), or bend (shape)?","Write the moments in terms of the parameters — they reveal the roles (Gamma: \\( k\\theta \\), \\( k\\theta^2 \\); Normal: \\( \\mu \\), \\( \\sigma^2 \\)).","Push each dial to its extremes mentally: \\( \\sigma \\to 0 \\) collapses the normal to a spike; \\( k \\to \\infty \\) rounds the gamma into a bell.","Check identifiability and boundaries: some parameters are bounded (\\( p \\in [0,1] \\), \\( k > 0 \\)) — optimizers handle this via log-parameterization."],"math":[{"f":"$$f(x) = \\frac{1}{\\sigma} g\\left(\\frac{x - \\mu}{\\sigma}\\right)$$","e":"The location-scale template: take one standardized shape \\( g \\) (e.g. the standard normal), then \\( \\mu \\) slides and \\( \\sigma \\) stretches it. The \\( 1/\\sigma \\) prefactor conserves the total area — width and height always trade off."},{"f":"$$\\mathbb{E}[aX + b] = a \\, \\mathbb{E}[X] + b$$","e":"Why the template works: a linear transformation \\( aX + b \\) IS a scale-plus-shift, and expectation follows it line for line. Every location-scale family is a linear re-rulered copy of its standard form."},{"f":"$$\\text{Var}(aX + b) = a^2 \\, \\text{Var}(X)$$","e":"Shifts NEVER change spread (\\( b \\) drops out); scale enters squared. Doubling \\( \\sigma \\) from 2 to 4 quadruples variance (4 → 16) while the SD doubles — location and scale obey different arithmetic."}],"params":[["\\( \\mu \\) (normal)","location — a pure horizontal slide"],["\\( \\sigma \\) (normal)","scale — width; variance is its square"],["\\( \\lambda \\) (Poisson/exponential)","multi-role: Poisson's mean AND variance; exponential's inverse mean"],["\\( k, \\nu \\) (gamma/Weibull/t)","shape — bends the curve and tames or fattens the tail"],["\\( \\alpha, \\beta \\) (beta)","two shape dials whose sum \\( \\alpha + \\beta \\) is the concentration"]],"examples":[{"q":"Normal(5, 2²): what does each parameter do?","a":"\\( \\mu = 5 \\) centers the bell at 5; \\( \\sigma = 2 \\) sets the width. Variance is \\( 4 \\) — location and scale in one glance."},{"q":"σ doubles from 2 to 4: what happens to variance?","a":"\\( 4 \\to 16 \\): variance scales with the SQUARE of the scale dial."},{"q":"Gamma(k = 3, θ = 2) vs Gamma(k = 3, θ = 4): what changed?","a":"Same shape (\\( k \\) unchanged), doubled scale: the mean moves \\( 6 \\to 12 \\) and the curve stretches horizontally, keeping its bend."},{"q":"Poisson with \\( \\lambda = 10 \\): what does the one dial control?","a":"Everything: mean 10, variance 10, \\( \\sigma \\approx 3.16 \\) — a one-parameter family where center and spread rise together."}],"mistakes":[{"w":"Calling every parameter an “average”.","r":"Only location parameters are averages. \\( \\sigma \\) is a width, \\( k \\) a bend, \\( \\lambda \\) a rate — mixing these up garbles interpretation."},{"w":"Ignoring units.","r":"\\( \\sigma \\) carries the data's units (cm, seconds); a rate \\( \\lambda \\) carries inverse units (per hour). Unit-blind parameter talk leads to nonsense comparisons."},{"w":"Treating \\( n \\) (binomial trials) as a shape parameter to estimate.","r":"\\( n \\) is a structural constant — the number of trials, usually known from the design. Fitting it from the curve is a category error."}],"edge":["Nonparametric families (kernel densities) escape the dial metaphor entirely: infinitely many parameters, one per data point.","Bounded parameters (\\( p \\in [0,1] \\), \\( k > 0 \\)) trip naive optimizers — the standard fix is fitting a transformed version (log \\( \\sigma \\), logit \\( p \\)) on an unbounded scale."],"related":["t04/normal-and-standard-normal-distribution","t04/gamma-distribution","t04/distribution-fitting","t04/maximum-likelihood-estimation"],"checklist":["I can classify a parameter as location, scale, or shape.","I can predict what moments do when a dial is turned.","I can state the linear-transformation rules for mean and variance.","I can explain why bounded parameters are log-parameterized.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Normal σ moves from 2 to 4. Old variance 4 — new variance = ?","a":16,"tol":0.01,"s":"Variance scales with \\( \\sigma^2 \\): \\( 4^2 = 16 \\)."},{"t":"num","q":"Gamma(k = 3, θ = 4): \\( \\mathbb{E}[X] = \\) ?","a":12,"tol":0.01,"s":"\\( k\\theta = 12 \\)."},{"t":"mcq","q":"In a location-scale family, adding b to every X:","o":["Changes the spread","Only shifts the center","Changes the shape","Multiplies the variance"],"c":1,"s":"\\( \\text{Var}(X + b) = \\text{Var}(X) \\): shifts never touch spread."},{"t":"mcq","q":"Poisson's λ controls:","o":["Only the mean","Only the variance","Both mean and variance","Neither"],"c":2,"s":"The rare one-dial family: \\( \\mathbb{E} = \\text{Var} = \\lambda \\)."}],"viz":"mv-param-effects","viz_params":{},"prev":{"title":"Multivariate Normal Distribution","file":"multivariate-normal-distribution.html"},"next":{"title":"Distribution Fitting","file":"distribution-fitting.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

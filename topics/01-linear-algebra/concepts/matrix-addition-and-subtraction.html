@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Addition and Subtraction — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t01/matrix-addition-and-subtraction","topicId":"t01","topicShort":"Linear Algebra","topicTitle":"Linear Algebra","title":"Matrix Addition and Subtraction","summary":"Combine matrices of identical shape entry-by-entry — pooling data or stacking effects.","n":13,"total":31,"minutes":14,"definition":"Two matrices of <strong>exactly the same shape<\/strong> add or subtract entry-by-entry: \\(C = A + B\\) means \\(c_{ij} = a_{ij} + b_{ij}\\). There is no interaction between different positions. Matrices of different shapes simply cannot be added.","analogy":"Merging two branch offices’ spreadsheets: January sales + January sales, February + February — you only ever combine matching cells. A 3-row report and a 4-row report can’t be merged without reshaping.","why":"Aggregation and correction live here: adding matrices of observations (daily data → weekly data), adding parameter updates in optimization (\\(W + \\Delta W\\)), or adding residual corrections in iterative numerical methods. It’s the simplest matrix operation and the one code crashes on most often when shapes disagree.","when":"Used in ensembling (average several models’ weight matrices), mini-batch accumulation (sum gradients over samples), image processing (overlay two images with weights), and every matrix calculus identity (gradients add like matrices).","applications":["Averaging model weights across checkpoints or ensemble members","Accumulating gradient matrices during training","Image blending: weighted sums of pixel matrices","Residual connections in neural networks: \\(\\vec{y} = F(\\vec{x}) + \\vec{x}\\)"],"how":["Verify shapes match exactly: same \\(m\\), same \\(n\\). If not, stop — the operation is undefined (no broadcasting in math).","Add (or subtract) each pair \\(a_{ij}\\) and \\(b_{ij}\\) in place.","Know the laws: commutative \\(A+B=B+A\\), associative \\(A+(B+C)=(A+B)+C\\), zero matrix as neutral element, and \\(A + (-A) = 0\\).","Scalar entries distribute: \\(c(A+B) = cA + cB\\) — scaling a sum equals sum of scalings.","Remember subtraction is adding the negated matrix: flip the sign of every entry of \\(B\\), then add."],"math":[{"f":"$$C = A \\pm B \\quad\\Leftrightarrow\\quad c_{ij} = a_{ij} \\pm b_{ij} \\;\\; \\text{(same shape required)}$$","e":"The definition: every output entry is the sum/difference of the entries in the same position. Position \\(i,j\\) never talks to \\(i+1,j\\) — operations are purely local, which is why they’re so fast in parallel hardware."},{"f":"$$A + B = B + A, \\qquad A + 0 = A, \\qquad A + (-A) = 0$$","e":"The algebraic rules: order doesn’t matter, the zero matrix (all zeros, same shape) is the neutral element, and every matrix has an additive inverse \\( -A \\) (all entries sign-flipped). Subtraction is just addition in disguise."}],"params":[["\\(A, B\\)","the two matrices; must have identical shape \\(m \\times n\\)"],["\\(c_{ij}\\)","output entry at position \\((i,j)\\), computed in place from \\(a_{ij}\\) and \\(b_{ij}\\)"],["\\(0\\)","the zero matrix: all entries 0, same shape as \\(A\\); the “do nothing” element"],["\\(-A\\)","the negated matrix (every entry sign-flipped); \\(A + (-A) = 0\\)"]],"examples":[{"q":"Compute \\(\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix} + \\begin{bmatrix}5&0\\\\-1&2\\end{bmatrix}\\).","a":"Entry-wise: (1+5, 2+0; 3−1, 4+2) = \\(\\begin{bmatrix}6&2\\\\2&6\\end{bmatrix}\\)."},{"q":"Two warehouses ship matrices of units: Monday \\(M = \\begin{bmatrix}10&4\\\\7&2\\end{bmatrix}\\), Tuesday \\(T = \\begin{bmatrix}6&5\\\\1&9\\end{bmatrix}\\). Total shipments over both days?","a":"\\(M + T = \\begin{bmatrix}16&9\\\\8&11\\end{bmatrix}\\) — row = product type, column = destination. Matrix addition is exactly multi-item bookkeeping."},{"q":"Can \\(A = \\begin{bmatrix}1&2\\\\3&4\\\\5&6\\end{bmatrix}\\) (3×2) and \\(B = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}\\) (2×2) be added?","a":"No — shapes 3×2 and 2×2 differ. The operation is undefined; reshaping (e.g. transposing \\(A\\)) would be needed first. In code this raises a shape error."}],"mistakes":[{"w":"Adding matrices of different shapes by “fitting” them together.","r":"Matrix addition has no padding or broadcasting in mathematics — equal shapes or nothing. (NumPy’s broadcasting is a code convenience, not a matrix-algebra rule.)"},{"w":"Adding matrices by multiplying corresponding entries.","r":"\\(c_{ij} = a_{ij} + b_{ij}\\) — plus sign means plus. Entry-wise multiplication is a different operation (Hadamard product, symbol \\(\\odot\\)) used elsewhere."}],"edge":["Accumulating many matrices by repeated addition accumulates floating-point error — numerical libraries sum in smarter orders.","Sparsity: adding two mostly-zero matrices is cheap in sparse formats, one reason sparse representations matter for graphs and text data."],"related":["t01/matrices-and-matrix-representation","t01/matrix-multiplication","t01/identity-and-zero-matrices","t07/gradient-descent"],"checklist":["I can add and subtract matrices of any equal shape.","I can explain why shapes must match and what happens if they don’t.","I know the commutative/associative laws and the role of the zero matrix.","I can give one ML example where matrices are added.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"mcq","q":"\\\\(A + B\\\\) is defined only when:","o":["\\(A\\) and \\(B\\) have exactly the same shape","Both are square","Both are diagonal","The columns of \\(A\\) equal the rows of \\(B\\)"],"c":0,"s":"Addition is entry-wise, so every entry needs a partner — identical shapes required. (The “columns = rows” rule belongs to multiplication.)"},{"t":"num","q":"For \\\\(A = \\begin{bmatrix}2&7\\\\0&-3\\end{bmatrix}\\\\), what is the entry \\\\(c_{12}\\\\) of \\\\(C = A + A\\\\)?","a":14,"tol":0.01,"s":"\\\\(c_{12} = a_{12} + a_{12} = 7 + 7 = 14\\\\) — doubling the matrix doubles every entry."},{"t":"mcq","q":"What is \\\\(A + (-A)\\\\) for any matrix \\\\(A\\\\)?","o":["The zero matrix (same shape)","The identity matrix","\\(2A\\)","Undefined"],"c":0,"s":"Every entry cancels with its negation — result is all zeros, shaped like \\\\(A\\\\)."},{"t":"mcq","q":"Which property does matrix addition share with ordinary number addition?","o":["Commutativity and associativity","Commutativity only","Neither","Associativity only"],"c":0,"s":"\\\\(A+B=B+A\\\\) and \\\\(A+(B+C)=(A+B)+C\\\\) both hold — entry-wise addition inherits all the friendly laws."}],"viz":"mv-matrix-playground","viz_params":{},"prev":{"title":"Matrices and Matrix Representation","file":"matrices-and-matrix-representation.html"},"next":{"title":"Matrix Multiplication","file":"matrix-multiplication.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/vectors.js?v=2"></script>
+<script src="../visualizations/matrices.js?v=2"></script>
+<script src="../visualizations/transformations.js?v=2"></script>
+<script src="../visualizations/pca.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

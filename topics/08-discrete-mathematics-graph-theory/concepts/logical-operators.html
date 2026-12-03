@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logical Operators — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/logical-operators","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Logical Operators","summary":"Five connectives do all the work: NOT flips, AND demands both, OR accepts one, XOR wants exactly one, and IF promises. Each has a precise truth rule.","n":3,"total":33,"minutes":18,"definition":"Connectives turn atoms into compound propositions with exact truth rules. \\( \\lnot p \\) flips the value. \\( p \\land q \\) is true only when both \\(p\\) and \\(q\\) are true. \\( p \\lor q \\) (inclusive OR) is true when at least one is true — possibly both. Exclusive or, written \\( \\text{XOR} \\), is true when EXACTLY one is true. Only \\( p \\rightarrow q \\) (the conditional, next lessons) has a surprise rule: false only when a true \\(p\\) leads to a false \\(q\\).","analogy":"Electrical switches. AND is two switches in series — both must close for the bulb to light. Inclusive OR is parallel — either wire lights the bulb, and both is fine too. XOR is the hallway two-switch light: it turns on only when the two switches DISAGREE.","why":"These five rules are implemented as logic gates in every processor: a billion AND gates per chip. They also decide whether your code's condition does what you meant: `if (admin && active)` grants access only to active admins, while `||` would open the gate for anyone active. Precision here prevents real bugs.","when":"Used every time conditions combine: search queries (“Python AND tutorial”), role checks in apps, filter chains, circuit design, and inside every proof that stitches facts together.","applications":["Logic gates: every processor core is built from NOT / AND / OR circuits","Boolean search and database filters (AND narrows, OR widens)","Permission systems: access granted when several role checks AND together","Parity and error detection: XOR chains tell whether bits got corrupted"],"how":["Evaluate parentheses first; inside them, apply \\( \\lnot \\) before \\( \\land \\), and \\( \\land \\) before \\( \\lor \\).","For AND, look for a false part: one false dooms the whole conjunction.","For OR, look for a true part: one true saves the whole disjunction.","For XOR, count the true parts: exactly one means true, zero or two mean false.","When unsure, write the four rows of the truth table and let the table decide."],"math":[{"f":"$$p \\land q \\text{ true} \\Longleftrightarrow p \\text{ true and } q \\text{ true}$$","e":"Conjunction is the strictest operator: it tolerates no false part. The symbol \\( \\land \\) is a stylized A for “AND”. One false input forces false — this is why chained security checks fail closed."},{"f":"$$\\text{XOR}(p, q) = (p \\lor q) \\land \\lnot(p \\land q)$$","e":"Exclusive or reads: “at least one is true, AND not both”. It is true on rows (T, F) and (F, T) only. XOR is addition in disguise over \\( \\{0, 1\\} \\) — the arithmetic behind parity bits."},{"f":"$$\\text{Boolean functions of two variables: } 2^{2^2} = 16$$","e":"A two-variable truth table has \\( 2^2 = 4 \\) rows, and each row's output can be chosen true or false independently: \\( 2^4 = 16 \\) possible operators in total. AND, OR, XOR and the rest are just five famous members of this family of 16."}],"params":[["\\(\\lnot p\\)","NOT: flips the truth value — the only one-place operator here"],["\\(p \\land q\\)","AND: true only in the row where both inputs are true"],["\\(p \\lor q\\)","OR (inclusive): false only when both inputs are false"],["\\(\\text{XOR}(p, q)\\)","exclusive or: true when exactly one input is true"],["precedence","order of binding: \\( \\lnot \\) first, then \\( \\land \\), then \\( \\lor \\) — use parentheses to be safe"]],"examples":[{"q":"Truth rows of \\( p \\land q \\): give all four.","a":"(T, T) → T; (T, F) → F; (F, T) → F; (F, F) → F. Exactly one true row — AND is the strict one."},{"q":"Truth rows of XOR?","a":"(T, T) → F (two truths: not exactly one); (T, F) → T; (F, T) → T; (F, F) → F (zero truths). XOR lights up on disagreement."},{"q":"A search engine query: “cats AND dogs” versus “cats OR dogs” — which returns more results?","a":"OR. AND requires BOTH terms in every result (strict, fewer hits); OR accepts pages with either one (loose, more hits). The inclusive-OR rule in action."},{"q":"Three bits \\( 1, 0, 1 \\) are XORed together. What is the result, and what does it tell you?","a":"\\( 1 \\oplus \\) — use words: XOR of 1 and 0 is 1, then XOR with 1 gives 0. Even number of 1s in the chain gives 0 — this is a parity check used to detect corrupted bits."}],"mistakes":[{"w":"Reading “or” in logic as exclusive (either, but not both).","r":"In mathematics \\( \\lor \\) is inclusive: true when both hold. Menu language (“soup or salad”) is the exclusive one. When exclusivity matters, say XOR explicitly."},{"w":"Forgetting that \\( \\lnot \\) binds tightest.","r":"\\( \\lnot p \\land q \\) means \\( (\\lnot p) \\land q \\), not \\( \\lnot(p \\land q) \\). The two disagree on rows where \\(q\\) is false — parentheses remove all doubt."},{"w":"Mixing up which operator is strict.","r":"AND is the strict one (one false kills it); OR is the loose one (one true saves it). A quick sentence: “AND = both, OR = either, XOR = exactly one, NOT = flip”."}],"edge":["NAND (NOT of AND) is universal: every circuit, however complex, can be built from NAND gates alone — which is why chip fabs love it.","Operator precedence saves parentheses but invites bugs; professional style keeps explicit parentheses even when the rules make them optional."],"related":["t08/truth-tables","t08/boolean-algebra","t08/logical-equivalence","t08/implication-and-biconditional"],"checklist":["I can state the truth rule of each of \\( \\lnot \\), \\( \\land \\), \\( \\lor \\), XOR in one sentence.","I can evaluate a compound formula respecting precedence: NOT, then AND, then OR.","I can explain the difference between inclusive OR and XOR with an example row.","I can say why AND is called strict and OR loose.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"With p = true and q = false, what is the value of \\( p \\lor q \\)? (1 = true, 0 = false)","a":1,"tol":0.01,"s":"OR needs at least one true — p is true, so the value is 1."},{"t":"mcq","q":"XOR of p and q is true exactly when:","o":["Exactly one of p, q is true","Both are true","Both are false","At least one is true"],"c":0,"s":"XOR wants disagreement: one true, one false. Both true or both false give false."},{"t":"mcq","q":"Which operator is true ONLY when both inputs are true?","o":["\\( \\land \\)","\\( \\lor \\)","XOR","\\( \\lnot \\)"],"c":0,"s":"Conjunction is the strict one: one true row out of four. OR has three true rows; XOR has two."},{"t":"num","q":"How many distinct Boolean functions of TWO variables exist in total?","a":16,"tol":0.01,"s":"\\( 2^{2^2} = 2^4 = 16 \\): four rows, each output chosen freely."}],"viz":"mv-t08-truth-table","viz_params":{},"prev":{"title":"Mathematical Logic and Propositions","file":"mathematical-logic-and-propositions.html"},"next":{"title":"Truth Tables","file":"truth-tables.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

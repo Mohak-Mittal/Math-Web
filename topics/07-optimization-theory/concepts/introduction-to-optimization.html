@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Optimization — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t07/introduction-to-optimization","topicId":"t07","topicShort":"Optimization","topicTitle":"Optimization Theory","title":"Introduction to Optimization","summary":"Optimization is the art of choosing the best input: find the \\(x\\) that makes a score \\(f(x)\\) as small (or as large) as possible. Every trained model is an optimizer in disguise.","n":1,"total":29,"minutes":20,"definition":"Optimization finds the input \\(x^{*}\\) that makes an objective \\(f(x)\\) as small as possible: \\( x^{*} = \\arg\\min_{x} f(x) \\). The input can be one number or a vector of millions of model weights. Training a machine-learning model is optimization in action: the loss is \\(f\\), the weights are \\(x\\), and learning means walking downhill on \\(f\\) until you reach the smallest value you can find.","analogy":"Picking a campsite in mountain terrain: the landscape is \\(f\\), your position is \\(x\\), and the perfect camp is the lowest point. A smooth round valley rewards simply walking downhill; a land of potholes, ridges and plateaus can trap you in a dip that is low nearby but far from the deepest valley.","why":"Every learning procedure reduces to optimization: least-squares regression minimizes squared error, neural networks minimize cross-entropy, planning maximizes reward. Knowing the shape of the problem (smooth or bumpy, one minimum or many) decides which algorithm succeeds and which stalls.","when":"Used wherever a best choice exists: fitting model parameters, tuning hyperparameters, route planning, budget allocation, control systems, and experiment design.","applications":["Training neural networks: millions of weights adjusted to minimize a loss","Portfolio selection: choose asset weights that minimize risk for a target return","Route planning: minimize travel time subject to road constraints","Hyperparameter search: find the settings with the best validation score"],"how":["State the decision: what exactly can you choose? Write it as a variable \\(x\\) (a number, or a vector of weights).","State the goal: write one scalar function \\(f(x)\\) that scores every choice — small means good for minimization.","Draw or imagine the landscape: plot \\(f\\) to see bowls, ridges, multiple valleys and plateaus.","Find candidate optima: look for flat points \\(\\nabla f(x) = 0\\), boundaries, and kinks — optima hide there.","Verify and pick: compare candidates, decide which is the global best, and record both the optimizer \\(x^{*}\\) and the optimal value \\(f(x^{*})\\)."],"math":[{"f":"$$x^{*} = \\arg\\min_{x \\in \\mathbb{R}^n} f(x)$$","e":"\\(\\arg\\min\\) returns the INPUT that achieves the best score, while \\(\\min\\) returns the best score itself. Two symmetric valleys give two minimizers but one minimum value — the distinction matters when you must report a solution, not just a number."},{"f":"$$\\min_{x} f(x) = -\\max_{x} \\left(-f(x)\\right)$$","e":"Minimizing and maximizing are the same problem viewed upside down: the \\(x\\) that minimizes \\(f\\) maximizes \\(-f\\). This is why algorithms are usually built to minimize, and maximization is converted by negating the objective."},{"f":"$$\\nabla f(x^{*}) = 0$$","e":"The flat-point condition: at a smooth interior optimum the gradient (vector of all partial slopes) must vanish — otherwise you could slide slightly downhill. Necessary but NOT sufficient: \\(f(x) = x^{3}\\) has \\(\\nabla f = 0\\) at \\(x = 0\\), which is neither a minimum nor a maximum."}],"params":[["\\(x\\)","the decision variable — whatever you are free to choose (a weight, a plan, a setting)"],["\\(f(x)\\)","the objective: one scalar number scoring how good or bad a choice is"],["\\(x^{*}\\)","the optimizer: the input achieving the best objective value"],["\\(\\min f\\)","the optimal VALUE (a number); \\(\\arg\\min\\) is the optimal POINT (an input)"],["\\(\\nabla f\\)","the gradient — direction of steepest increase; its negative points downhill"]],"examples":[{"q":"Minimize \\(f(x) = x^{2} - 6x + 13\\). What are \\(x^{*}\\) and \\(f(x^{*})\\)?","a":"Complete the square: \\(f(x) = (x-3)^{2} + 4\\). The flat point is \\(x^{*} = 3\\) and the minimum value is \\(f^{*} = 4\\). One bowl, one answer — a friendly problem."},{"q":"A stand sells badges at price \\(p\\): revenue \\(R(p) = -3p^{2} + 120p\\). Which price maximizes revenue?","a":"Maximize \\(R\\) ⇔ minimize \\(-R = 3p^{2} - 120p\\). Flat point: \\(R'(p) = -6p + 120 = 0\\) ⇒ \\(p = 20\\), revenue \\(R(20) = -1200 + 2400 = 1200\\). Price 20 earns 1200."},{"q":"Does \\(\\min f = -4\\) tell you the answer uniquely if \\(f(x) = x^{4} - 4x^{2}\\)?","a":"No. \\(f(\\sqrt{2}) = 4 - 8 = -4\\) and \\(f(-\\sqrt{2}) = -4\\): TWO optimizers, one optimal value. \\(\\arg\\min\\) is the set \\(\\{-\\sqrt{2}, +\\sqrt{2}\\}\\) — always say whether you mean the point or the value."},{"q":"Why can a greedy downhill walk fail on \\(f\\) with many valleys?","a":"Each step only sees the local slope. Walking downhill from the left ridge of a two-valley landscape stops in the first valley's floor — a local minimum — never learning that a deeper valley lies over the ridge. Landscape shape, not just slope, decides success."}],"mistakes":[{"w":"Confusing the minimizer with the minimum.","r":"\\(\\min f\\) is the best value; \\(\\arg\\min\\) is where it happens. A report like “the loss is 4” answers a different question than “the weights are 3” — check which one the task needs."},{"w":"Treating every flat point as an optimum.","r":"Flat points can be minima, maxima, or saddle points (uphill one way, downhill the other, like \\(x^{2} - y^{2}\\)). Flatness alone never certifies a minimum."},{"w":"Assuming one local minimum means global victory.","r":"A local minimum is best only within its neighborhood. On multi-valley landscapes different starting points land in different valleys — try several starts before trusting an answer."}],"edge":["Some problems have NO minimum: \\(f(x) = e^{x}\\) on all of \\(\\mathbb{R}\\) keeps shrinking but never reaches 0 — the infimum is approached, never attained.","Some have infinitely many minimizers: a flat function \\(f(x) = 0\\) makes every point an \\(\\arg\\min\\) — any answer is optimal, so pick the cheapest or the most regular one."],"related":["t07/objective-functions","t07/local-and-global-optima","t07/gradient-descent","t02/partial-derivatives"],"checklist":["I can state an optimization problem as objective + decision variables.","I can distinguish \\(\\min f\\) (value) from \\(\\arg\\min\\) (input).","I can convert between minimizing \\(f\\) and maximizing \\(-f\\).","I can explain why a flat gradient is necessary but not sufficient for a minimum.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Minimize \\(f(x) = x^{2} - 6x + 13\\). The optimal \\(x^{*}\\) is ?","a":3,"tol":0.01,"s":"\\(f(x) = (x-3)^{2} + 4\\), flat at \\(x = 3\\) — and the minimum value is 4."},{"t":"num","q":"Revenue \\(R(p) = -3p^{2} + 120p\\). The maximum revenue is ?","a":1200,"tol":0.05,"s":"\\(R'(p) = -6p + 120 = 0\\) ⇒ \\(p = 20\\); \\(R(20) = -1200 + 2400 = 1200\\)."},{"t":"mcq","q":"\\(\\arg\\min_{x} f(x)\\) returns:","o":["The smallest value of \\(f\\)","The input \\(x\\) where \\(f\\) is smallest","The slope of \\(f\\) at the minimum","The average of all flat points"],"c":1,"s":"\\(\\arg\\min\\) gives the POINT (argument), \\(\\min\\) gives the VALUE. They answer different questions."},{"t":"mcq","q":"At a smooth interior minimum of \\(f\\), which must hold?","o":["\\(\\nabla f = 0\\)","\\(\\nabla f\\) points uphill","\\(f\\) is constant everywhere","The gradient is largest"],"c":0,"s":"A nonzero gradient would let you step downhill and improve — impossible at a local minimum. But \\(\\nabla f = 0\\) can also be a maximum or saddle."}],"viz":"mv-opt-landscape-gallery","viz_params":{},"prev":null,"next":{"title":"Objective Functions","file":"objective-functions.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/landscapes.js?v=2"></script>
+<script src="../visualizations/descent.js?v=2"></script>
+<script src="../visualizations/constraints.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

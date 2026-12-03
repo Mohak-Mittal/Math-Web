@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simpson's Rule — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t09/simpsons-rule","topicId":"t09","topicShort":"Stochastic & Numerical","topicTitle":"Stochastic Processes and Numerical Methods","title":"Simpson's Rule","summary":"Throw a parabola through every three points and integrate the parabolas — fourth-order accuracy from the same samples.","n":38,"total":40,"minutes":20,"definition":"<strong>Simpson's rule<\/strong> upgrades trapezoid to parabolas: over each PAIR of panels, fit the unique quadratic through the three points \\( (x_i, f_i), (x_{i+1}, f_{i+1}), (x_{i+2}, f_{i+2}) \\) and integrate it exactly. Composited (\\( n \\) EVEN): \\( S = \\frac{h}{3}[f_0 + 4f_1 + 2f_2 + 4f_3 + \\cdots + 4f_{n-1} + f_n] \\) — the famous 1-4-2-4-…-4-1 weights. Exact on cubics (!), error \\( -\\frac{(b-a)h^4}{180} f^{(4)}(\\xi) \\): \\( \\text{O}(h^4) \\), sixteenfold improvement per halving.","analogy":"Trapezoid strings straight fences between posts; Simpson bends a smooth quadratic ribbon through every three posts — capturing the curve's sag that fences miss. And the ribbon secretly captures curvature's NEXT wobble too: fitting 3 points with a parabola is exact through any cubic's shape there, which is why the error only wakes up at the fourth derivative.","why":"Simpson is the best accuracy-per-evaluation of the classical rules — fourth-order error from samples you already needed. It is the default hand quadrature, the derivation template (integrate Lagrange basis!), and the reason \"use Simpson, n even, refine by doubling\" is the standard prescription in numerical recipes.","when":"Used whenever \\( f \\) is smooth and evaluations are cheap-to-moderate: probability intervals, physics integrals, tabulated smooth data at even spacing. Swap to adaptive or Gaussian quadrature for rough, oscillatory, or expensive integrands.","applications":["Statistics: integrating densities and moments with modest panel counts","Engineering: beam deflections, fluid flow, thermal energy integrals","Surveying and naval architecture: area of curved plots from station measurements","Numerical methods courses: the canonical demonstration of order lifting"],"how":["Ensure \\( n \\) is EVEN (pairs of panels); \\( h = (b-a)/n \\).","Apply weights: 1 at both ends, 4 on odd-indexed interiors, 2 on even-indexed interiors.","Sum: \\( S = \\frac{h}{3} \\times \\) (weighted total).","Refine by doubling \\( n \\) and compare — Simpson error should drop ~16x per doubling.","Estimate error: \\( \\frac{(b-a)h^4}{180} \\max |f^{(4)}| \\), or use the \\( S_{2n} - S_n \\) difference (divided by 15) as the practical error gauge."],"math":[{"f":"$$S = \\frac{h}{3}\\left[f_0 + 4f_1 + 2f_2 + 4f_3 + \\cdots + 2f_{n-2} + 4f_{n-1} + f_n\\right]$$","e":"The composite 1-4-2 pattern. \\( \\int_0^1 x^2 dx \\), \\( n = 4 \\): \\( S = \\frac{0.25}{3}(0 + 4(0.0625) + 2(0.25) + 4(0.5625) + 1) = \\frac{0.25}{3}(4) = 0.333333 \\) — exact to all digits, since Simpson owns quadratics."},{"f":"$$\\text{error} = -\\frac{(b-a)\\,h^4}{180}\\, f^{(4)}(\\xi)$$","e":"Fourth-order error: needs a FOURTH derivative to exist. Test on \\( \\int_0^1 x^4 dx \\), \\( n = 2 \\): \\( S = \\frac{0.5}{3}(0 + 4 \\times 0.0625 + 1) = 0.208333 \\) versus exact \\( 0.2 \\): error \\( 0.008333 \\). Bound: \\( \\frac{1 \\times 0.0625}{180} \\times 24 = 0.008333 \\) — exact again (\\( f^{(4)} = 24 \\) constant)."},{"f":"$$\\text{exact for degree} \\le 3$$","e":"The free lunch: a parabola fitted to 3 points integrates every CUBIC exactly — the symmetry of the 4-weights cancels the cubic term. Test: \\( \\int_0^1 x^3 dx = 0.25 \\); \\( n = 2 \\): \\( S = \\frac{0.5}{3}(0 + 4(0.125) + 1) = 0.25 \\). ✓"}],"params":[["1-4-2 weights","endpoints 1, odd interiors 4, even interiors 2"],["\\( n \\) even","structural requirement: parabolas live on panel PAIRS"],["\\( \\frac{h}{3} \\)","the scale: \\( \\frac{1}{3} \\) of the panel width"],["\\( -\\frac{(b-a)h^4}{180} f^{(4)} \\)","the fourth-order error term"],["exactness degree 3","cubics integrate exactly — one better than the fit degree"]],"examples":[{"q":"Simpson \\( n = 2 \\) on \\( \\int_0^1 x^4 dx \\)?","a":"\\( S = \\frac{0.5}{3}(0 + 4 \\times 0.0625 + 1) = 0.208333 \\). Exact \\( 0.2 \\): error \\( 0.008333 \\). Trapezoid on the same three points: \\( 0.28125 \\) — ten times worse from the SAME data."},{"q":"Simpson \\( n = 4 \\) on \\( \\int_0^1 x^2 dx \\)?","a":"\\( \\frac{0.25}{3} \\times (0 + 0.25 + 0.5 + 2.25 + 1) = \\frac{0.25}{3} \\times 4 = 0.333333 \\) — exact: any \\( n \\) works on quadratics."},{"q":"Check the \\( 1\\text{-}4\\text{-}2 \\) weights on \\( n = 6 \\): what is the full weight pattern?","a":"\\( 1, 4, 2, 4, 2, 4, 1 \\) — seven points, weights summing to \\( 18 = 3n \\), as they must (constant-\\( f \\) integrals need \\( \\frac{h}{3} \\times 3n = b - a \\))."},{"q":"Error ratio when doubling \\( n \\) from 2 to 4 on \\( \\int_0^1 x^4 dx \\)?","a":"\\( S_4 = \\frac{0.25}{3}(0 + 4(0.00390625) + 2(0.0625) + 4(0.31640625) + 1) = 0.200521 \\): error \\( 0.000521 \\). Ratio \\( 0.008333/0.000521 \\approx 16 \\) — the \\( \\text{O}(h^4) \\) law demonstrated."}],"mistakes":[{"w":"Running Simpson with an odd panel count.","r":"Parabolas need triples of points = pairs of panels. Odd \\( n \\) breaks the 1-4-2 pattern; use an even \\( n \\) or a mixed rule for the last triple — do not silently misweight."},{"w":"Applying Simpson to integrands with spikes or jumps.","r":"The \\( h^4 \\) bound requires a tame fourth derivative; a kink resets accuracy to \\( \\text{O}(h^2) \\) or worse, with the error concentrated at the kink. Split the interval and treat the rough part separately."},{"w":"Assuming \\( \\frac{h}{3} \\) vs \\( \\frac{h}{2} \\) is a typo.","r":"Simpson's scale is \\( h/3 \\), trapezoid's is \\( h/2 \\) — they weight differently AND scale differently. Mixing the two scalars is the most common implementation slip in student code."}],"edge":["Simpson's \\( 3/8 \\) variant (\\( \\frac{3h}{8}[f_0 + 3f_1 + 3f_2 + f_3] \\)) handles one extra panel — used to patch odd counts by combining with the standard rule.","Boole's rule (5 points, \\( \\text{O}(h^6) \\)) continues the ladder: each extra point per panel adds two orders — the Romberg/extrapolation path reaches the same orders WITHOUT new formula weights."],"related":["t09/numerical-integration","t09/trapezoidal-rule","t09/lagrange-interpolation","t02/definite-and-indefinite-integrals"],"checklist":["I can write the 1-4-2 weight pattern for even \\( n \\).","I can compute \\( S \\) by hand at \\( n = 2 \\) and \\( n = 4 \\).","I can verify exactness on quadratics and cubics.","I can use the \\( h^4 \\) error bound or the \\( S_{2n} \\) comparison.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Simpson \\( n = 2 \\) on \\( \\int_0^1 x^4 dx \\): \\( S = \\frac{0.5}{3}(0 + 0.25 + 1) = \\) ? (to 5 decimals)","a":0.20833,"tol":0.01,"s":"\\( 0.208333 \\); error \\( 0.008333 \\) versus trapezoid's \\( 0.08125 \\) on the same points."},{"t":"num","q":"Simpson \\( n = 4 \\) on \\( \\int_0^1 x^2 dx \\): \\( S = \\) ?","a":0.33333,"tol":0.001,"s":"\\( \\frac{0.25}{3} \\times 4 = 1/3 \\) exactly — Simpson is exact on quadratics."},{"t":"num","q":"Doubling \\( n \\) from 2 to 4 on \\( \\int_0^1 x^4 \\): error drops from \\( 0.008333 \\) to \\( 0.000521 \\). Ratio \\( \\approx \\) ?","a":16,"tol":1,"s":"\\( 0.008333/0.000521 \\approx 16 = 2^4 \\) — the fourth-order scaling in action."},{"t":"mcq","q":"Simpson's rule integrates exactly all polynomials up to degree:","o":["3 (cubics — one better than its parabolas)","2 only","4","1"],"c":0,"s":"The symmetric 4-weights cancel the cubic error term: degree-3 exactness from degree-2 fits — the rule's famous free lunch."}],"viz":"mv-num-integration","viz_params":{},"prev":{"title":"Trapezoidal Rule","file":"trapezoidal-rule.html"},"next":{"title":"Numerical Optimization","file":"numerical-optimization.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/stochastic.js?v=2"></script>
+<script src="../visualizations/numerical.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

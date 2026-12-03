@@ -1,0 +1,4423 @@
+{
+  "concepts": [
+    {
+      "key": "t01/introduction-to-linear-algebra",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Introduction to Linear Algebra",
+      "n": 1,
+      "summary": "The big picture of linear algebra: the mathematics of vectors, matrices and linear transformations that powers modern AI.",
+      "keywords": [
+        "linear algebra",
+        "introduction",
+        "vectors",
+        "matrices",
+        "overview",
+        "machine learning"
+      ],
+      "file": "topics/01-linear-algebra/concepts/introduction-to-linear-algebra.html"
+    },
+    {
+      "key": "t01/scalars-and-vectors",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Scalars and Vectors",
+      "n": 2,
+      "summary": "Scalars are single numbers; vectors are ordered lists of numbers with direction — the atoms of all machine learning data.",
+      "keywords": [
+        "scalar",
+        "vector",
+        "magnitude",
+        "direction",
+        "components"
+      ],
+      "file": "topics/01-linear-algebra/concepts/scalars-and-vectors.html"
+    },
+    {
+      "key": "t01/vector-representation",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Vector Representation",
+      "n": 3,
+      "summary": "Column vectors, row vectors, points vs arrows, coordinate systems and the notation used throughout machine learning.",
+      "keywords": [
+        "column vector",
+        "row vector",
+        "transpose",
+        "coordinates",
+        "notation",
+        "origin"
+      ],
+      "file": "topics/01-linear-algebra/concepts/vector-representation.html"
+    },
+    {
+      "key": "t01/vector-addition-and-subtraction",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Vector Addition and Subtraction",
+      "n": 4,
+      "summary": "Combine vectors component-by-component — geometrically the tip-to-tail walk, algebraically matching entries.",
+      "keywords": [
+        "vector addition",
+        "subtraction",
+        "tip to tail",
+        "parallelogram",
+        "resultant"
+      ],
+      "file": "topics/01-linear-algebra/concepts/vector-addition-and-subtraction.html"
+    },
+    {
+      "key": "t01/scalar-multiplication",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Scalar Multiplication",
+      "n": 5,
+      "summary": "Scale a vector: multiply every component by one number to stretch, shrink, reverse or zero it.",
+      "keywords": [
+        "scalar multiplication",
+        "scaling",
+        "stretching",
+        "reversing",
+        "unit vector"
+      ],
+      "file": "topics/01-linear-algebra/concepts/scalar-multiplication.html"
+    },
+    {
+      "key": "t01/vector-magnitude-and-norms",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Vector Magnitude and Norms",
+      "n": 6,
+      "summary": "How long is a vector? Pythagoras gives the Euclidean norm; p-norms generalize “length” for different ML purposes.",
+      "keywords": [
+        "magnitude",
+        "norm",
+        "length",
+        "euclidean",
+        "l1",
+        "l2",
+        "distance"
+      ],
+      "file": "topics/01-linear-algebra/concepts/vector-magnitude-and-norms.html"
+    },
+    {
+      "key": "t01/dot-product-and-cross-product",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Dot Product and Cross Product",
+      "n": 7,
+      "summary": "Two ways to multiply vectors: the dot product returns one number measuring alignment; the cross product returns a perpendicular vector measuring rotation area.",
+      "keywords": [
+        "dot product",
+        "inner product",
+        "cross product",
+        "angle",
+        "perpendicular",
+        "similarity"
+      ],
+      "file": "topics/01-linear-algebra/concepts/dot-product-and-cross-product.html"
+    },
+    {
+      "key": "t01/vector-projection",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Vector Projection",
+      "n": 8,
+      "summary": "The shadow a vector casts onto another: how much of one vector points along a given direction.",
+      "keywords": [
+        "projection",
+        "shadow",
+        "component",
+        "scalar projection",
+        "orthogonal"
+      ],
+      "file": "topics/01-linear-algebra/concepts/vector-projection.html"
+    },
+    {
+      "key": "t01/linear-independence-and-dependence",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Linear Independence and Dependence",
+      "n": 9,
+      "summary": "Do your vectors add genuinely new directions, or are some just combinations of the others? The foundation of dimension and basis.",
+      "keywords": [
+        "linear independence",
+        "dependence",
+        "linear combination",
+        "redundancy",
+        "span"
+      ],
+      "file": "topics/01-linear-algebra/concepts/linear-independence-and-dependence.html"
+    },
+    {
+      "key": "t01/basis-and-dimension",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Basis and Dimension",
+      "n": 10,
+      "summary": "A minimal set of independent directions that can build the whole space — and the count of how many you need.",
+      "keywords": [
+        "basis",
+        "dimension",
+        "coordinates",
+        "span",
+        "standard basis"
+      ],
+      "file": "topics/01-linear-algebra/concepts/basis-and-dimension.html"
+    },
+    {
+      "key": "t01/vector-spaces-and-subspaces",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Vector Spaces and Subspaces",
+      "n": 11,
+      "summary": "The arenas where linear algebra lives: closed worlds where addition and scaling always keep you inside.",
+      "keywords": [
+        "vector space",
+        "subspace",
+        "closure",
+        "span",
+        "column space",
+        "null space"
+      ],
+      "file": "topics/01-linear-algebra/concepts/vector-spaces-and-subspaces.html"
+    },
+    {
+      "key": "t01/matrices-and-matrix-representation",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Matrices and Matrix Representation",
+      "n": 12,
+      "summary": "Rectangular grids of numbers that store data and transformations — with the row-column vocabulary every other lesson builds on.",
+      "keywords": [
+        "matrix",
+        "rows",
+        "columns",
+        "entries",
+        "shape",
+        "dimensions"
+      ],
+      "file": "topics/01-linear-algebra/concepts/matrices-and-matrix-representation.html"
+    },
+    {
+      "key": "t01/matrix-addition-and-subtraction",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Matrix Addition and Subtraction",
+      "n": 13,
+      "summary": "Combine matrices of identical shape entry-by-entry — pooling data or stacking effects.",
+      "keywords": [
+        "matrix addition",
+        "matrix subtraction",
+        "entry-wise",
+        "shape match",
+        "commutative"
+      ],
+      "file": "topics/01-linear-algebra/concepts/matrix-addition-and-subtraction.html"
+    },
+    {
+      "key": "t01/matrix-multiplication",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Matrix Multiplication",
+      "n": 14,
+      "summary": "The composition engine of linear algebra: how matrices chain transformations and datasets meet weights.",
+      "keywords": [
+        "matrix multiplication",
+        "dot product",
+        "composition",
+        "shape rules",
+        "non-commutative"
+      ],
+      "file": "topics/01-linear-algebra/concepts/matrix-multiplication.html"
+    },
+    {
+      "key": "t01/identity-and-zero-matrices",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Identity and Zero Matrices",
+      "n": 15,
+      "summary": "The two neutral elements of matrix algebra: “do nothing” (I) and “erase everything” (0).",
+      "keywords": [
+        "identity matrix",
+        "zero matrix",
+        "neutral element",
+        "ones on diagonal"
+      ],
+      "file": "topics/01-linear-algebra/concepts/identity-and-zero-matrices.html"
+    },
+    {
+      "key": "t01/transpose-of-a-matrix",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Transpose of a Matrix",
+      "n": 16,
+      "summary": "Flip rows into columns — the operation that turns data sideways, builds symmetric matrices and defines dot products.",
+      "keywords": [
+        "transpose",
+        "rows",
+        "columns",
+        "symmetric",
+        "A T",
+        "reflection"
+      ],
+      "file": "topics/01-linear-algebra/concepts/transpose-of-a-matrix.html"
+    },
+    {
+      "key": "t01/determinants",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Determinants",
+      "n": 17,
+      "summary": "One number that measures how a matrix scales area/volume — and instantly flags invertibility.",
+      "keywords": [
+        "determinant",
+        "det",
+        "area",
+        "volume",
+        "invertible",
+        "singular",
+        "2x2"
+      ],
+      "file": "topics/01-linear-algebra/concepts/determinants.html"
+    },
+    {
+      "key": "t01/inverse-of-a-matrix",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Inverse of a Matrix",
+      "n": 18,
+      "summary": "The “undo” button of linear algebra: the matrix that multiplies A back to the identity — and when it doesn’t exist.",
+      "keywords": [
+        "inverse",
+        "invertible",
+        "singular",
+        "adjugate",
+        "2x2 inverse",
+        "undo"
+      ],
+      "file": "topics/01-linear-algebra/concepts/inverse-of-a-matrix.html"
+    },
+    {
+      "key": "t01/rank-of-a-matrix",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Rank of a Matrix",
+      "n": 19,
+      "summary": "The number of truly independent rows/columns — the true dimensionality hidden inside a matrix.",
+      "keywords": [
+        "rank",
+        "pivot",
+        "independent rows",
+        "column space dimension",
+        "full rank"
+      ],
+      "file": "topics/01-linear-algebra/concepts/rank-of-a-matrix.html"
+    },
+    {
+      "key": "t01/systems-of-linear-equations",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Systems of Linear Equations",
+      "n": 20,
+      "summary": "Many equations, many unknowns — rewritten as one matrix problem \\(A\\vec{x}=\\vec{b}\\) and solved geometrically as intersecting lines or planes.",
+      "keywords": [
+        "linear system",
+        "Ax=b",
+        "solution",
+        "consistent",
+        "inconsistent",
+        "intersection"
+      ],
+      "file": "topics/01-linear-algebra/concepts/systems-of-linear-equations.html"
+    },
+    {
+      "key": "t01/gaussian-elimination",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Gaussian Elimination",
+      "n": 21,
+      "summary": "The workhorse algorithm that solves linear systems by systematically eliminating variables with row operations.",
+      "keywords": [
+        "gaussian elimination",
+        "row operations",
+        "pivot",
+        "forward elimination",
+        "echelon"
+      ],
+      "file": "topics/01-linear-algebra/concepts/gaussian-elimination.html"
+    },
+    {
+      "key": "t01/row-echelon-and-rref",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Row Echelon and Reduced Row Echelon Forms",
+      "n": 22,
+      "summary": "The standardized “staircase” shapes that Gaussian elimination drives matrices toward — RREF is the unique fingerprint of every matrix.",
+      "keywords": [
+        "row echelon form",
+        "REF",
+        "RREF",
+        "reduced",
+        "staircase",
+        "pivots",
+        "free variables"
+      ],
+      "file": "topics/01-linear-algebra/concepts/row-echelon-and-rref.html"
+    },
+    {
+      "key": "t01/linear-transformations",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Linear Transformations",
+      "n": 23,
+      "summary": "Functions between vector spaces that preserve addition and scaling — every one of them is exactly a matrix.",
+      "keywords": [
+        "linear transformation",
+        "matrix as function",
+        "rotation",
+        "scaling",
+        "shear",
+        "kernel"
+      ],
+      "file": "topics/01-linear-algebra/concepts/linear-transformations.html"
+    },
+    {
+      "key": "t01/eigenvalues-and-eigenvectors",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Eigenvalues and Eigenvectors",
+      "n": 24,
+      "summary": "The special directions a transformation doesn’t knock off course — only stretched. The hidden skeleton of every matrix.",
+      "keywords": [
+        "eigenvalue",
+        "eigenvector",
+        "characteristic polynomial",
+        "spectral",
+        "principal axes"
+      ],
+      "file": "topics/01-linear-algebra/concepts/eigenvalues-and-eigenvectors.html"
+    },
+    {
+      "key": "t01/diagonalization",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Diagonalization",
+      "n": 25,
+      "summary": "Rewriting a matrix as \\(PDP^{-1}\\) — changing into the eigenbasis where the transformation is pure stretching.",
+      "keywords": [
+        "diagonalization",
+        "eigenbasis",
+        "P D P inverse",
+        "matrix powers",
+        "change of basis"
+      ],
+      "file": "topics/01-linear-algebra/concepts/diagonalization.html"
+    },
+    {
+      "key": "t01/singular-value-decomposition",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Singular Value Decomposition",
+      "n": 26,
+      "summary": "The universal factorization \\(A = U\\Sigma V^T\\): every matrix becomes rotate–stretch–rotate, unlocking compression and PCA.",
+      "keywords": [
+        "SVD",
+        "singular values",
+        "U Sigma V T",
+        "low rank",
+        "compression",
+        "pseudoinverse"
+      ],
+      "file": "topics/01-linear-algebra/concepts/singular-value-decomposition.html"
+    },
+    {
+      "key": "t01/orthogonality",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Orthogonality",
+      "n": 27,
+      "summary": "Perpendicular vectors and matrices that preserve lengths — the geometry of zero dot products and clean coordinates.",
+      "keywords": [
+        "orthogonal",
+        "perpendicular",
+        "orthonormal",
+        "Q^T Q = I",
+        "projection",
+        "rotation"
+      ],
+      "file": "topics/01-linear-algebra/concepts/orthogonality.html"
+    },
+    {
+      "key": "t01/gram-schmidt-process",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Gram-Schmidt Process",
+      "n": 28,
+      "summary": "Turn any set of independent vectors into orthonormal axes by projecting away what overlaps — orthogonalization by subtraction.",
+      "keywords": [
+        "gram-schmidt",
+        "orthonormalization",
+        "QR decomposition",
+        "projection",
+        "orthogonalization"
+      ],
+      "file": "topics/01-linear-algebra/concepts/gram-schmidt-process.html"
+    },
+    {
+      "key": "t01/positive-definite-matrices",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Positive Definite Matrices",
+      "n": 29,
+      "summary": "Symmetric matrices that stretch every direction positively — the “always uphill” shapes behind covariance, kernels and Hessians.",
+      "keywords": [
+        "positive definite",
+        "quadratic form",
+        "x^T A x",
+        "covariance",
+        "hessian",
+        "cholesky"
+      ],
+      "file": "topics/01-linear-algebra/concepts/positive-definite-matrices.html"
+    },
+    {
+      "key": "t01/principal-component-analysis",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Principal Component Analysis (PCA)",
+      "n": 30,
+      "summary": "Find the data’s most informative directions via eigenvectors of covariance — the classic dimensionality-reduction algorithm.",
+      "keywords": [
+        "PCA",
+        "principal components",
+        "dimensionality reduction",
+        "covariance",
+        "explained variance"
+      ],
+      "file": "topics/01-linear-algebra/concepts/principal-component-analysis.html"
+    },
+    {
+      "key": "t01/linear-algebra-in-machine-learning",
+      "topicId": "t01",
+      "topicShort": "Linear Algebra",
+      "title": "Linear Algebra in Machine Learning",
+      "n": 31,
+      "summary": "Where everything converges: regression as projection, layers as matrix products, PCA as eigenvalues — the synthesis lesson.",
+      "keywords": [
+        "machine learning",
+        "linear regression",
+        "embeddings",
+        "attention",
+        "synthesis",
+        "applications"
+      ],
+      "file": "topics/01-linear-algebra/concepts/linear-algebra-in-machine-learning.html"
+    },
+    {
+      "key": "t02/introduction-to-calculus",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Introduction to Calculus",
+      "n": 1,
+      "summary": "The mathematics of change and accumulation — derivatives measure how fast, integrals measure how much, together they power all of machine learning.",
+      "keywords": [
+        "calculus",
+        "introduction",
+        "derivatives",
+        "integrals",
+        "change",
+        "overview"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/introduction-to-calculus.html"
+    },
+    {
+      "key": "t02/functions-domain-and-range",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Functions, Domain and Range",
+      "n": 2,
+      "summary": "The input–output machines calculus operates on: what can go in (domain), what can come out (range).",
+      "keywords": [
+        "function",
+        "domain",
+        "range",
+        "input",
+        "output",
+        "mapping"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/functions-domain-and-range.html"
+    },
+    {
+      "key": "t02/graphs-of-functions",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Graphs of Functions",
+      "n": 3,
+      "summary": "Drawing the input–output relationship as a curve — the visual diagnostic tool for every function you'll meet.",
+      "keywords": [
+        "graph",
+        "plot",
+        "curve",
+        "slope",
+        "intercept",
+        "parabola",
+        "shape"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/graphs-of-functions.html"
+    },
+    {
+      "key": "t02/limits-and-continuity",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Limits and Continuity",
+      "n": 4,
+      "summary": "Where a function is headed, even if it never arrives — the foundation that makes derivatives and continuity precise.",
+      "keywords": [
+        "limit",
+        "continuity",
+        "approach",
+        "hole",
+        "asymptote",
+        "epsilon"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/limits-and-continuity.html"
+    },
+    {
+      "key": "t02/derivatives",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Derivatives",
+      "n": 5,
+      "summary": "The instantaneous rate of change: zoom in until the curve is straight, and measure that line's slope.",
+      "keywords": [
+        "derivative",
+        "slope",
+        "tangent",
+        "rate of change",
+        "differentiation"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/derivatives.html"
+    },
+    {
+      "key": "t02/power-product-quotient-chain-rules",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Power, Product, Quotient and Chain Rules",
+      "n": 6,
+      "summary": "The four differentiation shortcuts that let you differentiate almost anything without touching a limit.",
+      "keywords": [
+        "power rule",
+        "product rule",
+        "quotient rule",
+        "chain rule",
+        "differentiation rules"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/power-product-quotient-chain-rules.html"
+    },
+    {
+      "key": "t02/implicit-differentiation",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Implicit Differentiation",
+      "n": 7,
+      "summary": "Differentiating curves that entangle x and y — like circles — by letting y carry its own derivative.",
+      "keywords": [
+        "implicit differentiation",
+        "circle",
+        "dy/dx",
+        "related rates",
+        "tangent to curve"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/implicit-differentiation.html"
+    },
+    {
+      "key": "t02/higher-order-derivatives",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Higher-Order Derivatives",
+      "n": 8,
+      "summary": "Differentiate the derivative again: second derivatives measure curvature — acceleration, bending, and optimization's convexity test.",
+      "keywords": [
+        "second derivative",
+        "curvature",
+        "acceleration",
+        "concavity",
+        "inflection"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/higher-order-derivatives.html"
+    },
+    {
+      "key": "t02/multivariable-functions",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Multivariable Functions",
+      "n": 9,
+      "summary": "Functions of several inputs: surfaces over the plane where loss functions and model outputs live.",
+      "keywords": [
+        "multivariable",
+        "surface",
+        "f(x,y)",
+        "level curves",
+        "contour",
+        "3D graph"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/multivariable-functions.html"
+    },
+    {
+      "key": "t02/partial-derivatives",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Partial Derivatives",
+      "n": 10,
+      "summary": "Wiggle one input, freeze the rest: the per-dimension slopes that assemble into gradients.",
+      "keywords": [
+        "partial derivative",
+        "∂",
+        "holding constant",
+        "rate of change",
+        "multivariable"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/partial-derivatives.html"
+    },
+    {
+      "key": "t02/gradient-vectors",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Gradient Vectors",
+      "n": 11,
+      "summary": "All partial derivatives stacked into one vector — the compass that always points uphill, and whose negative guides every training step.",
+      "keywords": [
+        "gradient",
+        "nabla",
+        "steepest ascent",
+        "downhill",
+        "loss surface",
+        "direction"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/gradient-vectors.html"
+    },
+    {
+      "key": "t02/directional-derivatives",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Directional Derivatives",
+      "n": 12,
+      "summary": "The slope in ANY chosen direction — a dot product with the gradient that generalizes partials to every path.",
+      "keywords": [
+        "directional derivative",
+        "unit vector",
+        "slope along direction",
+        "dot product"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/directional-derivatives.html"
+    },
+    {
+      "key": "t02/jacobian-matrices",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Jacobian Matrices",
+      "n": 13,
+      "summary": "All first partials of a vector-valued function arranged in a grid — the local linear approximation of any transformation.",
+      "keywords": [
+        "jacobian",
+        "matrix of partials",
+        "vector-valued",
+        "change of variables",
+        "linearization"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/jacobian-matrices.html"
+    },
+    {
+      "key": "t02/hessian-matrices",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Hessian Matrices",
+      "n": 14,
+      "summary": "The matrix of all second partials — curvature in every direction pair, the optimizer's map of the terrain's bend.",
+      "keywords": [
+        "hessian",
+        "second derivatives",
+        "curvature matrix",
+        "newton",
+        "convexity",
+        "eigenvalues"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/hessian-matrices.html"
+    },
+    {
+      "key": "t02/integration",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Integration",
+      "n": 15,
+      "summary": "Adding up infinitely many infinitely small pieces — the mathematics of totals, areas, and accumulated change.",
+      "keywords": [
+        "integral",
+        "area under curve",
+        "antiderivative",
+        "accumulation",
+        "riemann"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/integration.html"
+    },
+    {
+      "key": "t02/definite-and-indefinite-integrals",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Definite and Indefinite Integrals",
+      "n": 16,
+      "summary": "The family of antiderivatives (+C) versus the signed-number total between bounds — two roles of one symbol.",
+      "keywords": [
+        "definite integral",
+        "indefinite integral",
+        "constant of integration",
+        "bounds",
+        "C"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/definite-and-indefinite-integrals.html"
+    },
+    {
+      "key": "t02/fundamental-theorem-of-calculus",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Fundamental Theorem of Calculus",
+      "n": 17,
+      "summary": "The bridge: differentiation and integration undo each other — rates and totals are two views of one object.",
+      "keywords": [
+        "FTC",
+        "fundamental theorem",
+        "antiderivative",
+        "net change",
+        "inverse operations"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/fundamental-theorem-of-calculus.html"
+    },
+    {
+      "key": "t02/integration-techniques",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Integration Techniques",
+      "n": 18,
+      "summary": "The toolbox beyond the power rule: substitution, integration by parts, and partial fractions.",
+      "keywords": [
+        "substitution",
+        "u-substitution",
+        "integration by parts",
+        "partial fractions",
+        "antiderivative"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/integration-techniques.html"
+    },
+    {
+      "key": "t02/double-and-triple-integrals",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Double and Triple Integrals",
+      "n": 19,
+      "summary": "Integration over 2D regions and 3D volumes — accumulating over areas and solids instead of intervals.",
+      "keywords": [
+        "double integral",
+        "triple integral",
+        "volume",
+        "region",
+        "iterated integral"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/double-and-triple-integrals.html"
+    },
+    {
+      "key": "t02/vector-calculus",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Vector Calculus",
+      "n": 20,
+      "summary": "Fields, gradients, divergence and curl — calculus applied to quantities that fill space, like flows and forces.",
+      "keywords": [
+        "vector field",
+        "divergence",
+        "curl",
+        "gradient field",
+        "flow",
+        "line integral"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/vector-calculus.html"
+    },
+    {
+      "key": "t02/matrix-calculus",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Matrix Calculus",
+      "n": 21,
+      "summary": "Differentiation with vectors and matrices as first-class citizens — the compact notation behind every training step.",
+      "keywords": [
+        "matrix calculus",
+        "gradient of loss",
+        "layout convention",
+        "gradient vector",
+        "quadratic form"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/matrix-calculus.html"
+    },
+    {
+      "key": "t02/derivatives-of-vectors-and-matrices",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Derivatives of Vectors and Matrices",
+      "n": 22,
+      "summary": "What it means to differentiate a whole vector or matrix at once — Jacobians, shapes, and the rules that keep them straight.",
+      "keywords": [
+        "vector derivative",
+        "matrix derivative",
+        "jacobian shape",
+        "differential",
+        "identification"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/derivatives-of-vectors-and-matrices.html"
+    },
+    {
+      "key": "t02/gradients-of-matrix-expressions",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Gradients of Matrix Expressions",
+      "n": 23,
+      "summary": "Differentiating traces, determinants and quadratic forms — the identity toolkit for advanced model derivations.",
+      "keywords": [
+        "trace",
+        "determinant gradient",
+        "quadratic form",
+        "matrix identities",
+        "Frobenius"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/gradients-of-matrix-expressions.html"
+    },
+    {
+      "key": "t02/chain-rule-in-matrix-calculus",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Chain Rule in Matrix Calculus",
+      "n": 24,
+      "summary": "Gradients flowing backward through compositions of linear maps and nonlinearities — the machinery of backpropagation.",
+      "keywords": [
+        "chain rule",
+        "backprop",
+        "adjoint",
+        "gradient flow",
+        "composition",
+        "VJP"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/chain-rule-in-matrix-calculus.html"
+    },
+    {
+      "key": "t02/backpropagation-mathematics",
+      "topicId": "t02",
+      "topicShort": "Calculus",
+      "title": "Backpropagation Mathematics",
+      "n": 25,
+      "summary": "The full worked mathematics of training: forward pass, backward pass, and weight updates — the chain rule industrialized.",
+      "keywords": [
+        "backpropagation",
+        "forward pass",
+        "backward pass",
+        "weight update",
+        "gradient",
+        "training"
+      ],
+      "file": "topics/02-calculus-matrix-calculus/concepts/backpropagation-mathematics.html"
+    },
+    {
+      "key": "t03/random-experiments-and-sample-spaces",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Random Experiments and Sample Spaces",
+      "n": 1,
+      "summary": "The setup of all probability: repeatable uncertain processes, and the set of every possible outcome they could produce.",
+      "keywords": [
+        "random experiment",
+        "sample space",
+        "outcome",
+        "omega",
+        "uncertainty"
+      ],
+      "file": "topics/03-probability-theory/concepts/random-experiments-and-sample-spaces.html"
+    },
+    {
+      "key": "t03/events-and-event-types",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Events and Event Types",
+      "n": 2,
+      "summary": "Subsets of the sample space — simple, compound, mutually exclusive, complementary — the objects probabilities attach to.",
+      "keywords": [
+        "event",
+        "simple event",
+        "compound",
+        "mutually exclusive",
+        "complement",
+        "exhaustive"
+      ],
+      "file": "topics/03-probability-theory/concepts/events-and-event-types.html"
+    },
+    {
+      "key": "t03/set-operations-in-probability",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Set Operations in Probability",
+      "n": 3,
+      "summary": "Union, intersection, complement and De Morgan's laws — the algebra that combines event claims correctly.",
+      "keywords": [
+        "union",
+        "intersection",
+        "complement",
+        "De Morgan",
+        "Venn diagram",
+        "set algebra"
+      ],
+      "file": "topics/03-probability-theory/concepts/set-operations-in-probability.html"
+    },
+    {
+      "key": "t03/probability-axioms",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Probability Axioms",
+      "n": 4,
+      "summary": "Three rules from Kolmogorov that make all probability computations legal: non-negativity, certainty = 1, and additivity.",
+      "keywords": [
+        "axioms",
+        "Kolmogorov",
+        "normalization",
+        "additivity",
+        "probability measure"
+      ],
+      "file": "topics/03-probability-theory/concepts/probability-axioms.html"
+    },
+    {
+      "key": "t03/classical-and-empirical-probability",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Classical and Empirical Probability",
+      "n": 5,
+      "summary": "Two ways to assign probabilities: by symmetry reasoning (classical) or by counting observed frequencies (empirical).",
+      "keywords": [
+        "classical probability",
+        "empirical",
+        "frequency",
+        "equally likely",
+        "law of large numbers"
+      ],
+      "file": "topics/03-probability-theory/concepts/classical-and-empirical-probability.html"
+    },
+    {
+      "key": "t03/conditional-probability",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Conditional Probability",
+      "n": 6,
+      "summary": "Probability updated by knowledge: \\(P(A\\mid B)\\) re-weights the sample space to the world where B happened.",
+      "keywords": [
+        "conditional probability",
+        "given that",
+        "P(A|B)",
+        "updating",
+        "evidence"
+      ],
+      "file": "topics/03-probability-theory/concepts/conditional-probability.html"
+    },
+    {
+      "key": "t03/independent-and-dependent-events",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Independent and Dependent Events",
+      "n": 7,
+      "summary": "When knowledge changes nothing (independence) versus everything (dependence) — and why drawing without replacement breaks symmetry.",
+      "keywords": [
+        "independence",
+        "dependence",
+        "with replacement",
+        "without replacement",
+        "P(A|B)=P(A)"
+      ],
+      "file": "topics/03-probability-theory/concepts/independent-and-dependent-events.html"
+    },
+    {
+      "key": "t03/addition-and-multiplication-rules",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Addition and Multiplication Rules",
+      "n": 8,
+      "summary": "The two master formulas of probability arithmetic: how to combine events with OR (add, minus overlap) and with AND (multiply, via conditionals).",
+      "keywords": [
+        "addition rule",
+        "multiplication rule",
+        "union",
+        "joint",
+        "inclusion-exclusion",
+        "chain rule"
+      ],
+      "file": "topics/03-probability-theory/concepts/addition-and-multiplication-rules.html"
+    },
+    {
+      "key": "t03/total-probability-theorem",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Total Probability Theorem",
+      "n": 9,
+      "summary": "Splitting the world into cases: average conditional probabilities weighted by how likely each case is.",
+      "keywords": [
+        "total probability",
+        "partition",
+        "law of total probability",
+        "weighted average",
+        "cases"
+      ],
+      "file": "topics/03-probability-theory/concepts/total-probability-theorem.html"
+    },
+    {
+      "key": "t03/bayes-theorem",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Bayes' Theorem",
+      "n": 10,
+      "summary": "The inversion formula: updating beliefs about causes after observing effects — the mathematics of learning from evidence.",
+      "keywords": [
+        "Bayes",
+        "posterior",
+        "prior",
+        "likelihood",
+        "evidence",
+        "updating"
+      ],
+      "file": "topics/03-probability-theory/concepts/bayes-theorem.html"
+    },
+    {
+      "key": "t03/random-variables",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Random Variables",
+      "n": 11,
+      "summary": "Numbers assigned to outcomes — the bridge from random experiments to the mathematics of functions and distributions.",
+      "keywords": [
+        "random variable",
+        "X",
+        "mapping",
+        "outcomes to numbers",
+        "distribution"
+      ],
+      "file": "topics/03-probability-theory/concepts/random-variables.html"
+    },
+    {
+      "key": "t03/discrete-and-continuous-random-variables",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Discrete and Continuous Random Variables",
+      "n": 12,
+      "summary": "Two regimes of randomness: countable values summed via PMFs versus interval values integrated via PDFs.",
+      "keywords": [
+        "discrete",
+        "continuous",
+        "PMF",
+        "PDF",
+        "countable",
+        "density"
+      ],
+      "file": "topics/03-probability-theory/concepts/discrete-and-continuous-random-variables.html"
+    },
+    {
+      "key": "t03/pmf-pdf-and-cdf",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "PMF, PDF and CDF",
+      "n": 13,
+      "summary": "The three descriptions of a random variable's behavior: point masses, densities, and the universal cumulative curve.",
+      "keywords": [
+        "PMF",
+        "PDF",
+        "CDF",
+        "cumulative",
+        "distribution function",
+        "inverse CDF"
+      ],
+      "file": "topics/03-probability-theory/concepts/pmf-pdf-and-cdf.html"
+    },
+    {
+      "key": "t03/expected-value",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Expected Value",
+      "n": 14,
+      "summary": "The probability-weighted average of a random variable — the long-run center of gravity of randomness.",
+      "keywords": [
+        "expected value",
+        "mean",
+        "expectation",
+        "weighted average",
+        "long-run average"
+      ],
+      "file": "topics/03-probability-theory/concepts/expected-value.html"
+    },
+    {
+      "key": "t03/variance-and-standard-deviation",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Variance and Standard Deviation",
+      "n": 15,
+      "summary": "How spread out is randomness? The average squared distance from the mean, and its square-root back into real units.",
+      "keywords": [
+        "variance",
+        "standard deviation",
+        "spread",
+        "dispersion",
+        "sigma",
+        "volatility"
+      ],
+      "file": "topics/03-probability-theory/concepts/variance-and-standard-deviation.html"
+    },
+    {
+      "key": "t03/covariance-and-correlation",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Covariance and Correlation",
+      "n": 16,
+      "summary": "Do two variables move together? Covariance measures co-movement; correlation rescales it to a pure −1…+1 strength.",
+      "keywords": [
+        "covariance",
+        "correlation",
+        "co-movement",
+        "rho",
+        "linear relationship",
+        "pearson"
+      ],
+      "file": "topics/03-probability-theory/concepts/covariance-and-correlation.html"
+    },
+    {
+      "key": "t03/joint-and-marginal-probability",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Joint and Marginal Probability",
+      "n": 17,
+      "summary": "Two things at once: joint probabilities for combinations, marginals for each variable alone — summing tables into portraits.",
+      "keywords": [
+        "joint probability",
+        "marginal",
+        "two-way table",
+        "P(X,Y)",
+        "summing out"
+      ],
+      "file": "topics/03-probability-theory/concepts/joint-and-marginal-probability.html"
+    },
+    {
+      "key": "t03/conditional-distributions",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Conditional Distributions",
+      "n": 18,
+      "summary": "A variable's behavior WITHIN one slice of another: each table row renormalized into its own full distribution.",
+      "keywords": [
+        "conditional distribution",
+        "slice",
+        "renormalize",
+        "P(Y|X)",
+        "row normalization"
+      ],
+      "file": "topics/03-probability-theory/concepts/conditional-distributions.html"
+    },
+    {
+      "key": "t03/law-of-large-numbers",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Law of Large Numbers",
+      "n": 19,
+      "summary": "Why averages calm down: sample means converge to the true mean as data accumulates — the theorem that makes data trustworthy.",
+      "keywords": [
+        "law of large numbers",
+        "LLN",
+        "convergence",
+        "sample mean",
+        "empirical average"
+      ],
+      "file": "topics/03-probability-theory/concepts/law-of-large-numbers.html"
+    },
+    {
+      "key": "t03/central-limit-theorem",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Central Limit Theorem",
+      "n": 20,
+      "summary": "Sum enough randomness and it turns Gaussian — no matter where it started: the most astonishing theorem in statistics.",
+      "keywords": [
+        "central limit theorem",
+        "CLT",
+        "normal approximation",
+        "sampling distribution",
+        "bell curve"
+      ],
+      "file": "topics/03-probability-theory/concepts/central-limit-theorem.html"
+    },
+    {
+      "key": "t03/probability-in-ai-and-ml",
+      "topicId": "t03",
+      "topicShort": "Probability",
+      "title": "Probability in AI and ML",
+      "n": 21,
+      "summary": "The synthesis: classifiers, language models, diffusion models and loss functions are all probability machines — the whole subject assembled.",
+      "keywords": [
+        "probability in ML",
+        "softmax",
+        "language model",
+        "diffusion",
+        "expected loss",
+        "synthesis"
+      ],
+      "file": "topics/03-probability-theory/concepts/probability-in-ai-and-ml.html"
+    },
+    {
+      "key": "t04/introduction-to-distributions",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Introduction to Distributions",
+      "n": 1,
+      "summary": "A distribution is the shape of randomness: a complete rule for which values a random variable takes and how much probability lives on each.",
+      "keywords": [
+        "distribution",
+        "probability model",
+        "pmf",
+        "pdf",
+        "cdf",
+        "shape of randomness",
+        "support"
+      ],
+      "file": "topics/04-probability-distributions/concepts/introduction-to-distributions.html"
+    },
+    {
+      "key": "t04/discrete-and-continuous-distributions",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Discrete and Continuous Distributions",
+      "n": 2,
+      "summary": "Two regimes of randomness: countable values summed as point masses, or continuous ranges measured as areas under a density.",
+      "keywords": [
+        "discrete",
+        "continuous",
+        "point mass",
+        "density",
+        "sum",
+        "integral",
+        "mixed distribution"
+      ],
+      "file": "topics/04-probability-distributions/concepts/discrete-and-continuous-distributions.html"
+    },
+    {
+      "key": "t04/bernoulli-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Bernoulli Distribution",
+      "n": 3,
+      "summary": "The atom of chance: one yes/no trial — X = 1 with probability p, X = 0 otherwise, mean p, variance p(1−p).",
+      "keywords": [
+        "bernoulli",
+        "binary",
+        "indicator variable",
+        "success failure",
+        "coin flip",
+        "trial",
+        "p"
+      ],
+      "file": "topics/04-probability-distributions/concepts/bernoulli-distribution.html"
+    },
+    {
+      "key": "t04/binomial-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Binomial Distribution",
+      "n": 4,
+      "summary": "Count successes over n independent trials: the binomial gives the odds of exactly k hits, with mean np and spread np(1−p).",
+      "keywords": [
+        "binomial",
+        "trials",
+        "successes",
+        "n choose k",
+        "counts",
+        "normal approximation",
+        "poisson approximation"
+      ],
+      "file": "topics/04-probability-distributions/concepts/binomial-distribution.html"
+    },
+    {
+      "key": "t04/geometric-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Geometric Distribution",
+      "n": 5,
+      "summary": "How many trials until the first success? The geometric waits \\( (1-p)^{k-1} \\) steps, then hits with p — mean 1/p, and it forgets the past.",
+      "keywords": [
+        "geometric",
+        "first success",
+        "waiting time",
+        "memoryless",
+        "1/p",
+        "retries",
+        "trials"
+      ],
+      "file": "topics/04-probability-distributions/concepts/geometric-distribution.html"
+    },
+    {
+      "key": "t04/negative-binomial-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Negative Binomial Distribution",
+      "n": 6,
+      "summary": "How many trials until the r-th success? NegBin(r, p) generalizes the geometric, with mean r/p — and doubles as the model for overdispersed counts.",
+      "keywords": [
+        "negative binomial",
+        "r successes",
+        "waiting time",
+        "overdispersion",
+        "counts",
+        "gamma mixture"
+      ],
+      "file": "topics/04-probability-distributions/concepts/negative-binomial-distribution.html"
+    },
+    {
+      "key": "t04/poisson-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Poisson Distribution",
+      "n": 7,
+      "summary": "Counts of independent events per interval: Poisson(λ) with mean = variance = λ — the law of rare events and the backbone of queueing.",
+      "keywords": [
+        "poisson",
+        "counts",
+        "rate",
+        "lambda",
+        "rare events",
+        "queueing",
+        "arrivals"
+      ],
+      "file": "topics/04-probability-distributions/concepts/poisson-distribution.html"
+    },
+    {
+      "key": "t04/hypergeometric-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Hypergeometric Distribution",
+      "n": 8,
+      "summary": "Drawing WITHOUT replacement from a finite pool: the hypergeometric counts hits when every draw changes the odds.",
+      "keywords": [
+        "hypergeometric",
+        "without replacement",
+        "finite population",
+        "lottery",
+        "sampling",
+        "defects"
+      ],
+      "file": "topics/04-probability-distributions/concepts/hypergeometric-distribution.html"
+    },
+    {
+      "key": "t04/uniform-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Uniform Distribution",
+      "n": 9,
+      "summary": "Flat randomness: every value equally likely. Discrete uniform for dice, continuous uniform for intervals — the no-information distribution.",
+      "keywords": [
+        "uniform",
+        "flat",
+        "dice",
+        "interval",
+        "equally likely",
+        "random seed",
+        "no information"
+      ],
+      "file": "topics/04-probability-distributions/concepts/uniform-distribution.html"
+    },
+    {
+      "key": "t04/normal-and-standard-normal-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Normal and Standard Normal Distribution",
+      "n": 10,
+      "summary": "The bell curve: symmetric, fully described by a mean μ and spread σ — and the destination toward which averaged randomness drifts (CLT).",
+      "keywords": [
+        "normal",
+        "gaussian",
+        "bell curve",
+        "standard deviation",
+        "68-95-99.7",
+        "symmetric",
+        "standard normal"
+      ],
+      "file": "topics/04-probability-distributions/concepts/normal-and-standard-normal-distribution.html"
+    },
+    {
+      "key": "t04/z-scores",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Z-Scores",
+      "n": 11,
+      "summary": "The great translator: \\( z = (x - \\mu)/\\sigma \\) measures any value in standard deviations, making wildly different scales comparable.",
+      "keywords": [
+        "z-score",
+        "standardization",
+        "standard deviations",
+        "percentile",
+        "outlier",
+        "feature scaling"
+      ],
+      "file": "topics/04-probability-distributions/concepts/z-scores.html"
+    },
+    {
+      "key": "t04/exponential-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Exponential Distribution",
+      "n": 12,
+      "summary": "Waiting time until the next event: the exponential decays at rate λ, averages 1/λ, and is the memoryless clock behind Poisson processes.",
+      "keywords": [
+        "exponential",
+        "waiting time",
+        "rate",
+        "memoryless",
+        "hazard",
+        "reliability",
+        "decay"
+      ],
+      "file": "topics/04-probability-distributions/concepts/exponential-distribution.html"
+    },
+    {
+      "key": "t04/gamma-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Gamma Distribution",
+      "n": 13,
+      "summary": "Waiting until the k-th event, generalized: gamma(k, θ) morphs from exponential decay to bell-like humps, with mean kθ — a hub connecting five families.",
+      "keywords": [
+        "gamma",
+        "erlang",
+        "waiting time",
+        "shape scale",
+        "sum of exponentials",
+        "chi-square",
+        "prior"
+      ],
+      "file": "topics/04-probability-distributions/concepts/gamma-distribution.html"
+    },
+    {
+      "key": "t04/beta-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Beta Distribution",
+      "n": 14,
+      "summary": "A probability describing a probability: Beta(α, β) lives on [0,1] and reshapes from U to bell to J — the Bayesian dial for rates and proportions.",
+      "keywords": [
+        "beta",
+        "prior",
+        "posterior",
+        "bayesian",
+        "proportion",
+        "conjugate",
+        "order statistics"
+      ],
+      "file": "topics/04-probability-distributions/concepts/beta-distribution.html"
+    },
+    {
+      "key": "t04/chi-square-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Chi-Square Distribution",
+      "n": 15,
+      "summary": "Squares of standard normals pile up: \\( \\chi^2_\\nu \\) with mean \\( \\nu \\) and variance \\( 2\\nu \\) — the engine of goodness-of-fit and variance tests.",
+      "keywords": [
+        "chi-square",
+        "degrees of freedom",
+        "squared deviations",
+        "goodness of fit",
+        "variance test",
+        "mahalanobis"
+      ],
+      "file": "topics/04-probability-distributions/concepts/chi-square-distribution.html"
+    },
+    {
+      "key": "t04/students-t-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Student's t-Distribution",
+      "n": 16,
+      "summary": "The normal with fattened tails for small samples: \\( t_\\nu = Z/\\sqrt{\\chi^2_\\nu/\\nu} \\) — same bell center, more allowance for surprise.",
+      "keywords": [
+        "t distribution",
+        "small sample",
+        "fat tails",
+        "confidence interval",
+        "degrees of freedom",
+        "gosset"
+      ],
+      "file": "topics/04-probability-distributions/concepts/students-t-distribution.html"
+    },
+    {
+      "key": "t04/f-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "F-Distribution",
+      "n": 17,
+      "summary": "The variance comparator: \\( F(d_1, d_2) \\) is a ratio of two scaled independent chi-squares — the referee of ANOVA and regression significance.",
+      "keywords": [
+        "f distribution",
+        "variance ratio",
+        "anova",
+        "degrees of freedom",
+        "model comparison",
+        "ratio"
+      ],
+      "file": "topics/04-probability-distributions/concepts/f-distribution.html"
+    },
+    {
+      "key": "t04/log-normal-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Log-Normal Distribution",
+      "n": 18,
+      "summary": "When multiplication rules: \\( X = e^Z \\) with Z normal — always positive, right-skewed, mean \\( e^{\\mu+\\sigma^2/2} \\) pulled above the median.",
+      "keywords": [
+        "log-normal",
+        "skew",
+        "multiplicative growth",
+        "income",
+        "stock prices",
+        "log transform"
+      ],
+      "file": "topics/04-probability-distributions/concepts/log-normal-distribution.html"
+    },
+    {
+      "key": "t04/weibull-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Weibull Distribution",
+      "n": 19,
+      "summary": "Reliability's shape-shifter: one dial k turns Weibull into infant-mortality decay, exponential, or wear-out — the language of failure times.",
+      "keywords": [
+        "weibull",
+        "reliability",
+        "hazard",
+        "failure time",
+        "wind speed",
+        "rayleigh",
+        "shape parameter"
+      ],
+      "file": "topics/04-probability-distributions/concepts/weibull-distribution.html"
+    },
+    {
+      "key": "t04/multinomial-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Multinomial Distribution",
+      "n": 20,
+      "summary": "The binomial with many boxes: n trials across k categories — counts that must sum to n and quietly compete for them.",
+      "keywords": [
+        "multinomial",
+        "categories",
+        "counts",
+        "cross entropy",
+        "softmax",
+        "bag of words",
+        "categorical"
+      ],
+      "file": "topics/04-probability-distributions/concepts/multinomial-distribution.html"
+    },
+    {
+      "key": "t04/multivariate-normal-distribution",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Multivariate Normal Distribution",
+      "n": 21,
+      "summary": "The bell in many dimensions: a mean vector and covariance matrix draw elliptical clouds — every slice stays normal, and linear algebra runs the show.",
+      "keywords": [
+        "multivariate normal",
+        "gaussian",
+        "covariance matrix",
+        "ellipse",
+        "marginal",
+        "conditional",
+        "gaussian process"
+      ],
+      "file": "topics/04-probability-distributions/concepts/multivariate-normal-distribution.html"
+    },
+    {
+      "key": "t04/distribution-parameters",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Distribution Parameters",
+      "n": 22,
+      "summary": "The dials behind every family: location slides, scale stretches, shape bends — learn to read what each knob controls.",
+      "keywords": [
+        "parameters",
+        "location",
+        "scale",
+        "shape",
+        "degrees of freedom",
+        "rate",
+        "dials"
+      ],
+      "file": "topics/04-probability-distributions/concepts/distribution-parameters.html"
+    },
+    {
+      "key": "t04/distribution-fitting",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Distribution Fitting",
+      "n": 23,
+      "summary": "Match a model to data: read the histogram, shortlist a family, estimate parameters, then check the fit — the modeling loop behind every simulation.",
+      "keywords": [
+        "fitting",
+        "histogram",
+        "method of moments",
+        "goodness of fit",
+        "qq plot",
+        "model selection",
+        "estimation"
+      ],
+      "file": "topics/04-probability-distributions/concepts/distribution-fitting.html"
+    },
+    {
+      "key": "t04/maximum-likelihood-estimation",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Maximum Likelihood Estimation",
+      "n": 24,
+      "summary": "Choose the parameter that makes your data LEAST surprising: maximize the likelihood — the master principle behind most estimation and most ML losses.",
+      "keywords": [
+        "mle",
+        "likelihood",
+        "log-likelihood",
+        "argmax",
+        "estimator",
+        "cross entropy",
+        "loss function"
+      ],
+      "file": "topics/04-probability-distributions/concepts/maximum-likelihood-estimation.html"
+    },
+    {
+      "key": "t04/distributions-in-machine-learning",
+      "topicId": "t04",
+      "topicShort": "Distributions",
+      "title": "Distributions in Machine Learning",
+      "n": 25,
+      "summary": "The payoff: classifiers output categorical distributions, regression assumes Gaussian noise, generative models learn whole densities — ML is applied probability.",
+      "keywords": [
+        "softmax",
+        "cross entropy",
+        "generative models",
+        "vae",
+        "diffusion",
+        "naive bayes",
+        "temperature"
+      ],
+      "file": "topics/04-probability-distributions/concepts/distributions-in-machine-learning.html"
+    },
+    {
+      "key": "t05/introduction-to-statistics",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Introduction to Statistics",
+      "n": 1,
+      "summary": "Statistics turns raw numbers into honest decisions: describe what you saw (descriptive) and generalize from a sample to a world you cannot fully measure (inferential).",
+      "keywords": [
+        "statistics",
+        "descriptive",
+        "inferential",
+        "parameter",
+        "statistic",
+        "sample",
+        "population",
+        "variability"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/introduction-to-statistics.html"
+    },
+    {
+      "key": "t05/population-and-sample",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Population and Sample",
+      "n": 2,
+      "summary": "The population is everyone you want to talk about; the sample is who you actually measured. Parameters describe the first, statistics the second — and the frame you sample from quietly decides who your results can describe.",
+      "keywords": [
+        "population",
+        "sample",
+        "parameter",
+        "statistic",
+        "sampling frame",
+        "coverage bias",
+        "census",
+        "proportion"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/population-and-sample.html"
+    },
+    {
+      "key": "t05/types-of-data",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Types of Data",
+      "n": 3,
+      "summary": "Numbers that count, numbers that measure, and numbers that are really labels — three data types with three different sets of legal operations, charts and tests.",
+      "keywords": [
+        "qualitative",
+        "quantitative",
+        "categorical",
+        "discrete",
+        "continuous",
+        "data types",
+        "count",
+        "measurement"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/types-of-data.html"
+    },
+    {
+      "key": "t05/levels-of-measurement",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Levels of Measurement",
+      "n": 4,
+      "summary": "Four rungs — nominal, ordinal, interval, ratio — that grade how much arithmetic a variable supports, from bare labels up to true “twice as much” statements.",
+      "keywords": [
+        "nominal",
+        "ordinal",
+        "interval",
+        "ratio",
+        "NOIR",
+        "measurement scale",
+        "Likert",
+        "zero point"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/levels-of-measurement.html"
+    },
+    {
+      "key": "t05/descriptive-statistics",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Descriptive Statistics",
+      "n": 5,
+      "summary": "Before any model or test: describe your data with three questions — where is the center, how wide is the spread, which way does the shape lean?",
+      "keywords": [
+        "descriptive statistics",
+        "center",
+        "spread",
+        "shape",
+        "five-number summary",
+        "summary statistics",
+        "distribution"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/descriptive-statistics.html"
+    },
+    {
+      "key": "t05/mean-median-and-mode",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Mean, Median and Mode",
+      "n": 6,
+      "summary": "Three ways to name the “typical” value: the mean balances every observation, the median stands on position alone, the mode is simply the most popular — each shines in a different dataset.",
+      "keywords": [
+        "mean",
+        "median",
+        "mode",
+        "central tendency",
+        "outlier resistant",
+        "balance point",
+        "skew"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/mean-median-and-mode.html"
+    },
+    {
+      "key": "t05/range-variance-and-standard-deviation",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Range, Variance and Standard Deviation",
+      "n": 7,
+      "summary": "Spread has three rulers: the range (two endpoints), the variance (average squared distance from the mean) and the standard deviation — the typical distance, back in the data's own units.",
+      "keywords": [
+        "range",
+        "variance",
+        "standard deviation",
+        "spread",
+        "sum of squares",
+        "degrees of freedom",
+        "dispersion"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/range-variance-and-standard-deviation.html"
+    },
+    {
+      "key": "t05/quartiles-and-percentiles",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Quartiles and Percentiles",
+      "n": 8,
+      "summary": "Percentiles rank a value inside sorted data (“slower than 90% of waits”); quartiles are the 25/50/75 checkpoints that carve the data into four blocks and build the boxplot.",
+      "keywords": [
+        "percentile",
+        "quartile",
+        "median",
+        "five-number summary",
+        "boxplot",
+        "order statistics",
+        "rank"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/quartiles-and-percentiles.html"
+    },
+    {
+      "key": "t05/interquartile-range",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Interquartile Range",
+      "n": 9,
+      "summary": "The IQR is the width of the box holding the middle 50% of your data — a spread measure the tails cannot touch, and the engine of the outlier fences.",
+      "keywords": [
+        "IQR",
+        "quartiles",
+        "middle 50%",
+        "boxplot",
+        "resistant",
+        "fences",
+        "robust"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/interquartile-range.html"
+    },
+    {
+      "key": "t05/skewness-and-kurtosis",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Skewness and Kurtosis",
+      "n": 10,
+      "summary": "Two shape dials beyond center and spread: skewness says which tail is longer; kurtosis says how heavy the tails are compared to a bell curve.",
+      "keywords": [
+        "skewness",
+        "kurtosis",
+        "symmetry",
+        "right skew",
+        "left skew",
+        "tails",
+        "moments",
+        "normal distribution"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/skewness-and-kurtosis.html"
+    },
+    {
+      "key": "t05/outliers",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Outliers",
+      "n": 11,
+      "summary": "Values far from the pattern: how the 1.5·IQR fences and the 3-SD rule find them, why they wreck means, and why the first response is always investigate — never delete.",
+      "keywords": [
+        "outlier",
+        "IQR fences",
+        "z-score rule",
+        "anomaly",
+        "resistance",
+        "data cleaning",
+        "anomaly detection"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/outliers.html"
+    },
+    {
+      "key": "t05/data-visualization",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Data Visualization",
+      "n": 12,
+      "summary": "Charts are statistics for the eye: pick the type your data type demands, encode honestly (zeros, bins, labels), and let the picture check the numbers.",
+      "keywords": [
+        "data visualization",
+        "bar chart",
+        "histogram",
+        "scatter plot",
+        "line chart",
+        "bin width",
+        "chart types"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/data-visualization.html"
+    },
+    {
+      "key": "t05/sampling-techniques",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Sampling Techniques",
+      "n": 13,
+      "summary": "How you draw the sample decides what it can say: random methods (simple, systematic, stratified, cluster) average their errors away, convenience methods engrave bias in.",
+      "keywords": [
+        "simple random sample",
+        "systematic sampling",
+        "stratified sampling",
+        "cluster sampling",
+        "convenience",
+        "bias",
+        "representativeness"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/sampling-techniques.html"
+    },
+    {
+      "key": "t05/sampling-distributions",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Sampling Distributions",
+      "n": 14,
+      "summary": "Imagine redrawing your sample forever and recording every \\(\\bar{x}\\): that imaginary histogram is the sampling distribution — centered at the truth, spread as \\(\\sigma/\\sqrt{n}\\), bell-shaped for large \\(n\\) no matter what the population looks like.",
+      "keywords": [
+        "sampling distribution",
+        "central limit theorem",
+        "CLT",
+        "sample mean",
+        "normal approximation",
+        "variability",
+        "distribution of a statistic"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/sampling-distributions.html"
+    },
+    {
+      "key": "t05/standard-error",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Standard Error",
+      "n": 15,
+      "summary": "The standard error is the SD of a statistic — how much \\(\\bar{x}\\) would wobble if you resampled forever: \\(\\sigma/\\sqrt{n}\\) for means, \\(\\sqrt{p(1-p)/n}\\) for proportions.",
+      "keywords": [
+        "standard error",
+        "SE",
+        "sampling variability",
+        "sigma over root n",
+        "precision",
+        "sample size",
+        "proportion"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/standard-error.html"
+    },
+    {
+      "key": "t05/confidence-intervals",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Confidence Intervals",
+      "n": 16,
+      "summary": "An estimate plus a safety band: \\(\\bar{x} \\pm \\text{critical} \\times \\text{SE}\\) — a net wide enough that, over a lifetime of sampling, 95% of such nets catch the true \\(\\mu\\).",
+      "keywords": [
+        "confidence interval",
+        "CI",
+        "margin of error",
+        "critical value",
+        "t interval",
+        "capture rate",
+        "precision"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/confidence-intervals.html"
+    },
+    {
+      "key": "t05/hypothesis-testing",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Hypothesis Testing",
+      "n": 17,
+      "summary": "The courtroom of statistics: assume “no effect”, ask how surprising the data would be under that assumption, and decide — with a named error rate — whether the surprise is too big to shrug off.",
+      "keywords": [
+        "hypothesis test",
+        "test statistic",
+        "rejection region",
+        "p-value",
+        "decision rule",
+        "null hypothesis",
+        "evidence"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/hypothesis-testing.html"
+    },
+    {
+      "key": "t05/null-and-alternative-hypotheses",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Null and Alternative Hypotheses",
+      "n": 18,
+      "summary": "The two claims every test weighs: \\(H_0\\) says “nothing is going on” (always with an = sign), \\(H_1\\) is the research claim — and choosing its direction (\\(\\ne\\), \\(<\\), \\(>\\)) shapes the whole test.",
+      "keywords": [
+        "null hypothesis",
+        "alternative hypothesis",
+        "H0",
+        "H1",
+        "two-sided",
+        "one-sided",
+        "burden of proof"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/null-and-alternative-hypotheses.html"
+    },
+    {
+      "key": "t05/significance-levels-and-p-values",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Significance Levels and P-Values",
+      "n": 19,
+      "summary": "\\(\\alpha\\) is the false-alarm budget you set in advance; the p-value is the surprise price of your data under the null. Reject when the price drops below the budget.",
+      "keywords": [
+        "significance level",
+        "p-value",
+        "alpha",
+        "rejection rule",
+        "misinterpretation",
+        "evidence strength",
+        "threshold"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/significance-levels-and-p-values.html"
+    },
+    {
+      "key": "t05/type-i-and-type-ii-errors",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Type I and Type II Errors",
+      "n": 20,
+      "summary": "Two ways a test can fail: the false alarm (Type I, rate \\(\\alpha\\)) — convicting an innocent null — and the miss (Type II, rate \\(\\beta\\)) — acquitting a guilty one.",
+      "keywords": [
+        "type I error",
+        "type II error",
+        "alpha",
+        "beta",
+        "false positive",
+        "false negative",
+        "error matrix"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/type-i-and-type-ii-errors.html"
+    },
+    {
+      "key": "t05/statistical-power",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Statistical Power",
+      "n": 21,
+      "summary": "Power \\((1 - \\beta)\\) is the chance your test catches a real effect — driven by effect size, \\(n\\), \\(\\alpha\\) and \\(\\sigma\\). Underpowered studies waste data and manufacture contradictions.",
+      "keywords": [
+        "statistical power",
+        "power",
+        "1 minus beta",
+        "effect size",
+        "sample size calculation",
+        "underpowered",
+        "detection"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/statistical-power.html"
+    },
+    {
+      "key": "t05/z-test-and-t-test",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Z-Test and T-Test",
+      "n": 22,
+      "summary": "One idea, two flavors: the z-test when \\(\\sigma\\) is known (rare), the t-test when \\(\\sigma\\) must be estimated from the data (almost always) — t adds uncertainty through heavier tails and \\(n-1\\) degrees of freedom.",
+      "keywords": [
+        "z-test",
+        "t-test",
+        "degrees of freedom",
+        "sigma unknown",
+        "t distribution",
+        "critical values",
+        "one sample"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/z-test-and-t-test.html"
+    },
+    {
+      "key": "t05/paired-and-independent-t-tests",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Paired and Independent T-Tests",
+      "n": 23,
+      "summary": "Two designs, one question. Paired tests subtract each subject from their own control; independent tests compare two separate groups — and the SAME 2-point gap can be decisive paired and inconclusive unpaired.",
+      "keywords": [
+        "paired t-test",
+        "independent t-test",
+        "pooled variance",
+        "within-pair differences",
+        "degrees of freedom",
+        "matched design",
+        "Welch"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/paired-and-independent-t-tests.html"
+    },
+    {
+      "key": "t05/chi-square-test",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Chi-Square Test",
+      "n": 24,
+      "summary": "Counts against expectations: \\(\\chi^2 = \\sum (O - E)^2/E\\) adds up every cell's standardized surprise. One number decides whether two categorical variables are independent — or whether the observed world fits the claimed one.",
+      "keywords": [
+        "chi-square",
+        "contingency table",
+        "expected counts",
+        "goodness of fit",
+        "independence",
+        "categorical",
+        "degrees of freedom"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/chi-square-test.html"
+    },
+    {
+      "key": "t05/anova",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "ANOVA",
+      "n": 25,
+      "summary": "One test for many means: split total variation into between-group signal and within-group noise, take their ratio \\(F = \\text{MS}_b/\\text{MS}_w\\) — near 1 means nothing special, big means at least one group stands apart.",
+      "keywords": [
+        "ANOVA",
+        "F-test",
+        "between-group variance",
+        "within-group variance",
+        "omnibus test",
+        "post-hoc",
+        "grand mean"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/anova.html"
+    },
+    {
+      "key": "t05/correlation-and-regression",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Correlation and Regression",
+      "n": 26,
+      "summary": "One linear story, two lenses: \\(r\\) prices the relationship's strength (−1 to 1), the least-squares line \\(\\hat{y} = a + bx\\) turns it into predictions — and \\(r^2\\) reports what share of the outcome's variance the line actually explains.",
+      "keywords": [
+        "correlation",
+        "regression",
+        "least squares",
+        "slope",
+        "intercept",
+        "r squared",
+        "residual"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/correlation-and-regression.html"
+    },
+    {
+      "key": "t05/parametric-and-non-parametric-tests",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Parametric and Non-Parametric Tests",
+      "n": 27,
+      "summary": "Two toolkits, one logic. Parametric tests (t, ANOVA) use the numbers themselves and assume a shape; non-parametric tests work on signs and ranks, giving up some power to stay valid on skewed, ordinal or outlier-laden data.",
+      "keywords": [
+        "non-parametric",
+        "sign test",
+        "Wilcoxon",
+        "Mann-Whitney",
+        "ranks",
+        "robustness",
+        "ordinal data"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/parametric-and-non-parametric-tests.html"
+    },
+    {
+      "key": "t05/a-b-testing",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "A/B Testing",
+      "n": 28,
+      "summary": "Hypothesis testing industrialized: randomly split traffic, count conversions in each arm, and price the gap with a two-proportion z-test — then ship or kill, with a named error rate attached to the verdict.",
+      "keywords": [
+        "A/B test",
+        "two-proportion z-test",
+        "conversion rate",
+        "pooled proportion",
+        "peeking",
+        "lift",
+        "randomization"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/a-b-testing.html"
+    },
+    {
+      "key": "t05/statistics-in-data-science",
+      "topicId": "t05",
+      "topicShort": "Statistics",
+      "title": "Statistics in Data Science",
+      "n": 29,
+      "summary": "The whole topic as one pipeline: sample → describe → infer → decide → communicate. Every model verdict, dashboard number and A/B ship decision is applied statistics — and most failures are statistics failures in disguise.",
+      "keywords": [
+        "data science pipeline",
+        "EDA",
+        "train/test split",
+        "multiple comparisons",
+        "overfitting",
+        "effect size",
+        "uncertainty"
+      ],
+      "file": "topics/05-statistics-hypothesis-testing/concepts/statistics-in-data-science.html"
+    },
+    {
+      "key": "t06/introduction-to-information-theory",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Introduction to Information Theory",
+      "n": 1,
+      "summary": "What is a piece of news worth in bits? Information theory turns messages, surprise and uncertainty into exact numbers.",
+      "keywords": [
+        "information theory",
+        "shannon",
+        "bit",
+        "message",
+        "uncertainty",
+        "surprise",
+        "communication"
+      ],
+      "file": "topics/06-information-theory/concepts/introduction-to-information-theory.html"
+    },
+    {
+      "key": "t06/information-and-uncertainty",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Information and Uncertainty",
+      "n": 2,
+      "summary": "Uncertainty is measurable: the question of how surprised you will be has an exact answer in bits.",
+      "keywords": [
+        "uncertainty",
+        "bits",
+        "twenty questions",
+        "log2",
+        "yes-no questions",
+        "expected surprise"
+      ],
+      "file": "topics/06-information-theory/concepts/information-and-uncertainty.html"
+    },
+    {
+      "key": "t06/information-content",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Information Content",
+      "n": 3,
+      "summary": "Every message has a price tag in bits: \\( -\\log_2 p \\). Learn to read the surprise scale before averaging it.",
+      "keywords": [
+        "information content",
+        "surprise",
+        "log2",
+        "bits",
+        "rare events",
+        "additivity"
+      ],
+      "file": "topics/06-information-theory/concepts/information-content.html"
+    },
+    {
+      "key": "t06/self-information",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Self-Information",
+      "n": 4,
+      "summary": "Self-information gives each outcome of a random variable its own surprise score — the atoms entropy is made of.",
+      "keywords": [
+        "self-information",
+        "random variable",
+        "bits",
+        "nats",
+        "surprise",
+        "expected value"
+      ],
+      "file": "topics/06-information-theory/concepts/self-information.html"
+    },
+    {
+      "key": "t06/entropy-and-shannon-entropy",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Entropy and Shannon Entropy",
+      "n": 5,
+      "summary": "One number summarizes a whole source: \\( H = -\\sum p \\log_2 p \\), the average surprise per message.",
+      "keywords": [
+        "entropy",
+        "shannon entropy",
+        "average surprise",
+        "concave",
+        "uniform maximum",
+        "hump"
+      ],
+      "file": "topics/06-information-theory/concepts/entropy-and-shannon-entropy.html"
+    },
+    {
+      "key": "t06/joint-entropy",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Joint Entropy",
+      "n": 6,
+      "summary": "Two variables together have their own entropy \\( H(X, Y) \\) — equal to \\( H(X) + H(Y) \\) only when they are independent.",
+      "keywords": [
+        "joint entropy",
+        "joint distribution",
+        "independence",
+        "subadditivity",
+        "chain rule"
+      ],
+      "file": "topics/06-information-theory/concepts/joint-entropy.html"
+    },
+    {
+      "key": "t06/conditional-entropy",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Conditional Entropy",
+      "n": 7,
+      "summary": "How surprised are you by X on average AFTER seeing Y? That leftover is \\( H(X \\mid Y) \\) — and it can only shrink \\( H(X) \\).",
+      "keywords": [
+        "conditional entropy",
+        "leftover uncertainty",
+        "chain rule",
+        "conditioning",
+        "total entropy"
+      ],
+      "file": "topics/06-information-theory/concepts/conditional-entropy.html"
+    },
+    {
+      "key": "t06/cross-entropy",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Cross-Entropy",
+      "n": 8,
+      "summary": "Score a model's predictions with the truth's own probabilities: \\( H(p, q) = -\\sum p \\log_2 q \\) — the loss behind classifiers.",
+      "keywords": [
+        "cross-entropy",
+        "log loss",
+        "one-hot",
+        "classifier",
+        "surprisal",
+        "maximum likelihood"
+      ],
+      "file": "topics/06-information-theory/concepts/cross-entropy.html"
+    },
+    {
+      "key": "t06/kullback-leibler-divergence",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Kullback-Leibler Divergence",
+      "n": 9,
+      "summary": "KL divergence is the extra bits you pay for modeling the world with q when it actually speaks p — zero only when q = p.",
+      "keywords": [
+        "KL divergence",
+        "relative entropy",
+        "asymmetric",
+        "extra bits",
+        "gibbs inequality",
+        "maximum likelihood"
+      ],
+      "file": "topics/06-information-theory/concepts/kullback-leibler-divergence.html"
+    },
+    {
+      "key": "t06/jensen-shannon-divergence",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Jensen-Shannon Divergence",
+      "n": 10,
+      "summary": "JSD fixes KL's flaws: symmetric, always finite, capped at exactly 1 bit — a true comparability score for distributions.",
+      "keywords": [
+        "jensen-shannon divergence",
+        "jsd",
+        "symmetric",
+        "midpoint distribution",
+        "bounded",
+        "js distance"
+      ],
+      "file": "topics/06-information-theory/concepts/jensen-shannon-divergence.html"
+    },
+    {
+      "key": "t06/mutual-information",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Mutual Information",
+      "n": 11,
+      "summary": "Mutual information prices the connection: how many bits does knowing Y actually teach you about X?",
+      "keywords": [
+        "mutual information",
+        "dependence",
+        "shared information",
+        "channel capacity",
+        "nonlinear",
+        "feature selection"
+      ],
+      "file": "topics/06-information-theory/concepts/mutual-information.html"
+    },
+    {
+      "key": "t06/information-gain",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Information Gain",
+      "n": 12,
+      "summary": "Information gain = entropy before minus weighted entropy after: the score that decides every decision-tree split.",
+      "keywords": [
+        "information gain",
+        "split criterion",
+        "decision tree",
+        "id3",
+        "entropy reduction",
+        "feature scoring"
+      ],
+      "file": "topics/06-information-theory/concepts/information-gain.html"
+    },
+    {
+      "key": "t06/conditional-mutual-information",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Conditional Mutual Information",
+      "n": 13,
+      "summary": "\\( I(X; Y \\mid Z) \\): the bits X and Y still share AFTER you already know Z — conditioning can create or destroy information.",
+      "keywords": [
+        "conditional mutual information",
+        "conditioning",
+        "explaining away",
+        "xor",
+        "markov",
+        "conditional independence"
+      ],
+      "file": "topics/06-information-theory/concepts/conditional-mutual-information.html"
+    },
+    {
+      "key": "t06/binary-encoding",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Binary Encoding",
+      "n": 14,
+      "summary": "Turning symbols into 0s and 1s: fixed codes spend k bits for \\( 2^k \\) symbols — and waste most of that on real, skewed data.",
+      "keywords": [
+        "binary encoding",
+        "fixed-length code",
+        "bits",
+        "code table",
+        "ascii",
+        "counting bound"
+      ],
+      "file": "topics/06-information-theory/concepts/binary-encoding.html"
+    },
+    {
+      "key": "t06/bits-and-information-units",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Bits and Information Units",
+      "n": 15,
+      "summary": "Bits, nats, trits, hartleys, bytes, kibibytes: one quantity, many units — and the conversion factors are just logarithm-base switches.",
+      "keywords": [
+        "bits",
+        "nats",
+        "hartley",
+        "trit",
+        "byte",
+        "kibibyte",
+        "conversion"
+      ],
+      "file": "topics/06-information-theory/concepts/bits-and-information-units.html"
+    },
+    {
+      "key": "t06/coding-theory",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Coding Theory",
+      "n": 16,
+      "summary": "Codes are contracts between symbols and bit strings; prefix codes decode instantly, and the Kraft sum tells you which length lists are possible.",
+      "keywords": [
+        "coding theory",
+        "prefix code",
+        "uniquely decodable",
+        "kraft inequality",
+        "instantaneous",
+        "code length"
+      ],
+      "file": "topics/06-information-theory/concepts/coding-theory.html"
+    },
+    {
+      "key": "t06/huffman-coding",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Huffman Coding",
+      "n": 17,
+      "summary": "Merge the two rarest symbols, repeat, read the tree backwards: Huffman builds the best possible prefix code — greedily.",
+      "keywords": [
+        "huffman coding",
+        "greedy algorithm",
+        "prefix code",
+        "code tree",
+        "average length",
+        "optimality"
+      ],
+      "file": "topics/06-information-theory/concepts/huffman-coding.html"
+    },
+    {
+      "key": "t06/data-compression",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Data Compression",
+      "n": 18,
+      "summary": "Compression removes redundancy, and entropy is the exact floor: below H bits per symbol, information must be lost.",
+      "keywords": [
+        "data compression",
+        "redundancy",
+        "entropy floor",
+        "compression ratio",
+        "dictionary coding",
+        "run length"
+      ],
+      "file": "topics/06-information-theory/concepts/data-compression.html"
+    },
+    {
+      "key": "t06/lossless-and-lossy-compression",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Lossless and Lossy Compression",
+      "n": 19,
+      "summary": "Lossless rebuilds the original bit-for-bit at the entropy price; lossy throws away what eyes and ears barely notice, buying much smaller files.",
+      "keywords": [
+        "lossless",
+        "lossy",
+        "quantization",
+        "rate distortion",
+        "perceptual coding",
+        "mse"
+      ],
+      "file": "topics/06-information-theory/concepts/lossless-and-lossy-compression.html"
+    },
+    {
+      "key": "t06/maximum-entropy-principle",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Maximum Entropy Principle",
+      "n": 20,
+      "summary": "When you know only part of the truth, believe the distribution with the highest entropy that fits what you know — the least-biased guess.",
+      "keywords": [
+        "maximum entropy",
+        "jaynes",
+        "least biased",
+        "constraints",
+        "uniform distribution",
+        "exponential family"
+      ],
+      "file": "topics/06-information-theory/concepts/maximum-entropy-principle.html"
+    },
+    {
+      "key": "t06/entropy-in-decision-trees",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Entropy in Decision Trees",
+      "n": 21,
+      "summary": "A decision tree is entropy accounting: every split is chosen to cut label uncertainty the most, child by child.",
+      "keywords": [
+        "decision tree",
+        "id3",
+        "cart",
+        "entropy reduction",
+        "gini",
+        "recursive splitting",
+        "play tennis"
+      ],
+      "file": "topics/06-information-theory/concepts/entropy-in-decision-trees.html"
+    },
+    {
+      "key": "t06/information-theory-in-neural-networks",
+      "topicId": "t06",
+      "topicShort": "Info Theory",
+      "title": "Information Theory in Neural Networks",
+      "n": 22,
+      "summary": "Cross-entropy is the loss that trains classifiers, KL regularizes them, and information measures are how we audit what networks keep and discard.",
+      "keywords": [
+        "cross-entropy loss",
+        "binary cross-entropy",
+        "softmax",
+        "kl regularization",
+        "information bottleneck",
+        "perplexity"
+      ],
+      "file": "topics/06-information-theory/concepts/information-theory-in-neural-networks.html"
+    },
+    {
+      "key": "t07/introduction-to-optimization",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Introduction to Optimization",
+      "n": 1,
+      "summary": "Optimization is the art of choosing the best input: find the \\(x\\) that makes a score \\(f(x)\\) as small (or as large) as possible. Every trained model is an optimizer in disguise.",
+      "keywords": [
+        "optimization",
+        "objective function",
+        "argmin",
+        "loss surface",
+        "global minimum",
+        "decision variable",
+        "minimize"
+      ],
+      "file": "topics/07-optimization-theory/concepts/introduction-to-optimization.html"
+    },
+    {
+      "key": "t07/objective-functions",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Objective Functions",
+      "n": 2,
+      "summary": "The objective function is the single number you chase: a score that grades every possible choice. Get the objective wrong and the optimizer will faithfully find the wrong answer.",
+      "keywords": [
+        "objective function",
+        "loss function",
+        "cost",
+        "energy",
+        "reward",
+        "scalar score",
+        "surrogate"
+      ],
+      "file": "topics/07-optimization-theory/concepts/objective-functions.html"
+    },
+    {
+      "key": "t07/decision-variables-and-constraints",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Decision Variables and Constraints",
+      "n": 3,
+      "summary": "A problem is fully stated once you list what you may choose (decision variables) and what limits your choices (constraints). Constraints carve the playground; the objective picks the best spot in it.",
+      "keywords": [
+        "decision variables",
+        "constraints",
+        "feasible set",
+        "linear program",
+        "binding constraint",
+        "degrees of freedom"
+      ],
+      "file": "topics/07-optimization-theory/concepts/decision-variables-and-constraints.html"
+    },
+    {
+      "key": "t07/feasible-regions",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Feasible Regions",
+      "n": 4,
+      "summary": "The feasible region is the set of every point that satisfies all constraints at once. For linear constraints it is a polygon, and linear objectives always peak at a corner — that is the whole secret of linear programming.",
+      "keywords": [
+        "feasible region",
+        "polygon",
+        "vertex",
+        "half-plane",
+        "linear programming",
+        "corner point"
+      ],
+      "file": "topics/07-optimization-theory/concepts/feasible-regions.html"
+    },
+    {
+      "key": "t07/local-and-global-optima",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Local and Global Optima",
+      "n": 5,
+      "summary": "A local minimum is the best point in its neighborhood; a global minimum is the best point anywhere. Gradient methods can only see neighborhoods — telling the two apart is the central risk of non-convex optimization.",
+      "keywords": [
+        "local minimum",
+        "global minimum",
+        "basin",
+        "neighborhood",
+        "stationary point",
+        "second derivative"
+      ],
+      "file": "topics/07-optimization-theory/concepts/local-and-global-optima.html"
+    },
+    {
+      "key": "t07/maximum-and-minimum",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Maximum and Minimum",
+      "n": 6,
+      "summary": "Maxima and minima are the peaks and pits of a function. Finding them is a two-step dance: go flat (first derivative zero), then classify (second derivative sign) — and never forget the domain edges.",
+      "keywords": [
+        "maximum",
+        "minimum",
+        "extremum",
+        "critical point",
+        "second derivative test",
+        "boundary"
+      ],
+      "file": "topics/07-optimization-theory/concepts/maximum-and-minimum.html"
+    },
+    {
+      "key": "t07/convex-and-non-convex-functions",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Convex and Non-Convex Functions",
+      "n": 7,
+      "summary": "A convex function is bowl-shaped: every chord between two graph points lies above the graph. This single geometric rule guarantees that local minima are global — the property that makes convex optimization trustworthy.",
+      "keywords": [
+        "convex",
+        "concave",
+        "chord",
+        "second derivative",
+        "bowl-shaped",
+        "local equals global",
+        "non-convex"
+      ],
+      "file": "topics/07-optimization-theory/concepts/convex-and-non-convex-functions.html"
+    },
+    {
+      "key": "t07/convex-sets-and-optimization",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Convex Sets and Optimization",
+      "n": 8,
+      "summary": "A set is convex if the straight segment between any two of its points stays inside. Convex sets are the arenas where convex optimization plays: bowl-shaped objectives over segment-closed regions give problems with no traps.",
+      "keywords": [
+        "convex set",
+        "segment",
+        "convex combination",
+        "feasible region",
+        "projection",
+        "sublevel set"
+      ],
+      "file": "topics/07-optimization-theory/concepts/convex-sets-and-optimization.html"
+    },
+    {
+      "key": "t07/gradient-based-optimization",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Gradient-Based Optimization",
+      "n": 9,
+      "summary": "The gradient is the compass of optimization: at every point it points uphill, so its negative points straight downhill. Follow it in small steps and you descend the loss landscape.",
+      "keywords": [
+        "gradient",
+        "descent direction",
+        "steepest descent",
+        "partial derivatives",
+        "contour",
+        "learning step"
+      ],
+      "file": "topics/07-optimization-theory/concepts/gradient-based-optimization.html"
+    },
+    {
+      "key": "t07/gradient-descent",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Gradient Descent",
+      "n": 10,
+      "summary": "Gradient descent repeats one humble move — step against the slope — until the landscape flattens. The step size \\(\\eta\\) decides everything: too small crawls, just right glides, too large explodes.",
+      "keywords": [
+        "gradient descent",
+        "learning rate",
+        "step size",
+        "convergence",
+        "divergence",
+        "zigzag",
+        "ravine"
+      ],
+      "file": "topics/07-optimization-theory/concepts/gradient-descent.html"
+    },
+    {
+      "key": "t07/stochastic-gradient-descent",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Stochastic Gradient Descent",
+      "n": 11,
+      "summary": "Instead of the whole dataset, SGD uses one random example per step. Each step is noisy but unbiased — cheap, jittery, and surprisingly good at escaping sharp, overfit minima.",
+      "keywords": [
+        "stochastic gradient descent",
+        "SGD",
+        "noise",
+        "unbiased",
+        "epoch",
+        "random sample",
+        "variance"
+      ],
+      "file": "topics/07-optimization-theory/concepts/stochastic-gradient-descent.html"
+    },
+    {
+      "key": "t07/mini-batch-gradient-descent",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Mini-Batch Gradient Descent",
+      "n": 12,
+      "summary": "Mini-batch SGD averages gradients over a small random chunk (32-512 examples): nearly as cheap as one-sample SGD, but with the noise divided by the batch size. It is the default of modern deep learning.",
+      "keywords": [
+        "mini-batch",
+        "batch size",
+        "variance reduction",
+        "vectorization",
+        "epoch",
+        "GPU"
+      ],
+      "file": "topics/07-optimization-theory/concepts/mini-batch-gradient-descent.html"
+    },
+    {
+      "key": "t07/learning-rate-and-scheduling",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Learning Rate and Scheduling",
+      "n": 13,
+      "summary": "The learning rate is the single most important knob in training: it sets stride length. Schedules reshape it over time — big early for speed, small late for precision — turning the same optimizer into a better one for free.",
+      "keywords": [
+        "learning rate",
+        "schedule",
+        "warmup",
+        "cosine decay",
+        "step decay",
+        "grid search",
+        "convergence speed"
+      ],
+      "file": "topics/07-optimization-theory/concepts/learning-rate-and-scheduling.html"
+    },
+    {
+      "key": "t07/momentum",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Momentum",
+      "n": 14,
+      "summary": "Momentum gives gradient steps a memory: the update accumulates recent gradients into a velocity. Consistent directions accelerate, zigzag directions cancel — a ball with mass rolling through ravines.",
+      "keywords": [
+        "momentum",
+        "velocity",
+        "beta",
+        "acceleration",
+        "ravine",
+        "heavy ball",
+        "oscillation damping"
+      ],
+      "file": "topics/07-optimization-theory/concepts/momentum.html"
+    },
+    {
+      "key": "t07/rmsprop",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "RMSProp",
+      "n": 15,
+      "summary": "RMSProp gives each coordinate its own step size: divide the gradient by a running root-mean-square of that coordinate's gradients. Steep directions shrink their stride automatically; flat ones keep full stride.",
+      "keywords": [
+        "RMSProp",
+        "adaptive learning rate",
+        "root mean square",
+        "per-coordinate",
+        "decay",
+        "gradient scale"
+      ],
+      "file": "topics/07-optimization-theory/concepts/rmsprop.html"
+    },
+    {
+      "key": "t07/adam",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Adam",
+      "n": 16,
+      "summary": "Adam combines momentum (a running mean of gradients) with RMSProp (a running mean of squared gradients), plus bias correction. It adapts per-coordinate and is the default optimizer of modern deep learning.",
+      "keywords": [
+        "Adam",
+        "adaptive moments",
+        "bias correction",
+        "momentum",
+        "RMSProp",
+        "default optimizer",
+        "epsilon"
+      ],
+      "file": "topics/07-optimization-theory/concepts/adam.html"
+    },
+    {
+      "key": "t07/adagrad",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "AdaGrad",
+      "n": 17,
+      "summary": "AdaGrad was the first adaptive optimizer: it accumulates every squared gradient ever seen and shrinks each coordinate's step by \\(1/\\sqrt{\\text{sum}}\\). Great for sparse features; its steps fade over time.",
+      "keywords": [
+        "AdaGrad",
+        "adaptive gradient",
+        "accumulation",
+        "sparse features",
+        "learning rate decay",
+        "per-coordinate"
+      ],
+      "file": "topics/07-optimization-theory/concepts/adagrad.html"
+    },
+    {
+      "key": "t07/newtons-method",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Newton's Method",
+      "n": 18,
+      "summary": "Newton's method uses curvature, not just slope: fit a parabola to the function at the current point and jump to its bottom. One Newton step solves any quadratic exactly — convergence is dramatically faster, at the price of second derivatives.",
+      "keywords": [
+        "Newton's method",
+        "curvature",
+        "second derivative",
+        "quadratic convergence",
+        "parabola fit",
+        "Hessian",
+        "step size"
+      ],
+      "file": "topics/07-optimization-theory/concepts/newtons-method.html"
+    },
+    {
+      "key": "t07/second-order-optimization",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Second-Order Optimization",
+      "n": 19,
+      "summary": "Second-order methods read the curvature matrix (Hessian) to choose step sizes per direction: long strides along flat valleys, short careful ones on steep walls. Newton, quasi-Newton and trust regions live here.",
+      "keywords": [
+        "second-order",
+        "curvature",
+        "conditioning",
+        "quasi-Newton",
+        "L-BFGS",
+        "trust region",
+        "quadratic model"
+      ],
+      "file": "topics/07-optimization-theory/concepts/second-order-optimization.html"
+    },
+    {
+      "key": "t07/hessian-based-optimization",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Hessian-Based Optimization",
+      "n": 20,
+      "summary": "The Hessian is the matrix of all second partial derivatives — the full curvature map of a loss surface. Reading its eigenvalues tells you which directions are bowls, which are domes, and exactly how big a safe step is in each.",
+      "keywords": [
+        "Hessian",
+        "second partial derivatives",
+        "eigenvalues",
+        "positive definite",
+        "curvature",
+        "saddle",
+        "step direction"
+      ],
+      "file": "topics/07-optimization-theory/concepts/hessian-based-optimization.html"
+    },
+    {
+      "key": "t07/lagrange-multipliers",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Lagrange Multipliers",
+      "n": 21,
+      "summary": "At a constrained optimum, the objective's gradient and the constraint's gradient point along the same line — Lagrange multipliers turn that geometry into equations, and the multiplier \\(\\lambda\\) prices the constraint.",
+      "keywords": [
+        "Lagrange multiplier",
+        "constraint gradient",
+        "shadow price",
+        "stationarity",
+        "tangent",
+        "lambda",
+        "optimality condition"
+      ],
+      "file": "topics/07-optimization-theory/concepts/lagrange-multipliers.html"
+    },
+    {
+      "key": "t07/constrained-optimization",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Constrained Optimization",
+      "n": 22,
+      "summary": "Real optimization lives inside limits. Constrained methods keep every iterate feasible — by projection, by penalties, or by Lagrange/KKT prices — and the active constraints' multipliers tell you what your limits are worth.",
+      "keywords": [
+        "constrained optimization",
+        "projection",
+        "penalty method",
+        "KKT",
+        "active constraint",
+        "feasible direction",
+        "shadow price"
+      ],
+      "file": "topics/07-optimization-theory/concepts/constrained-optimization.html"
+    },
+    {
+      "key": "t07/regularization",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Regularization",
+      "n": 23,
+      "summary": "Regularization adds a complexity penalty to the objective: fit the data, but stay simple. One extra term \\(\\lambda\\,\\Omega(w)\\) trades wild fitting for smoother models that generalize beyond the training set.",
+      "keywords": [
+        "regularization",
+        "penalty",
+        "generalization",
+        "bias-variance",
+        "shrinkage",
+        "hyperparameter",
+        "complexity"
+      ],
+      "file": "topics/07-optimization-theory/concepts/regularization.html"
+    },
+    {
+      "key": "t07/l1-and-l2-regularization",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "L1 and L2 Regularization",
+      "n": 24,
+      "summary": "Two penalty shapes, two behaviors: L2's circle shrinks all weights smoothly; L1's diamond corners push weights to exactly zero, selecting features. Geometry decides.",
+      "keywords": [
+        "L1",
+        "L2",
+        "lasso",
+        "ridge",
+        "sparsity",
+        "soft threshold",
+        "diamond",
+        "shrinkage"
+      ],
+      "file": "topics/07-optimization-theory/concepts/l1-and-l2-regularization.html"
+    },
+    {
+      "key": "t07/loss-functions",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Loss Functions",
+      "n": 25,
+      "summary": "A loss function converts prediction error into the number the optimizer minimizes. Its SHAPE — quadratic, absolute, hinge, logarithmic — decides what errors are forgiven and which are punished hard.",
+      "keywords": [
+        "loss function",
+        "margin",
+        "hinge",
+        "logistic loss",
+        "robustness",
+        "gradient",
+        "classification"
+      ],
+      "file": "topics/07-optimization-theory/concepts/loss-functions.html"
+    },
+    {
+      "key": "t07/mse-and-mae",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "MSE and MAE",
+      "n": 26,
+      "summary": "MSE squares errors — smooth but outlier-hypersensitive; MAE takes absolute values — robust but kinked. One outlier can hijack MSE while MAE barely blinks: choose by what your errors deserve.",
+      "keywords": [
+        "MSE",
+        "MAE",
+        "outlier",
+        "robustness",
+        "mean",
+        "median",
+        "squared error",
+        "absolute error"
+      ],
+      "file": "topics/07-optimization-theory/concepts/mse-and-mae.html"
+    },
+    {
+      "key": "t07/cross-entropy-loss",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Cross-Entropy Loss",
+      "n": 27,
+      "summary": "Cross-entropy charges \\(-\\ln p\\) for the true class: confident and right costs almost nothing, confident and wrong costs a fortune. It is THE loss for probabilistic classification and pairs with softmax.",
+      "keywords": [
+        "cross-entropy",
+        "log loss",
+        "negative log-likelihood",
+        "softmax",
+        "calibration",
+        "confidence",
+        "probability"
+      ],
+      "file": "topics/07-optimization-theory/concepts/cross-entropy-loss.html"
+    },
+    {
+      "key": "t07/overfitting-and-underfitting",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Overfitting and Underfitting",
+      "n": 28,
+      "summary": "Underfitting is too simple to learn the pattern; overfitting is so flexible it memorizes noise. The train-versus-validation gap is the lie detector, and capacity, regularization and data are the remedies.",
+      "keywords": [
+        "overfitting",
+        "underfitting",
+        "generalization",
+        "train-validation gap",
+        "capacity",
+        "polynomial degree",
+        "U-curve"
+      ],
+      "file": "topics/07-optimization-theory/concepts/overfitting-and-underfitting.html"
+    },
+    {
+      "key": "t07/neural-network-optimization",
+      "topicId": "t07",
+      "topicShort": "Optimization",
+      "title": "Neural Network Optimization",
+      "n": 29,
+      "summary": "Training a neural network = gradient descent on a huge non-convex loss surface, with gradients from backpropagation. Everything in this topic — mini-batches, schedules, momentum, Adam, regularization — assembles here into one training loop.",
+      "keywords": [
+        "neural network training",
+        "backpropagation",
+        "non-convex",
+        "training loop",
+        "epoch",
+        "initialization",
+        "hyperparameters"
+      ],
+      "file": "topics/07-optimization-theory/concepts/neural-network-optimization.html"
+    },
+    {
+      "key": "t08/introduction-to-discrete-mathematics",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Introduction to Discrete Mathematics",
+      "n": 1,
+      "summary": "Math you can count: whole steps instead of smooth curves. Discrete mathematics is the language of computers, logic, networks and counting.",
+      "keywords": [
+        "discrete mathematics",
+        "discrete vs continuous",
+        "counting",
+        "integers",
+        "combinatorics",
+        "graph theory",
+        "logic"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/introduction-to-discrete-mathematics.html"
+    },
+    {
+      "key": "t08/mathematical-logic-and-propositions",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Mathematical Logic and Propositions",
+      "n": 2,
+      "summary": "A proposition is a sentence that is definitely true or definitely false. Logic gives exact rules for combining such sentences — no guessing, no vibes.",
+      "keywords": [
+        "proposition",
+        "truth value",
+        "negation",
+        "compound proposition",
+        "tautology",
+        "contradiction"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/mathematical-logic-and-propositions.html"
+    },
+    {
+      "key": "t08/logical-operators",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Logical Operators",
+      "n": 3,
+      "summary": "Five connectives do all the work: NOT flips, AND demands both, OR accepts one, XOR wants exactly one, and IF promises. Each has a precise truth rule.",
+      "keywords": [
+        "conjunction",
+        "disjunction",
+        "negation",
+        "exclusive or",
+        "conditional",
+        "connective"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/logical-operators.html"
+    },
+    {
+      "key": "t08/truth-tables",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Truth Tables",
+      "n": 4,
+      "summary": "A truth table tries every possible assignment of the variables — \\( 2^n \\) rows for n variables — and lets the full picture decide whether a formula is always, sometimes, or never true.",
+      "keywords": [
+        "truth table",
+        "rows",
+        "assignments",
+        "tautology",
+        "contingency",
+        "contradiction"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/truth-tables.html"
+    },
+    {
+      "key": "t08/logical-equivalence",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Logical Equivalence",
+      "n": 5,
+      "summary": "Two formulas are logically equivalent when they agree on every row of the truth table — same information, different clothing. De Morgan's laws are the most-used swaps.",
+      "keywords": [
+        "logical equivalence",
+        "de morgan",
+        "contrapositive",
+        "implication law",
+        "distributive",
+        "simplification"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/logical-equivalence.html"
+    },
+    {
+      "key": "t08/implication-and-biconditional",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Implication and Biconditional",
+      "n": 6,
+      "summary": "The arrow \\( p \\rightarrow q \\) is a promise: it fails only when a true premise meets a false conclusion. The double arrow \\( \\leftrightarrow \\) demands the promise in both directions.",
+      "keywords": [
+        "implication",
+        "conditional",
+        "converse",
+        "contrapositive",
+        "biconditional",
+        "vacuous truth"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/implication-and-biconditional.html"
+    },
+    {
+      "key": "t08/predicates-and-quantifiers",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Predicates and Quantifiers",
+      "n": 7,
+      "summary": "Predicates are propositions with a blank: \\( P(x) \\). Quantifiers fill the blank over a whole domain: \\( \\forall \\) says “every one”, \\( \\exists \\) says “at least one” — and negation swaps them.",
+      "keywords": [
+        "predicate",
+        "quantifier",
+        "universal quantifier",
+        "existential quantifier",
+        "domain",
+        "counterexample"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/predicates-and-quantifiers.html"
+    },
+    {
+      "key": "t08/set-theory-and-set-operations",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Set Theory and Set Operations",
+      "n": 8,
+      "summary": "A set is a bag of distinct members with no order and no duplicates. Union, intersection, complement and the inclusion-exclusion count \\( |A \\cup B| = |A| + |B| - |A \\cap B| \\) do the daily work.",
+      "keywords": [
+        "set",
+        "union",
+        "intersection",
+        "complement",
+        "subset",
+        "inclusion-exclusion",
+        "venn diagram"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/set-theory-and-set-operations.html"
+    },
+    {
+      "key": "t08/cartesian-products",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Cartesian Products",
+      "n": 9,
+      "summary": "The Cartesian product \\( A \\times B \\) pairs every element of A with every element of B — the multiplication rule drawn as a grid, and the coordinate plane you already know.",
+      "keywords": [
+        "cartesian product",
+        "ordered pair",
+        "product rule",
+        "grid",
+        "coordinate plane",
+        "ordered pair count"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/cartesian-products.html"
+    },
+    {
+      "key": "t08/relations-and-equivalence-relations",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Relations and Equivalence Relations",
+      "n": 10,
+      "summary": "A relation is any chosen subset of \\( A \\times A \\): “less than”, “same birthday as”, “divides”. Three properties — reflexive, symmetric, transitive — mark out the royal family: equivalence relations, which split a set into clean, non-overlapping classes.",
+      "keywords": [
+        "relation",
+        "reflexive",
+        "symmetric",
+        "transitive",
+        "equivalence relation",
+        "equivalence class",
+        "partition"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/relations-and-equivalence-relations.html"
+    },
+    {
+      "key": "t08/functions-and-mappings",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Functions and Mappings",
+      "n": 11,
+      "summary": "A function \\( f: A \\rightarrow B \\) assigns EXACTLY ONE output to each input — the rule that turns relations into machines, and the object every formula, model and algorithm is built from.",
+      "keywords": [
+        "function",
+        "domain",
+        "codomain",
+        "range",
+        "composition",
+        "mapping"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/functions-and-mappings.html"
+    },
+    {
+      "key": "t08/injective-surjective-and-bijective-functions",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Injective, Surjective and Bijective Functions",
+      "n": 12,
+      "summary": "Three quality labels for functions: injective = no two inputs share an output; surjective = every output gets used; bijective = both — a perfect pairing with an undo button.",
+      "keywords": [
+        "injective",
+        "one-to-one",
+        "surjective",
+        "onto",
+        "bijective",
+        "inverse function"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/injective-surjective-and-bijective-functions.html"
+    },
+    {
+      "key": "t08/mathematical-proof-techniques",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Mathematical Proof Techniques",
+      "n": 13,
+      "summary": "Five ways to convince: prove it directly, prove its contrapositive, assume the opposite and hit a contradiction, kill a universal claim with one counterexample, or split into cases.",
+      "keywords": [
+        "proof",
+        "direct proof",
+        "contradiction",
+        "counterexample",
+        "contrapositive",
+        "proof by cases"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/mathematical-proof-techniques.html"
+    },
+    {
+      "key": "t08/mathematical-induction",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Mathematical Induction",
+      "n": 14,
+      "summary": "Prove the first domino falls (base case), then prove each domino topples the next (inductive step) — and every domino falls. The workhorse behind all “for every n” claims.",
+      "keywords": [
+        "mathematical induction",
+        "base case",
+        "inductive step",
+        "domino",
+        "sum formula",
+        "hypothesis"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/mathematical-induction.html"
+    },
+    {
+      "key": "t08/counting-principles",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Counting Principles",
+      "n": 15,
+      "summary": "Two moves count almost everything: AND means multiply (product rule), OR means add (sum rule) — and inclusion-exclusion repairs the double counting when the OR-overlap is real.",
+      "keywords": [
+        "sum rule",
+        "product rule",
+        "inclusion-exclusion",
+        "counting",
+        "tree diagram",
+        "product rule counting"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/counting-principles.html"
+    },
+    {
+      "key": "t08/permutations-and-combinations",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Permutations and Combinations",
+      "n": 16,
+      "summary": "Choosing r items from n: order matters and it is a permutation \\( P(n, r) = \\frac{n!}{(n-r)!} \\); order does not and it is a combination \\( C(n, r) = \\frac{n!}{r!(n-r)!} \\).",
+      "keywords": [
+        "permutation",
+        "combination",
+        "factorial",
+        "binomial coefficient",
+        "order matters",
+        "pascal"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/permutations-and-combinations.html"
+    },
+    {
+      "key": "t08/pigeonhole-principle",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Pigeonhole Principle",
+      "n": 17,
+      "summary": "Put \\( n + 1 \\) pigeons into n holes and two pigeons must share. It cannot tell you WHERE the collision is — only that one must exist. The birthday paradox is this principle in probability clothes.",
+      "keywords": [
+        "pigeonhole principle",
+        "birthday paradox",
+        "collision",
+        "generalized pigeonhole",
+        "existence proof",
+        "hashing"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/pigeonhole-principle.html"
+    },
+    {
+      "key": "t08/recurrence-relations",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Recurrence Relations",
+      "n": 18,
+      "summary": "A recurrence defines term n from earlier terms: Fibonacci adds the last two, Hanoi doubles and adds one, geometric growth multiplies. Add initial conditions and the whole sequence is determined.",
+      "keywords": [
+        "recurrence",
+        "initial condition",
+        "fibonacci",
+        "closed form",
+        "towers of hanoi",
+        "geometric growth"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/recurrence-relations.html"
+    },
+    {
+      "key": "t08/sequences-and-series",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Sequences and Series",
+      "n": 19,
+      "summary": "A sequence lists terms by a rule; a series adds them up. Arithmetic sequences step by \\(d\\), geometric ones multiply by \\(r\\) — and each has a one-line sum formula that skips the addition entirely.",
+      "keywords": [
+        "sequence",
+        "series",
+        "arithmetic sequence",
+        "geometric sequence",
+        "partial sum",
+        "sum formula"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/sequences-and-series.html"
+    },
+    {
+      "key": "t08/introduction-to-graph-theory",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Introduction to Graph Theory",
+      "n": 20,
+      "summary": "A graph is dots (vertices) and lines (edges) — the simplest possible model of any relationship network. Born in 1736 when Euler proved you cannot walk all seven Königsberg bridges once.",
+      "keywords": [
+        "graph",
+        "vertices",
+        "edges",
+        "königsberg bridges",
+        "euler",
+        "network modeling"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/introduction-to-graph-theory.html"
+    },
+    {
+      "key": "t08/vertices-and-edges",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Vertices and Edges",
+      "n": 21,
+      "summary": "The vocabulary lesson: degree counts an edge's endpoints at a vertex, adjacency means sharing an edge, and the handshaking lemma \\( \\sum \\text{deg} = 2|E| \\) ties it all together.",
+      "keywords": [
+        "vertex",
+        "edge",
+        "degree",
+        "adjacent",
+        "handshaking lemma",
+        "isolated vertex"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/vertices-and-edges.html"
+    },
+    {
+      "key": "t08/directed-and-undirected-graphs",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Directed and Undirected Graphs",
+      "n": 22,
+      "summary": "Undirected edges are two-way streets (friendships); directed edges are one-way arrows (follows, links, prerequisites). Arrows split degree into in-degree and out-degree.",
+      "keywords": [
+        "directed graph",
+        "digraph",
+        "in-degree",
+        "out-degree",
+        "undirected graph",
+        "symmetric relation"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/directed-and-undirected-graphs.html"
+    },
+    {
+      "key": "t08/weighted-graphs",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Weighted Graphs",
+      "n": 23,
+      "summary": "Put numbers on the edges — kilometers, prices, minutes — and every question becomes “cheapest how?”. A path's weight is the sum of its edges, and the shortest path minimizes that sum.",
+      "keywords": [
+        "weighted graph",
+        "edge weight",
+        "path weight",
+        "cost",
+        "shortest path",
+        "network"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/weighted-graphs.html"
+    },
+    {
+      "key": "t08/degree-paths-and-cycles",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Degree, Paths and Cycles",
+      "n": 24,
+      "summary": "Walks wander, paths never repeat a vertex, cycles return home. Degrees and these route notions decide the deep questions — including Euler's: when can you trace every edge exactly once?",
+      "keywords": [
+        "walk",
+        "path",
+        "cycle",
+        "euler circuit",
+        "eulerian graph",
+        "connected"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/degree-paths-and-cycles.html"
+    },
+    {
+      "key": "t08/connected-graphs",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Connected Graphs",
+      "n": 25,
+      "summary": "Connected means every vertex reaches every other. Edges can be removed until the graph shatters into components — and a single critical edge (a bridge) can split the whole network.",
+      "keywords": [
+        "connected graph",
+        "connected component",
+        "bridge",
+        "cut edge",
+        "disconnect",
+        "reachability"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/connected-graphs.html"
+    },
+    {
+      "key": "t08/trees-and-binary-trees",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Trees and Binary Trees",
+      "n": 26,
+      "summary": "A tree is a graph with no wasted motion: connected, no cycles, exactly \\( n - 1 \\) edges — the skeleton of file systems, org charts and expressions. Binary trees cap each node at two children.",
+      "keywords": [
+        "tree",
+        "acyclic",
+        "binary tree",
+        "root",
+        "leaf",
+        "height",
+        "hierarchy"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/trees-and-binary-trees.html"
+    },
+    {
+      "key": "t08/spanning-trees",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Spanning Trees",
+      "n": 27,
+      "summary": "Keep every vertex, drop edges until only a tree remains. When edges have costs, the greedy Kruskal algorithm walks through them cheapest-first and builds the minimum spanning tree.",
+      "keywords": [
+        "spanning tree",
+        "minimum spanning tree",
+        "kruskal",
+        "greedy algorithm",
+        "cut property",
+        "cayley"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/spanning-trees.html"
+    },
+    {
+      "key": "t08/bfs-and-dfs",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "BFS and DFS",
+      "n": 28,
+      "summary": "Two systematic tours of a graph: BFS sweeps outward level by level with a QUEUE (and finds shortest paths); DFS dives deep and backtracks with a STACK. Both cost \\( O(V + E) \\).",
+      "keywords": [
+        "bfs",
+        "dfs",
+        "queue",
+        "stack",
+        "traversal",
+        "time complexity",
+        "visited set"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/bfs-and-dfs.html"
+    },
+    {
+      "key": "t08/shortest-path-algorithms",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Shortest Path Algorithms",
+      "n": 29,
+      "summary": "Unweighted? BFS layers it. Non-negative weights? Dijkstra greedily settles. Negative weights? Bellman-Ford relaxes everything \\( |V| - 1 \\) times. Match the algorithm to the weight regime.",
+      "keywords": [
+        "shortest path",
+        "bfs shortest path",
+        "dijkstra",
+        "bellman-ford",
+        "negative weights",
+        "distance"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/shortest-path-algorithms.html"
+    },
+    {
+      "key": "t08/dijkstras-algorithm",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Dijkstra's Algorithm",
+      "n": 30,
+      "summary": "Grow a cheapest-path tree from the source: each round, settle the unsettled vertex with the smallest tentative distance and relax its edges. A distance table fills column by column — with non-negative weights, the greedy is provably perfect.",
+      "keywords": [
+        "dijkstra",
+        "priority queue",
+        "relaxation",
+        "shortest path tree",
+        "greedy algorithm",
+        "distance table"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/dijkstras-algorithm.html"
+    },
+    {
+      "key": "t08/adjacency-matrices-and-lists",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Adjacency Matrices and Lists",
+      "n": 31,
+      "summary": "Two ways to store a graph: a \\( V \\times V \\) grid of 0/1 cells (fast lookups, \\( O(V^2) \\) space) or a neighbor list per vertex (lean \\( O(V + E) \\) space). Structure chooses the container.",
+      "keywords": [
+        "adjacency matrix",
+        "adjacency list",
+        "space complexity",
+        "sparse graph",
+        "walk counting",
+        "row sum"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/adjacency-matrices-and-lists.html"
+    },
+    {
+      "key": "t08/boolean-algebra",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Boolean Algebra",
+      "n": 32,
+      "summary": "True/false values form their own algebra: AND, OR, NOT and XOR obey simplification laws — absorption, De Morgan, idempotence — that let engineers shrink circuits and conditions.",
+      "keywords": [
+        "boolean algebra",
+        "bitwise operations",
+        "and or not xor",
+        "de morgan",
+        "absorption",
+        "logic gates",
+        "bitmask"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/boolean-algebra.html"
+    },
+    {
+      "key": "t08/applications-in-ai-and-computer-science",
+      "topicId": "t08",
+      "topicShort": "Discrete Math",
+      "title": "Applications in AI and Computer Science",
+      "n": 33,
+      "summary": "The capstone: how logic, sets, counting and graphs become recommender systems, routers, crawlers, knowledge graphs and the circuits every computation ultimately runs on.",
+      "keywords": [
+        "applications",
+        "recommendation systems",
+        "graph algorithms",
+        "search space",
+        "knowledge graphs",
+        "neural networks",
+        "complexity"
+      ],
+      "file": "topics/08-discrete-mathematics-graph-theory/concepts/applications-in-ai-and-computer-science.html"
+    },
+    {
+      "key": "t09/introduction-to-stochastic-processes",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Introduction to Stochastic Processes",
+      "n": 1,
+      "summary": "A die roll is a photo; a stochastic process is a movie — randomness that unfolds over time, one random variable at a time.",
+      "keywords": [
+        "stochastic process",
+        "random variables",
+        "index set",
+        "time",
+        "sample path",
+        "ensemble",
+        "state"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/introduction-to-stochastic-processes.html"
+    },
+    {
+      "key": "t09/deterministic-vs-stochastic-systems",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Deterministic vs Stochastic Systems",
+      "n": 2,
+      "summary": "Same input, same output — or same input, a whole distribution of outputs? That single distinction shapes everything about modeling and prediction.",
+      "keywords": [
+        "deterministic",
+        "stochastic",
+        "randomness",
+        "uncertainty",
+        "recursion",
+        "noise",
+        "fixed point"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/deterministic-vs-stochastic-systems.html"
+    },
+    {
+      "key": "t09/random-processes",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Random Processes",
+      "n": 3,
+      "summary": "Meet the process zoo: independent noise, persistent walks, mean-reverting wobbles — distinguished by how one time remembers another.",
+      "keywords": [
+        "random process",
+        "ensemble",
+        "mean function",
+        "independent",
+        "persistence",
+        "mean reversion",
+        "autocorrelation"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/random-processes.html"
+    },
+    {
+      "key": "t09/discrete-time-and-continuous-time-processes",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Discrete-Time and Continuous-Time Processes",
+      "n": 4,
+      "summary": "Does time tick or flow? Steps give chains you can sum over; continuous time gives rates you must integrate — two grammars for the same randomness.",
+      "keywords": [
+        "discrete time",
+        "continuous time",
+        "steps",
+        "rates",
+        "index set",
+        "jump",
+        "sum",
+        "integral"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/discrete-time-and-continuous-time-processes.html"
+    },
+    {
+      "key": "t09/state-spaces",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "State Spaces",
+      "n": 5,
+      "summary": "Before modeling randomness, decide where it is allowed to live: a short list of states, all the integers, or the whole real line.",
+      "keywords": [
+        "state space",
+        "finite",
+        "countable",
+        "continuous",
+        "states",
+        "values",
+        "modeling"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/state-spaces.html"
+    },
+    {
+      "key": "t09/markov-processes-and-markov-property",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Markov Processes and Markov Property",
+      "n": 6,
+      "summary": "The present is all you need: a Markov process forgets its history because its future probabilities depend only on where it is now.",
+      "keywords": [
+        "markov property",
+        "memoryless",
+        "conditional probability",
+        "state",
+        "future",
+        "history",
+        "markov process"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/markov-processes-and-markov-property.html"
+    },
+    {
+      "key": "t09/markov-chains",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Markov Chains",
+      "n": 7,
+      "summary": "A Markov chain is a Markov process on a finite state list — the whole machine is one square table of next-state probabilities.",
+      "keywords": [
+        "markov chain",
+        "transition matrix",
+        "states",
+        "distribution evolution",
+        "weather",
+        "simulation",
+        "finite"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/markov-chains.html"
+    },
+    {
+      "key": "t09/transition-probability-matrices",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Transition Probability Matrices",
+      "n": 8,
+      "summary": "One square table, rows summing to 1, holds the entire one-step law of the chain — and its powers hold every multi-step law.",
+      "keywords": [
+        "transition matrix",
+        "stochastic matrix",
+        "rows sum to 1",
+        "matrix power",
+        "n-step",
+        "entries",
+        "probability"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/transition-probability-matrices.html"
+    },
+    {
+      "key": "t09/state-transition-diagrams",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "State Transition Diagrams",
+      "n": 9,
+      "summary": "Draw the chain: circles for states, arrows for moves, arrow labels for probabilities — the matrix you can see.",
+      "keywords": [
+        "state diagram",
+        "nodes",
+        "edges",
+        "arrows",
+        "self-loop",
+        "outgoing probabilities",
+        "transition"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/state-transition-diagrams.html"
+    },
+    {
+      "key": "t09/absorbing-markov-chains",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Absorbing Markov Chains",
+      "n": 10,
+      "summary": "Some states are traps — enter and you never leave. Gambler's ruin asks the two great questions: will I be trapped, and how long until it happens?",
+      "keywords": [
+        "absorbing state",
+        "gambler's ruin",
+        "absorption probability",
+        "expected time",
+        "trap",
+        "hitting",
+        "random walk"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/absorbing-markov-chains.html"
+    },
+    {
+      "key": "t09/stationary-distributions",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Stationary Distributions",
+      "n": 11,
+      "summary": "Leave a chain running long enough and its distribution stops changing — the fixed point of \\( \\pi P = \\pi \\) that forgets where you started.",
+      "keywords": [
+        "stationary distribution",
+        "equilibrium",
+        "long-run",
+        "fixed point",
+        "convergence",
+        "mixing",
+        "eigenvector"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/stationary-distributions.html"
+    },
+    {
+      "key": "t09/random-walks",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Random Walks",
+      "n": 12,
+      "summary": "Flip a coin, take a step right or left, repeat — the simplest accumulation of randomness, and the seed of diffusion, finance and testing.",
+      "keywords": [
+        "random walk",
+        "steps",
+        "drift",
+        "diffusion",
+        "square root",
+        "sigma sqrt n",
+        "position",
+        "fluctuation"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/random-walks.html"
+    },
+    {
+      "key": "t09/hidden-markov-models",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Hidden Markov Models",
+      "n": 13,
+      "summary": "You cannot see the state — only noisy clues. HMMs run a Markov chain under a blanket and infer it, one observation at a time.",
+      "keywords": [
+        "hidden markov model",
+        "emission",
+        "observation",
+        "forward algorithm",
+        "inference",
+        "hidden state",
+        "posterior"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/hidden-markov-models.html"
+    },
+    {
+      "key": "t09/poisson-processes",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Poisson Processes",
+      "n": 14,
+      "summary": "Random events ticking in continuous time at a constant rate — arrivals, clicks, decays — counted by the Poisson distribution and paced by exponential gaps.",
+      "keywords": [
+        "poisson process",
+        "arrival",
+        "rate",
+        "exponential",
+        "counting process",
+        "memoryless",
+        "lambda"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/poisson-processes.html"
+    },
+    {
+      "key": "t09/birth-death-processes",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Birth-Death Processes",
+      "n": 15,
+      "summary": "A population that randomly grows by one or shrinks by one — the continuous-time counter-model behind queues, epidemics and capacity planning.",
+      "keywords": [
+        "birth-death",
+        "birth rate",
+        "death rate",
+        "queue",
+        "population",
+        "steady state",
+        "traffic intensity"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/birth-death-processes.html"
+    },
+    {
+      "key": "t09/applications-in-machine-learning",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Applications in Machine Learning",
+      "n": 16,
+      "summary": "Where Markov thinking powers ML: language models, RL environments, MCMC sampling, sequence tagging and recommender co-visitation.",
+      "keywords": [
+        "machine learning",
+        "markov",
+        "sequence model",
+        "MCMC",
+        "reinforcement learning",
+        "bigram",
+        "maximum likelihood"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/applications-in-machine-learning.html"
+    },
+    {
+      "key": "t09/introduction-to-numerical-methods",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Introduction to Numerical Methods",
+      "n": 17,
+      "summary": "Some equations have no formula for their answer. Numerical methods replace closed forms with honest, fast, controllable approximations.",
+      "keywords": [
+        "numerical methods",
+        "approximation",
+        "algorithm",
+        "tolerance",
+        "iteration",
+        "closed form",
+        "computation"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/introduction-to-numerical-methods.html"
+    },
+    {
+      "key": "t09/numerical-errors",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Numerical Errors",
+      "n": 18,
+      "summary": "Two enemies, two weapons: truncation error from cutting an infinite process short, rounding error from finite decimal storage.",
+      "keywords": [
+        "truncation error",
+        "rounding error",
+        "taylor series",
+        "approximation",
+        "order",
+        "big-o",
+        "accuracy"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/numerical-errors.html"
+    },
+    {
+      "key": "t09/absolute-and-relative-errors",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Absolute and Relative Errors",
+      "n": 19,
+      "summary": "How wrong is it — and how wrong is that, given the size of the thing? Two rulers for two different questions.",
+      "keywords": [
+        "absolute error",
+        "relative error",
+        "percent error",
+        "accuracy",
+        "scale",
+        "measurement",
+        "tolerance"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/absolute-and-relative-errors.html"
+    },
+    {
+      "key": "t09/floating-point-representation",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Floating-Point Representation",
+      "n": 20,
+      "summary": "Computers store numbers as sign, exponent, mantissa — a slide rule with 53 honest digits, whose rounding quirks you can predict and dodge.",
+      "keywords": [
+        "floating point",
+        "mantissa",
+        "exponent",
+        "rounding",
+        "machine epsilon",
+        "double",
+        "cancellation"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/floating-point-representation.html"
+    },
+    {
+      "key": "t09/root-finding-methods",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Root-Finding Methods",
+      "n": 21,
+      "summary": "Solve \\( f(x) = 0 \\) when algebra cannot: bracket it safely or chase it quickly — every method is a trade between guarantees and speed.",
+      "keywords": [
+        "root finding",
+        "bracketing",
+        "sign change",
+        "convergence",
+        "tolerance",
+        "iteration",
+        "fixed point"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/root-finding-methods.html"
+    },
+    {
+      "key": "t09/bisection-method",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Bisection Method",
+      "n": 22,
+      "summary": "Cut the bracket in half, keep the half with the sign change, repeat — the slowest root-finder that can never fail.",
+      "keywords": [
+        "bisection",
+        "midpoint",
+        "bracket",
+        "halving",
+        "sign change",
+        "guaranteed",
+        "linear convergence"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/bisection-method.html"
+    },
+    {
+      "key": "t09/regula-falsi-method",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Regula Falsi Method",
+      "n": 23,
+      "summary": "Bisection's smarter cousin: instead of the midpoint, cut the bracket where the straight line through its endpoints crosses zero.",
+      "keywords": [
+        "regula falsi",
+        "false position",
+        "chord",
+        "interpolation",
+        "bracketing",
+        "linear",
+        "root finding"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/regula-falsi-method.html"
+    },
+    {
+      "key": "t09/secant-method",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Secant Method",
+      "n": 24,
+      "summary": "Newton without the derivative: draw the line through your last two guesses, jump to its zero — superlinear speed from finite differences.",
+      "keywords": [
+        "secant",
+        "finite difference",
+        "two points",
+        "superlinear",
+        "derivative-free",
+        "iteration",
+        "root finding"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/secant-method.html"
+    },
+    {
+      "key": "t09/newton-raphson-method",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Newton-Raphson Method",
+      "n": 25,
+      "summary": "Follow the tangent downhill to the root: the fastest common root-finder, doubling your correct digits every step.",
+      "keywords": [
+        "newton",
+        "tangent",
+        "quadratic convergence",
+        "derivative",
+        "root finding",
+        "iteration",
+        "divergence"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/newton-raphson-method.html"
+    },
+    {
+      "key": "t09/fixed-point-iteration",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Fixed-Point Iteration",
+      "n": 26,
+      "summary": "Rewrite \\( f(x) = 0 \\) as \\( x = g(x) \\) and just... iterate \\( g \\). Whether it converges is one derivative's verdict.",
+      "keywords": [
+        "fixed point",
+        "iteration",
+        "cobweb",
+        "contraction",
+        "g prime",
+        "convergence",
+        "cos x"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/fixed-point-iteration.html"
+    },
+    {
+      "key": "t09/gaussian-elimination",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Gaussian Elimination",
+      "n": 27,
+      "summary": "Sweep down the matrix wiping columns with row operations, then climb back up substituting — the \\( n^3 \\) engine that solves every linear system.",
+      "keywords": [
+        "gaussian elimination",
+        "row operations",
+        "pivot",
+        "back substitution",
+        "forward elimination",
+        "linear system",
+        "triangular"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/gaussian-elimination.html"
+    },
+    {
+      "key": "t09/gauss-jordan-elimination",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Gauss-Jordan Elimination",
+      "n": 28,
+      "summary": "Keep sweeping until the matrix is the identity — no back substitution, and the inverse falls out for free.",
+      "keywords": [
+        "gauss-jordan",
+        "reduced row echelon",
+        "rref",
+        "identity",
+        "inverse matrix",
+        "elimination",
+        "pivot"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/gauss-jordan-elimination.html"
+    },
+    {
+      "key": "t09/lu-decomposition",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "LU Decomposition",
+      "n": 29,
+      "summary": "Store Gaussian elimination as two matrices \\( A = LU \\) — factor once, then solve any number of right-hand sides cheaply.",
+      "keywords": [
+        "lu decomposition",
+        "doolittle",
+        "lower triangular",
+        "upper triangular",
+        "forward substitution",
+        "factorization",
+        "reuse"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/lu-decomposition.html"
+    },
+    {
+      "key": "t09/jacobi-iterative-method",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Jacobi Iterative Method",
+      "n": 30,
+      "summary": "Solve big linear systems by guessing, updating every unknown from the old guess simultaneously, and letting errors melt away — when the matrix allows it.",
+      "keywords": [
+        "jacobi",
+        "iterative solver",
+        "diagonal dominance",
+        "spectral radius",
+        "residual",
+        "convergence",
+        "sparse"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/jacobi-iterative-method.html"
+    },
+    {
+      "key": "t09/gauss-seidel-method",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Gauss-Seidel Method",
+      "n": 31,
+      "summary": "Jacobi, but greedier: use each fresh value the moment it is computed — same idea, usually double the convergence speed.",
+      "keywords": [
+        "gauss-seidel",
+        "successive",
+        "in-place",
+        "convergence",
+        "spectral radius",
+        "iterative",
+        "residual"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/gauss-seidel-method.html"
+    },
+    {
+      "key": "t09/numerical-interpolation",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Numerical Interpolation",
+      "n": 32,
+      "summary": "Draw the unique smooth curve through your data points and read between them — the art of guessing in between, honestly.",
+      "keywords": [
+        "interpolation",
+        "knots",
+        "polynomial",
+        "lagrange",
+        "newton",
+        "extrapolation",
+        "uniqueness"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/numerical-interpolation.html"
+    },
+    {
+      "key": "t09/newtons-interpolation",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Newton's Interpolation",
+      "n": 33,
+      "summary": "Build the interpolating polynomial from divided differences — a form you can extend with a new data point without starting over.",
+      "keywords": [
+        "newton",
+        "divided differences",
+        "nested form",
+        "incremental",
+        "coefficients",
+        "interpolation",
+        "polynomial"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/newtons-interpolation.html"
+    },
+    {
+      "key": "t09/lagrange-interpolation",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Lagrange Interpolation",
+      "n": 34,
+      "summary": "One closed formula for the unique interpolating polynomial: basis functions that are 1 at their own knot and 0 at all the others.",
+      "keywords": [
+        "lagrange",
+        "basis polynomial",
+        "cardinal",
+        "weights",
+        "uniqueness",
+        "runge",
+        "interpolation"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/lagrange-interpolation.html"
+    },
+    {
+      "key": "t09/numerical-differentiation",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Numerical Differentiation",
+      "n": 35,
+      "summary": "Differentiate from samples: slope of a short secant — forward is simple but skewed, central is the quiet genius that cancels the leading error.",
+      "keywords": [
+        "finite difference",
+        "forward difference",
+        "central difference",
+        "step size",
+        "truncation",
+        "rounding",
+        "derivative"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/numerical-differentiation.html"
+    },
+    {
+      "key": "t09/numerical-integration",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Numerical Integration",
+      "n": 36,
+      "summary": "Areas without antiderivatives: slice the region, replace curves with simple shapes, and let the method order decide how fast the slices shrink.",
+      "keywords": [
+        "numerical integration",
+        "quadrature",
+        "riemann",
+        "trapezoid",
+        "simpson",
+        "panel",
+        "error order"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/numerical-integration.html"
+    },
+    {
+      "key": "t09/trapezoidal-rule",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Trapezoidal Rule",
+      "n": 37,
+      "summary": "Connect the dots with straight lines and add up the little trapezoids — the simplest serious quadrature, with an error formula you can hold.",
+      "keywords": [
+        "trapezoidal rule",
+        "composite",
+        "h/2",
+        "error bound",
+        "second derivative",
+        "quadrature",
+        "linear"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/trapezoidal-rule.html"
+    },
+    {
+      "key": "t09/simpsons-rule",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Simpson's Rule",
+      "n": 38,
+      "summary": "Throw a parabola through every three points and integrate the parabolas — fourth-order accuracy from the same samples.",
+      "keywords": [
+        "simpson",
+        "parabola",
+        "1-4-2-1",
+        "fourth order",
+        "even panels",
+        "quadrature",
+        "exact"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/simpsons-rule.html"
+    },
+    {
+      "key": "t09/numerical-optimization",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Numerical Optimization",
+      "n": 39,
+      "summary": "Find the minimum when calculus stalls: walk downhill along the (numerical) gradient, and let the step size — not enthusiasm — decide survival.",
+      "keywords": [
+        "gradient descent",
+        "learning rate",
+        "local minimum",
+        "steepest descent",
+        "step size",
+        "convergence",
+        "numerical optimization"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/numerical-optimization.html"
+    },
+    {
+      "key": "t09/applications-in-ai-and-data-science",
+      "topicId": "t09",
+      "topicShort": "Stochastic & Numerical",
+      "title": "Applications in AI and Data Science",
+      "n": 40,
+      "summary": "Where it all lands: regression fitted by the normal equations or by descent, quadrature behind probabilities, and floating point behind everything.",
+      "keywords": [
+        "least squares",
+        "regression",
+        "normal equations",
+        "machine learning",
+        "data science",
+        "quadrature",
+        "numerics"
+      ],
+      "file": "topics/09-stochastic-processes-numerical-methods/concepts/applications-in-ai-and-data-science.html"
+    }
+  ]
+}

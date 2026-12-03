@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability Theory — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="topic" data-topic="t03" data-depth="2">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <section class="topic-hero" id="topic-hero" style="--tacc:#e8c96a;--tsoft:rgba(232,201,106,0.16)"></section>
+  <div class="row-flex mb-3" id="topic-start"></div>
+  <div class="filter-chips" id="filter-chips">
+    <button class="chip on" data-f="all">All concepts</button>
+    <button class="chip" data-f="todo">Not mastered</button>
+    <button class="chip" data-f="done">Mastered</button>
+  </div>
+  <div class="concept-list" id="concept-list"></div>
+  <div class="topic-nav-bottom" id="topic-nav-bottom"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="topic-data">{"id":"t03","label":"Topic 03","short":"Probability","title":"Probability Theory","description":"Reasoning under uncertainty: from coin flips to Bayes' theorem — how machines quantify belief and learn from noisy data.","accent":"#e8c96a","status":"live","planned":[],"concepts":[{"key":"t03/random-experiments-and-sample-spaces","slug":"random-experiments-and-sample-spaces","title":"Random Experiments and Sample Spaces","n":1,"summary":"The setup of all probability: repeatable uncertain processes, and the set of every possible outcome they could produce."},{"key":"t03/events-and-event-types","slug":"events-and-event-types","title":"Events and Event Types","n":2,"summary":"Subsets of the sample space — simple, compound, mutually exclusive, complementary — the objects probabilities attach to."},{"key":"t03/set-operations-in-probability","slug":"set-operations-in-probability","title":"Set Operations in Probability","n":3,"summary":"Union, intersection, complement and De Morgan's laws — the algebra that combines event claims correctly."},{"key":"t03/probability-axioms","slug":"probability-axioms","title":"Probability Axioms","n":4,"summary":"Three rules from Kolmogorov that make all probability computations legal: non-negativity, certainty = 1, and additivity."},{"key":"t03/classical-and-empirical-probability","slug":"classical-and-empirical-probability","title":"Classical and Empirical Probability","n":5,"summary":"Two ways to assign probabilities: by symmetry reasoning (classical) or by counting observed frequencies (empirical)."},{"key":"t03/conditional-probability","slug":"conditional-probability","title":"Conditional Probability","n":6,"summary":"Probability updated by knowledge: \\(P(A\\mid B)\\) re-weights the sample space to the world where B happened."},{"key":"t03/independent-and-dependent-events","slug":"independent-and-dependent-events","title":"Independent and Dependent Events","n":7,"summary":"When knowledge changes nothing (independence) versus everything (dependence) — and why drawing without replacement breaks symmetry."},{"key":"t03/addition-and-multiplication-rules","slug":"addition-and-multiplication-rules","title":"Addition and Multiplication Rules","n":8,"summary":"The two master formulas of probability arithmetic: how to combine events with OR (add, minus overlap) and with AND (multiply, via conditionals)."},{"key":"t03/total-probability-theorem","slug":"total-probability-theorem","title":"Total Probability Theorem","n":9,"summary":"Splitting the world into cases: average conditional probabilities weighted by how likely each case is."},{"key":"t03/bayes-theorem","slug":"bayes-theorem","title":"Bayes' Theorem","n":10,"summary":"The inversion formula: updating beliefs about causes after observing effects — the mathematics of learning from evidence."},{"key":"t03/random-variables","slug":"random-variables","title":"Random Variables","n":11,"summary":"Numbers assigned to outcomes — the bridge from random experiments to the mathematics of functions and distributions."},{"key":"t03/discrete-and-continuous-random-variables","slug":"discrete-and-continuous-random-variables","title":"Discrete and Continuous Random Variables","n":12,"summary":"Two regimes of randomness: countable values summed via PMFs versus interval values integrated via PDFs."},{"key":"t03/pmf-pdf-and-cdf","slug":"pmf-pdf-and-cdf","title":"PMF, PDF and CDF","n":13,"summary":"The three descriptions of a random variable's behavior: point masses, densities, and the universal cumulative curve."},{"key":"t03/expected-value","slug":"expected-value","title":"Expected Value","n":14,"summary":"The probability-weighted average of a random variable — the long-run center of gravity of randomness."},{"key":"t03/variance-and-standard-deviation","slug":"variance-and-standard-deviation","title":"Variance and Standard Deviation","n":15,"summary":"How spread out is randomness? The average squared distance from the mean, and its square-root back into real units."},{"key":"t03/covariance-and-correlation","slug":"covariance-and-correlation","title":"Covariance and Correlation","n":16,"summary":"Do two variables move together? Covariance measures co-movement; correlation rescales it to a pure −1…+1 strength."},{"key":"t03/joint-and-marginal-probability","slug":"joint-and-marginal-probability","title":"Joint and Marginal Probability","n":17,"summary":"Two things at once: joint probabilities for combinations, marginals for each variable alone — summing tables into portraits."},{"key":"t03/conditional-distributions","slug":"conditional-distributions","title":"Conditional Distributions","n":18,"summary":"A variable's behavior WITHIN one slice of another: each table row renormalized into its own full distribution."},{"key":"t03/law-of-large-numbers","slug":"law-of-large-numbers","title":"Law of Large Numbers","n":19,"summary":"Why averages calm down: sample means converge to the true mean as data accumulates — the theorem that makes data trustworthy."},{"key":"t03/central-limit-theorem","slug":"central-limit-theorem","title":"Central Limit Theorem","n":20,"summary":"Sum enough randomness and it turns Gaussian — no matter where it started: the most astonishing theorem in statistics."},{"key":"t03/probability-in-ai-and-ml","slug":"probability-in-ai-and-ml","title":"Probability in AI and ML","n":21,"summary":"The synthesis: classifiers, language models, diffusion models and loss functions are all probability machines — the whole subject assembled."}]}</script>
+<script src="../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../curriculum/concept-index.js?v=2"></script>
+<script src="../../curriculum/curriculum.js?v=2"></script>
+<script src="../../global/js/utilities.js?v=2"></script>
+<script src="../../global/js/storage.js?v=2"></script>
+<script src="../../global/js/theme.js?v=2"></script>
+<script src="../../global/js/progress.js?v=2"></script>
+<script src="../../global/js/navigation.js?v=2"></script>
+<script src="../../global/js/search.js?v=2"></script>
+<script src="../../global/js/quiz.js?v=2"></script>
+<script src="../../global/js/viz-engine.js?v=2"></script>
+<script src="visualizations/experiments.js?v=2"></script>
+<script src="visualizations/variables.js?v=2"></script>
+<script src="script.js?v=2"></script>
+<script src="../../global/js/app.js?v=2"></script>
+</body>
+</html>

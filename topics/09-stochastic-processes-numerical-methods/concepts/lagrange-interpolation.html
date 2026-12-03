@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagrange Interpolation — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t09/lagrange-interpolation","topicId":"t09","topicShort":"Stochastic & Numerical","topicTitle":"Stochastic Processes and Numerical Methods","title":"Lagrange Interpolation","summary":"One closed formula for the unique interpolating polynomial: basis functions that are 1 at their own knot and 0 at all the others.","n":34,"total":40,"minutes":20,"definition":"<strong>Lagrange interpolation<\/strong> writes the interpolant directly as \\( p(x) = \\sum_i y_i L_i(x) \\) with basis functions \\( L_i(x) = \\prod_{j \\ne i} \\frac{x - x_j}{x_i - x_j} \\). Each \\( L_i \\) is a <strong>cardinal basis<\/strong>: exactly 1 at knot \\( i \\), exactly 0 at every other knot — so \\( p \\) passes through all the data by construction. By the uniqueness theorem this is THE degree-\\( n \\) interpolant: same polynomial as Newton's form, different packaging.","analogy":"A spotlight per data point: spotlight \\( i \\) illuminates only its own nail (1 there) and leaves the others dark (0 there). The curve is the sum of \\( y_i \\) times each spotlight's pattern. Move the evaluation point and the spotlights redistribute smoothly — the weights are the drama, the \\( y_i \\) are just heights.","why":"Lagrange's formula is the one-liner that proves interpolation EXISTS and is unique — no table, no recursion. Its basis view powers the theory of quadrature (Simpson's weights are integrated \\( L_i \\)'s) and numerical differentiation, and its weights expose interpolation's pathologies (negative weights, Runge blow-ups) more transparently than any other form.","when":"Used for one-shot evaluation on a fixed small knot set, for deriving integration/differentiation formulas (integrate or differentiate the basis), and for theoretical analysis of interpolation error and stability.","applications":["Simpson's rule derivation: integrating Lagrange quadratics over triples of knots","Finite-difference stencils: differentiating \\( L_i \\) gives derivative weights","Computer graphics: cubic-Hermite and cardinal spline theory descends from cardinal bases","Quick table interpolation with a fixed small dataset"],"how":["For each knot \\( i \\), form \\( L_i(x) = \\prod_{j \\ne i} (x - x_j)/(x_i - x_j) \\) — skip \\( j = i \\).","Verify the cardinal property: plug in \\( x = x_k \\) — every factor of \\( L_i \\) with \\( j = k \\) becomes 0 unless \\( k = i \\).","Combine: \\( p(x) = \\sum y_i L_i(x) \\) — no table needed, one formula.","Evaluate at \\( x_e \\): compute each \\( L_i(x_e) \\) and take the (signed) weighted sum.","Watch the weights: they should mostly lie in \\( [0, 1] \\) and sum to 1; wild or negative weights signal oscillation risk (Runge)."],"math":[{"f":"$$L_i(x) = \\prod_{j \\ne i} \\frac{x - x_j}{x_i - x_j}$$","e":"The basis builder: the numerator's factor \\( (x - x_j) \\) zeroes \\( L_i \\) at every OTHER knot; the denominator rescales so \\( L_i(x_i) = 1 \\). Three knots \\( (0,1), (1,3), (2,2) \\): \\( L_1(x) = \\frac{x(x-2)}{(1)(1-2)} = -x(x-2) \\)."},{"f":"$$p(0.5) = 0.375 \\cdot 1 + 0.75 \\cdot 3 + (-0.125) \\cdot 2 = 2.375$$","e":"Full evaluation on the example: \\( L_0(0.5) = \\frac{(0.5-1)(0.5-2)}{(0-1)(0-2)} = 0.375 \\), \\( L_1(0.5) = 0.75 \\), \\( L_2(0.5) = -0.125 \\). The NEGATIVE weight shows the curve dipping below the data span — interpolation is a signed combination, not an average."},{"f":"$$\\sum_i L_i(x) = 1 \\text{ for all } x$$","e":"Partition of unity: interpolating the constant data \\( y_i = 1 \\) must give the constant 1, so the bases sum to 1 everywhere. A built-in sanity check for any hand-computed set of weights — they must total 1 at every \\( x_e \\)."}],"params":[["\\( L_i(x) \\)","cardinal basis: 1 at knot \\( i \\), 0 at the others"],["\\( y_i L_i(x_e) \\)","one knot's contribution to the interpolated value"],["cardinal property","\\( L_i(x_k) = \\delta_{ik} \\): the exactness mechanism"],["partition of unity","\\( \\sum L_i = 1 \\): the weights always total one"],["Runge oscillation","the pathologies of high-degree interpolation on many equispaced knots"]],"examples":[{"q":"Compute \\( L_1(0.5) \\) for knots \\( x = 0, 1, 2 \\).","a":"\\( L_1(x) = -x(x-2) \\): \\( L_1(0.5) = -0.5 \\times (-1.5) = 0.75 \\). Check the cardinality: \\( L_1(1) = 1 \\), \\( L_1(0) = L_1(2) = 0 \\). ✓"},{"q":"Interpolant through \\( (0,1), (1,3), (2,2) \\) evaluated at \\( x = 0.5 \\)?","a":"Weights \\( (0.375, 0.75, -0.125) \\) (sum 1 ✓): \\( p = 0.375 + 2.25 - 0.25 = 2.375 \\) — same value Newton's form gives, as uniqueness demands."},{"q":"What weights does linear interpolation (two knots) give?","a":"\\( L_0(x) = \\frac{x - x_1}{x_0 - x_1} \\), \\( L_1(x) = \\frac{x - x_0}{x_1 - x_0} \\) — the familiar blend \\( (1-t, t) \\). All interpolation formulas reduce to this at two knots."},{"q":"Why do the basis denominators \\( (x_i - x_j) \\) forbid duplicate \\( x \\)-knots?","a":"A repeated \\( x \\) makes a denominator zero (and the problem ill-posed: two \\( y \\)-values at one \\( x \\) force a vertical segment — no function passes through both). Distinct \\( x \\)'s are the license to interpolate."}],"mistakes":[{"w":"Including \\( j = i \\) in the basis product.","r":"The factor \\( (x - x_i)/(x_i - x_i) \\) divides by zero. The product runs over ALL OTHER knots only — the exclusion is the definition."},{"w":"Expecting all weights to be positive.","r":"Outside a knot's neighborhood, \\( L_i \\) goes negative (the example's \\( -0.125 \\)). Interpolation is signed — only convex combinations guarantee positivity, and interpolating polynomials are not convex combinations."},{"w":"Using Lagrange's form for growing datasets.","r":"Each new knot rebuilds EVERY basis function. Newton's divided differences append one term — for incremental data, switch forms; the polynomial is the same, the work is not."}],"edge":["Integrating the basis functions over knot intervals yields QUADRATURE weights instantly: \\( \\int_0^2 L_0, L_1, L_2 \\) on \\( (0, 0.5, 1) \\) produce Simpson's \\( (1, 4, 1)/6 \\) weights — interpolation and integration are one family.","Lebesgue constants measure how badly Lagrange weights can grow (exponentially for equispaced knots) — the theoretical warning light behind Runge oscillation and the argument for Chebyshev nodes."],"related":["t09/newtons-interpolation","t09/numerical-interpolation","t09/simpsons-rule","t09/numerical-differentiation"],"checklist":["I can build \\( L_i \\) for a small knot set and verify cardinality.","I can evaluate \\( p(x_e) \\) as a signed weighted sum.","I can use \\( \\sum L_i = 1 \\) as a self-check.","I can explain the equivalence of Lagrange and Newton forms.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Knots \\( x = 0, 1, 2 \\): \\( L_1(0.5) = -0.5 \\times (0.5 - 2) = \\) ?","a":0.75,"tol":0.01,"s":"\\( L_1(x) = -x(x-2) \\): at 0.5, \\( -0.5 \\times (-1.5) = 0.75 \\)."},{"t":"num","q":"Through \\( (0,1), (1,3), (2,2) \\): \\( p(0.5) = 0.375 + 2.25 - 0.25 = \\) ?","a":2.375,"tol":0.01,"s":"Signed weights \\( (0.375, 0.75, -0.125) \\): the sum is 2.375."},{"t":"num","q":"Do the weights \\( 0.375 + 0.75 + (-0.125) \\) satisfy partition of unity? Sum = ?","a":1,"tol":0.01,"s":"Exactly 1 — the cardinal bases always total one, a free correctness check."},{"t":"mcq","q":"The Lagrange basis \\( L_i \\) satisfies:","o":["\\( L_i(x_k) = 1 \\) at its own knot and 0 at the others","It sums with the others to \\( x \\)","It is always positive","It depends on the \\( y \\)-values"],"c":0,"s":"Cardinality \\( \\delta_{ik} \\) is the entire mechanism of exact interpolation — and \\( L_i \\) depends only on the \\( x \\)-knots, never the heights."}],"viz":"mv-num-interpolation","viz_params":{},"prev":{"title":"Newton's Interpolation","file":"newtons-interpolation.html"},"next":{"title":"Numerical Differentiation","file":"numerical-differentiation.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/stochastic.js?v=2"></script>
+<script src="../visualizations/numerical.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

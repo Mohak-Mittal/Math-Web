@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higher-Order Derivatives — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t02/higher-order-derivatives","topicId":"t02","topicShort":"Calculus","topicTitle":"Calculus and Matrix Calculus","title":"Higher-Order Derivatives","summary":"Differentiate the derivative again: second derivatives measure curvature — acceleration, bending, and optimization's convexity test.","n":8,"total":25,"minutes":18,"definition":"The <strong>second derivative<\/strong> \\(f''(x)\\) is the derivative of the derivative: how fast the SLOPE is changing. Positive \\(f''\\) = curve bends upward (convex, holds water); negative = bends downward (concave, spills water); sign changes = inflection points. Third, fourth, … derivatives continue the pattern, each describing the change of the one before.","analogy":"Driving again: position's derivative is speed; speed's derivative (second derivative of position) is acceleration — the push you feel into the seat. A curve bending like a valley has positive “acceleration”; a hilltop bends negative.","why":"Second derivatives distinguish what first derivatives cannot: \\(f'(a) = 0\\) could be a minimum, maximum, or neither — \\(f''(a) > 0\\) says minimum (bowl), \\(f''(a) < 0\\) says maximum (dome). In optimization, \\(f''\\) is the Hessian's 1D ancestor, deciding step sizes (Newton's method) and convexity (whether local minima are global).","when":"Used to classify critical points, measure curvature (graphics splines, trajectory smoothing), compute jerk/snap in physics, and in ML: Newton's method and quasi-Newton methods (BFGS) use second-order information to take smarter steps.","applications":["Second-derivative test: classify critical points as min/max/saddle","Convexity checking: \\(f'' \\ge 0\\) everywhere means no local traps","Newton's method: curvature-scaled steps \\(-f/f''\\)","Motion planning: minimizing squared second derivatives gives smooth paths"],"how":["Differentiate once to get \\(f'\\) (slope), then differentiate again for \\(f''\\) (bend).","Read \\(f''\\)'s sign: \\(>0\\) convex (valley-like), \\(<0\\) concave (hill-like).","Classify critical points: \\(f'(a) = 0\\) and \\(f''(a) > 0\\) ⇒ local minimum; \\(f''(a) < 0\\) ⇒ local maximum; \\(f''(a) = 0\\) ⇒ inconclusive (investigate further).","Find inflection points where \\(f''\\) changes sign — the curve switches its bending direction.","In multiple dimensions this generalizes to the Hessian matrix — the matrix of all second partial derivatives."],"math":[{"f":"$$f''(x) = \\frac{d^2 f}{dx^2} = \\frac{d}{dx}\\left(\\frac{df}{dx}\\right)$$","e":"Notation and definition: differentiate twice. For \\(f(x) = x^3\\): \\(f'(x) = 3x^2\\), \\(f''(x) = 6x\\) — slope grows at rate \\(6x\\): bending rightward for \\(x>0\\), leftward for \\(x<0\\), inflection at 0."},{"f":"$$f''(a) > 0 \\wedge f'(a) = 0 \\Rightarrow \\text{local minimum at } a$$","e":"The second-derivative test: flat AND bending up = valley floor. For \\(x^2\\): \\(f'(0)=0\\), \\(f''=2>0\\) ⇒ minimum at 0 ✓. For \\( -x^2\\): \\(f''=-2<0\\) ⇒ maximum ✓. Flat with \\(f''=0\\) (like \\(x^4\\) vs \\(x^3\\)) needs deeper inspection."}],"params":[["\\(f''(x)\\) or \\(\\frac{d^2f}{dx^2}\\)","second derivative: rate of change of the slope = curvature measure"],["convex / concave","\\(f'' \\ge 0\\) (holds water) / \\(f'' \\le 0\\) (spills water)"],["inflection point","where \\(f''\\) changes sign — bending direction flips"],["second-derivative test","classify flat points: \\(f''>0\\) min, \\(f''<0\\) max, \\(f''=0\\) inconclusive"],["\\(f^{(n)}\\)","the n-th derivative — differentiated n times"]],"examples":[{"q":"For \\(f(x) = x^3 - 3x\\), find critical points and classify them.","a":"\\(f' = 3x^2 - 3 = 0\\) ⇒ \\(x = \\pm 1\\). \\(f'' = 6x\\): at \\(x=1\\), \\(f''=6>0\\) ⇒ minimum; at \\(x=-1\\), \\(f''=-6<0\\) ⇒ maximum. Two critical points, cleanly classified by curvature."},{"q":"Position \\(s(t) = t^3 - 6t^2\\): when is acceleration zero?","a":"Velocity \\(s' = 3t^2 - 12t\\); acceleration \\(s'' = 6t - 12 = 0\\) at \\(t = 2\\) s. Before then the object decelerates, after it accelerates — the second derivative answers questions the first cannot."},{"q":"Why is convexity (\\(f'' \\ge 0\\)) precious in optimization?","a":"A convex function has no local traps: any critical point is THE global minimum, and gradient descent provably converges. Non-convex \\(f''\\) (sign flipping) creates multiple valleys — local minima that trap iterative methods. Loss designers fight for convexity."},{"q":"What does \\(f''(a) = 0\\) at a critical point mean?","a":"The test is inconclusive: \\(x^4\\) has \\(f''(0)=0\\) yet a genuine minimum; \\(x^3\\) has \\(f''(0)=0\\) with neither min nor max. Look at higher orders or the sign pattern of \\(f'\\) around \\(a\\)."}],"mistakes":[{"w":"Reading \\(f''\\) as “the second-fastest change” or some new slope of the graph.","r":"\\(f''\\) is the slope OF THE SLOPE — curvature/bending. Geometrically it's how the tangent line's steepness evolves, not a separate line's tilt."},{"w":"Trusting the second-derivative test when \\(f''(a) = 0\\).","r":"Zero curvature makes the test silent — \\(x^4\\) (min) and \\(x^3\\) (neither) both qualify. Use higher derivatives or direct sign analysis."}],"edge":["Functions can be once-differentiable but not twice (\\(|x|\\) derivative \\(\\text{sign}(x)\\) has its own jump) — curvature undefined at kinks.","Numerically, second derivatives amplify noise (differentiating twice doubles the error) — Hessian-free methods approximate curvature from gradient differences instead."],"related":["t02/derivatives","t02/hessian-matrices","t07/newtons-method","t07/convex-and-non-convex-functions"],"checklist":["I can compute first and second derivatives of polynomials.","I can state what the sign of \\(f''\\) reveals geometrically.","I can apply the second-derivative test to classify critical points.","I can explain the convexity–global-minimum connection.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"For \\\\(f(x) = x^4\\\\), what is \\\\(f''(x)\\\\) at \\\\(x = 1\\\\)?","a":12,"tol":0.01,"s":"\\\\(f' = 4x^3\\), \\(f'' = 12x^2\\) ⇒ \\\\(f''(1) = 12 > 0\\): convex, and indeed \\\\(x^4\\\\) has its global minimum at 0."},{"t":"mcq","q":"\\\\(f'(a) = 0\\) and \\(f''(a) < 0\\\\) means \\\\(a\\\\) is a:","o":["Local maximum","Local minimum","Inflection point","Discontinuity"],"c":0,"s":"Flat and bending downward — the top of a dome."},{"t":"mcq","q":"An inflection point is where:","o":["\\(f''\\) changes sign — bending direction flips","\\(f' = 0\\)","The function jumps","\\(f''\\) is maximal"],"c":0,"s":"Convex ⇄ concave transitions happen exactly at sign changes of the second derivative."},{"t":"mcq","q":"Why do optimizers love \\\\(f'' \\ge 0\\\\) everywhere?","o":["Convexity makes every local minimum global — no traps","It makes the function faster to evaluate","It removes the gradient","It forces symmetry"],"c":0,"s":"Bowl-shaped landscapes have one basin — gradient descent cannot get stuck in a fake valley."}],"viz":"mv-derivative-tangent","viz_params":{},"prev":{"title":"Implicit Differentiation","file":"implicit-differentiation.html"},"next":{"title":"Multivariable Functions","file":"multivariable-functions.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/functions.js?v=2"></script>
+<script src="../visualizations/derivatives.js?v=2"></script>
+<script src="../visualizations/multivar.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

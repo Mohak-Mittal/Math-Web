@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting Principles — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t08/counting-principles","topicId":"t08","topicShort":"Discrete Math","topicTitle":"Discrete Mathematics and Graph Theory","title":"Counting Principles","summary":"Two moves count almost everything: AND means multiply (product rule), OR means add (sum rule) — and inclusion-exclusion repairs the double counting when the OR-overlap is real.","n":15,"total":33,"minutes":18,"definition":"The <strong>product rule<\/strong>: a task in independent stages with \\( m \\) and \\( n \\) options has \\( m \\cdot n \\) outcomes — “AND” multiplies. The <strong>sum rule<\/strong>: disjoint alternatives of \\(m\\) or \\(n\\) options give \\( m + n \\) outcomes — “OR” adds, but ONLY when the option sets do not overlap. When they overlap, <strong>inclusion-exclusion<\/strong> repairs it: \\( |A \\cup B| = |A| + |B| - |A \\cap B| \\). Example: 4 starters, 6 mains, 3 desserts give \\( 4 \\times 6 \\times 3 = 72 \\) full meals; choosing one starter OR one dessert gives \\( 4 + 3 = 7 \\) items.","analogy":"Outfits versus wardrobe. Getting dressed is AND: shirts × pants multiply. Picking ONE item to wear is OR: add the piles. If the piles share items (a shirt counted in both “work” and “casual”), adding double-counts — subtract the shared shirt once. Counting is just careful bookkeeping.","why":"Every combinatorics formula — \\( n^k \\) passwords, \\( n! \\) orderings, \\( \\binom{n}{k} \\) committees, birthday-paradox probabilities — is built by chaining these two rules. Getting them backwards is the most common counting error there is: adding when stages multiply, or multiplying overlapping options. The rules also explain WHY exponential growth appears: each new independent slot multiplies the total.","when":"Used for counting configurations: passwords and PINs, menu and outfit choices, test-case grids, license plates, possible keys in cryptography, and as the base layer under permutations, combinations and probability.","applications":["Password entropy: \\( 26^3 \\), \\( 62^{12} \\) — product rule sets the keyspace size","Test design: browser × OS × locale grids of test cases","Menu and product configurators: every combination counted exactly","Probability sample spaces: \\( 36 \\) dice outcomes, \\( 52 \\)-card decks from products"],"how":["Split the task into stages or alternatives; ask for each: AND (all of them) or OR (one of them)?","AND stages: multiply the option counts in order — \\( m_1 \\cdot m_2 \\cdots \\).","OR alternatives: add the option counts — but first check the sets are disjoint.","If the OR-overlap is nonempty, apply inclusion-exclusion: \\( |A| + |B| - |A \\cap B| \\).","Sanity-check magnitude: multiplying explodes (exponential), adding stays tame (linear) — does your answer's size match the story?"],"math":[{"f":"$$\\text{stages AND: } |A \\times B| = |A| \\cdot |B|$$","e":"The product rule is the Cartesian product in counting clothes. \\( 26 \\) letters in each of 3 slots: \\( 26^3 = 17576 \\) passwords. Each added independent slot MULTIPLIES the total — exponential growth is the product rule's signature."},{"f":"$$\\text{disjoint OR: } |A \\cup B| = |A| + |B|$$","e":"The sum rule for non-overlapping alternatives: 4 starters OR 3 desserts as a single pick is \\( 4 + 3 = 7 \\). The word “disjoint” is load-bearing — shared items would be counted twice."},{"f":"$$|A \\cup B| = |A| + |B| - |A \\cap B|$$","e":"Inclusion-exclusion repairs the overlapping OR: \\( 60 + 45 - 20 = 85 \\). Subtract the overlap ONCE, because adding counted it twice. Chains of three sets extend it with \\( +|A \\cap B \\cap C| \\) back on."}],"params":[["product rule","AND chains: multiply option counts across independent stages"],["sum rule","OR choices: add option counts — valid only for disjoint sets"],["\\(|A \\cap B|\\)","the overlap — the amount to subtract when OR-sets overlap"],["independent stages","slots whose choices do not constrain each other — required by the product rule"],["complement counting","count “at least one bad” as total minus none-bad — subtraction as a counting tool"]],"examples":[{"q":"Menu: 4 starters, 6 mains, 3 desserts. How many full meals (one of each)?","a":"AND of three stages: \\( 4 \\times 6 \\times 3 = 72 \\) meals. Multiplication, because all three courses appear together."},{"q":"A club has 12 juniors and 9 seniors, no overlap. Pick ONE representative: how many choices? Pick one of each: how many?","a":"ONE representative (OR, disjoint): \\( 12 + 9 = 21 \\). One of each (AND): \\( 12 \\times 9 = 108 \\) pairs. Same club, two questions, two rules."},{"q":"In a class of 30, 18 play football, 15 play chess, 8 play both. How many play at least one?","a":"\\( 18 + 15 - 8 = 25 \\). And \\( 30 - 25 = 5 \\) play neither — the complement slot of the bookkeeping."},{"q":"A PIN is 4 digits (0-9, repeats allowed). How many PINs? How many without any repeated digit?","a":"Repeats allowed: \\( 10^4 = 10000 \\). No repeats: \\( 10 \\times 9 \\times 8 \\times 7 = 5040 \\) — each used digit leaves the pool, so the slots shrink (this preview is the permutation idea, next lesson)."}],"mistakes":[{"w":"Adding when stages should multiply.","r":"Ask: do BOTH appear in the outcome (AND → multiply), or does exactly ONE (OR → add)? A meal has starter AND main: multiply. Lunch is soup OR salad: add."},{"w":"Adding overlapping sets without subtraction.","r":"\\( |A| + |B| \\) double-counts \\( A \\cap B \\). The \\( 60 + 45 - 20 = 85 \\) fix is inclusion-exclusion; skipping the subtraction can even exceed the universe size."},{"w":"Multiplying dependent stages.","r":"The product rule needs independence. Digits without repetition are dependent (each choice shrinks the next pool) — forcing \\( 10^4 \\) there overcounts badly (\\( 10000 \\) versus the true \\( 5040 \\))."}],"edge":["Complement counting: “at least one six in 4 rolls” is easier as \\( 1 - (5/6)^4 \\) — count the complement and subtract from the whole. Often the shorter road.","Tree diagrams visualize staged choices: each level multiplies branches; the leaf count IS the product-rule total."],"related":["t08/permutations-and-combinations","t08/cartesian-products","t08/pigeonhole-principle","t03/joint-and-marginal-probability"],"checklist":["I can decide between the product rule (AND) and sum rule (OR) for a given scenario.","I can compute staged counts like \\( 4 \\times 6 \\times 3 \\) and \\( 10^4 \\).","I can apply inclusion-exclusion when OR-sets overlap.","I can count no-repeat sequences by letting each slot's pool shrink.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Menu: 4 starters, 6 mains, 3 desserts. How many full meals (one of each)?","a":72,"tol":0.01,"s":"\\( 4 \\times 6 \\times 3 = 72 \\) — AND of three independent stages."},{"t":"num","q":"18 play football, 15 play chess, 8 play both. How many play at least one?","a":25,"tol":0.01,"s":"\\( 18 + 15 - 8 = 25 \\) — inclusion-exclusion subtracts the double count."},{"t":"mcq","q":"Choosing one item from 4 starters OR 3 desserts (no dish in both) uses:","o":["The sum rule: \\( 4 + 3 = 7 \\)","The product rule: \\( 4 \\times 3 = 12 \\)","Inclusion-exclusion","Factorials"],"c":0,"s":"Exactly ONE item is chosen from disjoint piles — OR adds. Multiplying would count meals with BOTH courses."},{"t":"num","q":"A 4-digit PIN with no repeated digits: how many exist?","a":5040,"tol":0.5,"s":"\\( 10 \\times 9 \\times 8 \\times 7 = 5040 \\) — dependent stages, shrinking pools."}],"viz":"mv-t08-counting-rules","viz_params":{},"prev":{"title":"Mathematical Induction","file":"mathematical-induction.html"},"next":{"title":"Permutations and Combinations","file":"permutations-and-combinations.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/logic.js?v=2"></script>
+<script src="../visualizations/counting.js?v=2"></script>
+<script src="../visualizations/graphs.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

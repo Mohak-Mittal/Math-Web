@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Content — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t06/information-content","topicId":"t06","topicShort":"Info Theory","topicTitle":"Information Theory","title":"Information Content","summary":"Every message has a price tag in bits: \\( -\\log_2 p \\). Learn to read the surprise scale before averaging it.","n":3,"total":22,"minutes":17,"definition":"The <strong>information content<\/strong> of an event with probability \\( p \\) is \\( I = \\log_2 \\frac{1}{p} = -\\log_2 p \\) bits. It answers: given that you expected this event with probability \\( p \\), how much does actually seeing it teach you? The scale: \\( p = 1 \\) gives 0 bits (nothing learned), \\( p = 0.5 \\) gives 1 bit, \\( p = 0.01 \\) gives about 6.64 bits. Information content is the raw material from which entropy — the average — is built.","analogy":"A friend who always orders pepperoni tells you nothing when she orders pepperoni again (\\( p \\approx 1 \\), worth about 0 bits). The same friend ordering anchovy pizza is headline news (\\( p \\) tiny, worth many bits). News value equals \\( -\\log_2 p \\): the rarer the event, the more your model of the world changes when it happens.","why":"\\( -\\log_2 p \\) is the only surprise score that is continuous, grows as events get rarer, adds up for independent events and vanishes for certainties — those axioms force the logarithm. Every quantity in this topic (entropy, cross-entropy, KL, mutual information) is an average of \\( -\\log_2 p \\) terms, so fluency on this scale is the skill the whole topic rests on.","when":"Pricing single events (a test result, a clicked ad, a rare word), building entropy sums term by term, understanding why compression gives short codes to frequent symbols, and interpreting log-likelihoods in statistics — they are the same idea in different base units.","applications":["Compression: symbol codes get length about \\( -\\log_2 p \\) under entropy coding","Language models: each word contributes \\( -\\log_2 p \\) bits; perplexity is built from the average","Anomaly detection: low-probability events under a model carry high information — alerts","Statistics: log-likelihood scores are information content in nats (base e)"],"how":["Take the probability \\( p \\) of the event BEFORE it happens — your honest prior.","Compute \\( -\\log_2 p \\). Memory hook: \\( p = 1/2^k \\) gives exactly k bits (0.5 → 1, 0.25 → 2, 0.125 → 3).","Read the extremes: \\( p = 1 \\) gives 0 bits (no learning); as \\( p \\) approaches 0 the price explodes — the curve dives to 0 at \\( p = 1 \\) and shoots up near \\( p = 0 \\).","For independent events, probabilities multiply and the log turns the product into a sum: \\( I = -\\log_2 (p \\cdot q) = (-\\log_2 p) + (-\\log_2 q) \\).","To get the uncertainty of a whole source, average these prices over the source's own distribution — that average is entropy."],"math":[{"f":"$$I(E) = \\log_2 \\frac{1}{p} = -\\log_2 p$$","e":"Definition. Powers of two are the anchors: \\( 1/2 \\) → 1 bit, \\( 1/4 \\) → 2, \\( 1/8 \\) → 3. Anything in between is fractional: \\( p = 0.4 \\) gives \\( -\\log_2 0.4 \\approx 1.322 \\) bits."},{"f":"$$I(E, F) = I(E) + I(F) \\qquad \\text{when E and F are independent}$$","e":"Additivity: independent events multiply probabilities and the log converts products to sums. Two independent fair coin flips: \\( 1 + 1 = 2 \\) bits, matching the four joint outcomes at \\( 1/4 \\) each. Dependence breaks additivity — the overlap is mutual information."},{"f":"$$-\\log_2 p \\to +\\infty \\quad \\text{as } p \\to 0$$","e":"The surprise curve touches exactly 0 at \\( p = 1 \\) and grows without bound as \\( p \\) approaches 0. Impossible events are assigned no information (they never happen); near-impossible ones, if they happen, are worth nearly unlimited bits."}],"params":[["\\( -\\log_2 p \\)","information content in bits: the price tag of one event"],["\\( p \\)","the prior probability you measure surprise against"],["\\( 1/2^k \\)","anchor points: probability one over a power of two costs exactly k bits"],["\\( \\ln \\)","the same idea in nats: \\( I = -\\ln p \\); 1 bit = \\( \\ln 2 \\approx 0.693 \\) nats"],["independence","the license to ADD information contents of two events"]],"examples":[{"q":"p = 0.25. Information content?","a":"\\( -\\log_2 0.25 = 2 \\) bits — a quarter-chance event is worth exactly two balanced questions."},{"q":"A medical test flags 1 percent of patients. Information when it flags someone?","a":"\\( -\\log_2 0.01 \\approx 6.64 \\) bits — a flag is big news under this prior."},{"q":"Two independent events with p = 0.1 each happen together. Total information?","a":"\\( -\\log_2 0.01 = 6.644 = 3.322 + 3.322 \\) bits — additivity in action."},{"q":"Which carries more information: a fair coin landing heads, or a fair die showing six?","a":"The die face: \\( -\\log_2 (1/6) \\approx 2.585 \\) bits versus 1 bit — rarer means bigger surprise."}],"mistakes":[{"w":"Pricing surprise with the probability after the event instead of the prior.","r":"Surprise is priced against prior beliefs: heads is 1 bit only if you truly believed \\( p = 0.5 \\). The same message can be news to one person and not to another."},{"w":"Expecting \\( -\\log_2 p \\) to be linear in p.","r":"It is a curve: halving \\( p \\) adds exactly 1 bit wherever you are (0.9 → 0.45 raises the price from 0.152 to 1.152 bits). Steep near \\( p = 1 \\), flatter near \\( p = 0 \\)."},{"w":"Adding information contents of dependent events.","r":"Additivity needs independence. If learning E changes the probability of F, price F with the conditional: \\( I = -\\log_2 [p(E) \\cdot p(F \\mid E)] \\)."}],"edge":["p = 0 breaks the formula: the log of 0 is undefined. Impossible events are excluded from averages rather than given infinite information.","Units follow the base: base 2 gives bits, base e nats, base 10 hartleys; the numbers differ only by a constant factor (1 bit ≈ 0.693 nats, 1 nat ≈ 1.443 bits)."],"related":["t06/self-information","t06/entropy-and-shannon-entropy","t06/bits-and-information-units","t03/probability-axioms"],"checklist":["I can compute \\( -\\log_2 p \\) for anchor probabilities instantly.","I can explain why information content is 0 at p = 1.","I can add surprises for independent events.","I can convert between bits and nats.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"p = 0.125. Information content in bits?","a":3,"tol":0.01,"s":"\\( -\\log_2 0.125 = \\log_2 8 = 3 \\)."},{"t":"num","q":"p = 0.01. Information content in bits (2 decimals)?","a":6.64,"tol":0.05,"s":"\\( -\\log_2 0.01 = 6.644 \\)."},{"t":"mcq","q":"As p falls from 0.9 to 0.45 (halved), the information content:","o":["adds exactly 1 bit","adds 0.152 bits","doubles","adds 0.5 bits"],"c":0,"s":"Halving the probability always adds exactly 1 bit: \\( 1.152 - 0.152 = 1 \\)."},{"t":"mcq","q":"For p = 1, the information content is:","o":["0 bits","1 bit","undefined","infinite"],"c":0,"s":"\\( -\\log_2 1 = 0 \\) — certainty teaches nothing."}],"viz":"mv-it-surprise","viz_params":{},"prev":{"title":"Information and Uncertainty","file":"information-and-uncertainty.html"},"next":{"title":"Self-Information","file":"self-information.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/entropy.js?v=2"></script>
+<script src="../visualizations/coding.js?v=2"></script>
+<script src="../visualizations/apps.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

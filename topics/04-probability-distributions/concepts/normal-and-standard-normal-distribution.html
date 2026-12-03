@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal and Standard Normal Distribution — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/normal-and-standard-normal-distribution","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Normal and Standard Normal Distribution","summary":"The bell curve: symmetric, fully described by a mean μ and spread σ — and the destination toward which averaged randomness drifts (CLT).","n":10,"total":25,"minutes":23,"definition":"<strong>Normal(\\(\\mu, \\sigma^2\\))<\/strong> has density \\( f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}} \\): a symmetric bell centered at \\( \\mu \\) whose width is \\( \\sigma \\). Its mean, median, and mode all sit at \\( \\mu \\), and \\( \\sigma^2 \\) is the variance. The <strong>standard normal<\/strong> \\( Z \\sim N(0, 1) \\) is the yardstick: every normal question reduces to it via \\( Z = (X - \\mu)/\\sigma \\). The CDF \\( F \\) has no closed form — software and tables evaluate it numerically.","analogy":"Sizes in a stable population: most people near the average, extremes rare, and being slightly above or below equally likely. Two dials only — \\( \\mu \\) slides the bell along the axis, \\( \\sigma \\) fattens or slims it — yet this two-parameter family describes so much of the world that statistics sometimes forgets other distributions exist.","why":"The normal is THE distribution of ML: weight initialization schemes, the Gaussian noise assumption that makes MSE the sensible regression loss, Gaussian processes for uncertainty, VAE latents, Kalman filters. The central limit theorem guarantees its endless re-appearance: sums and means of almost anything drift normal as \\( n \\) grows. Mastering \\( \\mu \\), \\( \\sigma \\), and standardization unlocks half of classical statistics.","when":"Measurement errors, biological dimensions, sums of many small independent effects, regression residuals. Avoid it for counts (use Poisson), money-like skewed data (use log-normal), or time-to-failure (use exponential/Weibull).","applications":["Regression residuals: Gaussian noise makes least squares the maximum-likelihood fit","Sensor and image noise modeling (Gaussian noise addition in pipelines)","Gaussian processes and Bayesian optimization: normal beliefs over functions","Diffusion models: learning to reverse step-by-step Gaussian noise additions"],"how":["Locate the center and spread: estimate \\( \\mu \\) and \\( \\sigma \\) from data (mean, standard deviation).","Standardize any value: \\( z = (x - \\mu)/\\sigma \\) converts the question to standard-normal form.","Apply the 68-95-99.7 rule for quick intervals: \\( \\mu \\pm 1\\sigma, 2\\sigma, 3\\sigma \\) hold 68%, 95%, 99.7%.","Price exact intervals with the CDF: \\( P(a \\le X \\le b) = F(b) - F(a) \\), evaluated numerically.","Remember the shape facts: symmetric, tails approach zero but never touch it, peak height \\( 1/(\\sigma\\sqrt{2\\pi}) \\)."],"math":[{"f":"$$f(x) = \\frac{1}{\\sigma \\sqrt{2\\pi}} e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}}$$","e":"Anatomy: the Gaussian kernel \\( e^{-(x-\\mu)^2/2\\sigma^2} \\) penalizes squared distance from the mean, and the prefactor \\( 1/(\\sigma\\sqrt{2\\pi}) \\) renormalizes the area to 1. Wider \\( \\sigma \\) ⇒ lower peak — the area must be conserved."},{"f":"$$\\mathbb{E}[X] = \\mu, \\;\\; \\text{Var}(X) = \\sigma^2$$","e":"A special luxury: the parameters ARE the moments. Fitting a normal means estimating two numbers; there is nothing else to learn. Compare the gamma (shape and scale) or beta (two shapes) where moments are compound expressions."},{"f":"$$Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$$","e":"Standardization. Subtract the center, divide by the width: any normal becomes the standard normal. The famous rule then reads directly off \\( Z \\): \\( P(|Z| \\le 1) \\approx 0.68 \\), \\( \\le 2 \\approx 0.95 \\), \\( \\le 3 \\approx 0.997 \\)."}],"params":[["\\( \\mu \\)","location: slides the bell left/right without changing its shape"],["\\( \\sigma \\)","scale: the width; larger σ means a flatter, wider bell"],["\\( 1/(\\sigma\\sqrt{2\\pi}) \\)","peak height — shrinks as σ grows, conserving total area 1"],["\\( (x-\\mu)^2/(2\\sigma^2) \\)","squared-distance penalty: the kernel that shapes the bell"],["\\( z = (x-\\mu)/\\sigma \\)","standardized coordinate: the common currency of all normals"]],"examples":[{"q":"Heights: \\( \\mu = 170 \\), \\( \\sigma = 10 \\). What is \\( P(X \\le 180) \\)?","a":"Standardize: \\( z = (180 - 170)/10 = 1 \\). \\( P(Z \\le 1) \\approx 0.841 \\) — about 84%."},{"q":"Same heights: \\( P(160 \\le X \\le 200) \\)?","a":"That is \\( -1 \\le Z \\le 3 \\): \\( F(3) - F(-1) \\approx 0.9987 - 0.1587 = 0.84 \\). The right interval is nearly everything; the left tail trims 16%."},{"q":"What is \\( P(Z \\le 1.96) \\)?","a":"About 0.975 — which is why 1.96 appears in every 95% confidence interval: \\( \\pm 1.96 \\) cuts off 2.5% in each tail."},{"q":"IQ scores: \\( \\mu = 100 \\), \\( \\sigma = 15 \\). What range covers the middle 95%?","a":"\\( 100 \\pm 2 \\times 15 = 70 \\) to 130 — the two-sigma rule applied directly."}],"mistakes":[{"w":"Reading \\( f(x) \\) as a probability.","r":"It is a density (height), not a chance: for \\( \\sigma = 0.5 \\) the peak is \\( \\approx 0.8 \\), and probabilities come from areas over intervals."},{"w":"Interchanging \\( \\sigma \\) and \\( \\sigma^2 \\).","r":"Variance is \\( \\sigma^2 \\); deviation is \\( \\sigma \\). Writing N(\\(\\mu, \\sigma\\)) when you mean N(\\(\\mu, \\sigma^2\\)) is the classic convention trap — check your software."},{"w":"Applying the normal to skewed or count data.","r":"Counts start at 0 and skew; money multiplies and skews. The normal's symmetry betrays them — reach for Poisson or log-normal instead."}],"edge":["The normal's support is all of \\( \\mathbb{R} \\): strictly, it admits negative weights and times — usually harmless, occasionally a modeling sin worth checking.","The bivariate normal is the marquee case where zero correlation GUARANTEES independence — outside the Gaussian family this implication generally fails."],"related":["t03/central-limit-theorem","t04/z-scores","t04/log-normal-distribution","t04/chi-square-distribution"],"checklist":["I can write the density and name every symbol in it.","I can standardize and use the 68-95-99.7 rule.","I can compute interval probabilities via \\( F(b) - F(a) \\).","I can explain why the peak height depends on \\( \\sigma \\).","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"\\( P(Z \\le 1) = \\) ? (round to 3 decimals)","a":0.841,"tol":0.01,"s":"The standard normal CDF at 1 is about 0.8413 — the 68% rule's building block."},{"t":"num","q":"\\( P(-2 \\le Z \\le 2) = \\) ? (round to 2 decimals)","a":0.95,"tol":0.01,"s":"The two-sigma rule: about 0.9545."},{"t":"mcq","q":"Increasing \\( \\sigma \\) while keeping \\( \\mu \\) fixed:","o":["Moves the peak to the right","Widens and flattens the bell","Skews the curve left","Changes nothing"],"c":1,"s":"Scale stretches horizontally and lowers the peak — the area stays 1."},{"t":"mcq","q":"For a normal curve, mean, median, and mode are:","o":["All different","All equal (at μ)","Mean = 2 × median","Undefined"],"c":1,"s":"Perfect symmetry pins all three at the center."}],"viz":"mv-normal-curve","viz_params":{},"prev":{"title":"Uniform Distribution","file":"uniform-distribution.html"},"next":{"title":"Z-Scores","file":"z-scores.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>

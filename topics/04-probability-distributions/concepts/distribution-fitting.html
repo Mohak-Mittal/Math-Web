@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribution Fitting — MathVerse</title>
+<meta name="description" content="MathVerse — Understand Mathematics. Visualize Everything. Build Intelligence.">
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../global/vendor/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="../../../global/css/variables.css?v=2">
+<link rel="stylesheet" href="../../../global/css/global.css?v=2">
+<link rel="stylesheet" href="../../../global/css/components.css?v=2">
+<link rel="stylesheet" href="../../../global/css/animations.css?v=2">
+<link rel="stylesheet" href="../../../global/css/responsive.css?v=2">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-page="lesson" data-depth="3">
+<div id="app-header"></div>
+<main class="mv-main">
+  <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+  <article class="lesson">
+    <div class="lesson-hero" id="lesson-hero"></div>
+    <div class="lesson-grid">
+      <div class="lesson-body" id="lesson-body"></div>
+      <aside class="lesson-toc" id="lesson-toc"></aside>
+    </div>
+  </article>
+  <div class="lesson-pager" id="lesson-pager"></div>
+</main>
+<div id="app-footer"></div>
+<script type="application/json" id="lesson-data">{"key":"t04/distribution-fitting","topicId":"t04","topicShort":"Distributions","topicTitle":"Probability Distributions","title":"Distribution Fitting","summary":"Match a model to data: read the histogram, shortlist a family, estimate parameters, then check the fit — the modeling loop behind every simulation.","n":23,"total":25,"minutes":21,"definition":"<strong>Fitting<\/strong> means choosing a distribution family and estimating its parameters from data. The loop: (1) plot the data (histogram, QQ plot); (2) shortlist families by support and shape — counts point to Poisson, positive-and-skewed to gamma or log-normal, symmetric to normal; (3) estimate parameters, by the <strong>method of moments<\/strong> (match sample mean and variance to the family's formulas) or by maximum likelihood (next lesson); (4) check the fit — overlay the density, read the QQ plot, run a goodness-of-fit statistic.","analogy":"Choosing glasses at the optometrist: try a lens (family), adjust the strength (parameters), read the chart (goodness of fit), and iterate. The histogram is the eye chart, the fitted curve is the trial lens, and the leftover blur tells you whether to try another frame entirely.","why":"A wrong family breaks everything downstream, even with perfect parameter estimates: fitting a normal to bimodal data erases the clusters; fitting Poisson to overdispersed counts understates tail risk. In ML, distribution assumptions decide loss functions, error bars, and anomaly thresholds — fitting is where those assumptions earn (or lose) their keep.","when":"Exploratory data analysis, building simulators, estimating risk tails, setting anomaly-detection baselines, or validating any parametric assumption before trusting it.","applications":["EDA: describe a dataset compactly with a named distribution","Simulation: generate realistic synthetic data for testing pipelines","Risk and tail estimation (value-at-risk needs the correct tail family)","Anomaly detection: flag points living in the fitted model's far tail"],"how":["Plot a histogram with sensible bins; note the support (any negatives? counts? bounded?) and the skew direction.","Shortlist 2-3 families whose support and shape match (normal, log-normal, gamma, Poisson, ...).","Estimate parameters by moments: \\( \\bar{x} \\) and \\( s^2 \\) plug straight into the family's formulas (Normal: \\( \\hat{\\mu} = \\bar{x}, \\hat{\\sigma} = s \\); Poisson: \\( \\hat{\\lambda} = \\bar{x} \\); Exponential: \\( \\hat{\\lambda} = 1/\\bar{x} \\)).","Overlay the fitted density on the histogram and compute a goodness-of-fit score (chi-square or Kolmogorov-Smirnov).","If tails or humps disagree, switch family (or try a mixture) and repeat — keep the simplest model that fits."],"math":[{"f":"$$\\hat{\\mu} = \\bar{x}, \\;\\; \\hat{\\sigma} = s \\;\\; \\text{(normal, by moments)}$$","e":"The simplest fit in statistics: for a normal, the sample mean and sample SD ARE the natural parameter estimates (and the MLEs agree on \\( \\hat{\\mu} \\)). Two numbers describe the whole model."},{"f":"$$\\hat{\\lambda} = \\bar{x} \\;\\; \\text{(Poisson)}; \\;\\; \\hat{\\lambda} = \\frac{1}{\\bar{x}} \\;\\; \\text{(exponential)}$$","e":"Same letter, opposite directions: the Poisson rate EQUALS the mean count, while the exponential rate is the RECIPROCAL of the mean gap. Confusing them is a classic slip — always ask “is this a count or a wait?”"},{"f":"$$\\frac{(n - 1) s^2}{\\sigma^2} \\sim \\chi^2_{n - 1}$$","e":"The fit carries error bars: the sample variance fluctuates according to a chi-square law, so the fitted \\( \\sigma \\) itself has a quantifiable wobble. A good fit report says how sure it is, not just what it found."}],"params":[["\\( \\bar{x} \\)","sample mean — estimates location or rate-type parameters"],["\\( s^2 \\)","sample variance — estimates scale parameters"],["\\( \\hat{\\theta} \\)","the fitted parameter vector (by moments or MLE)"],["chi-square / KS statistic","goodness-of-fit gauge — small means the model survives"],["QQ plot","quantile-vs-quantile check: a straight line endorses the family"]],"examples":[{"q":"Data has mean 5.2 and SD 1.3. Fit a normal by moments.","a":"\\( \\hat{\\mu} = 5.2 \\), \\( \\hat{\\sigma} = 1.3 \\): the fitted model is N(5.2, 1.69)."},{"q":"Count data has mean 2.5 and variance 2.4. Which family fits?","a":"Poisson(2.5): variance ≈ mean satisfies equidispersion. If variance were 25, the negative binomial would take over."},{"q":"Positive data has mean 8 and variance 96. What went wrong with a Poisson fit?","a":"Variance is 12 times the mean: severe overdispersion (and non-count data). Fit gamma or log-normal instead."},{"q":"Inter-arrival gaps average 0.5 hours. Fitted exponential rate?","a":"\\( \\hat{\\lambda} = 1/0.5 = 2 \\) arrivals per hour — reciprocal of the mean wait."}],"mistakes":[{"w":"Trusting software defaults without checking the support.","r":"A normal fit to positive-only data will happily predict negative values. Always verify the family's support matches the data's."},{"w":"Judging fit by one lucky histogram binning.","r":"Bins are arbitrary; tails hide between them. Use QQ plots and quantile checks at the 99th percentile before declaring victory."},{"w":"Ignoring overdispersion in count data.","r":"Variance far above the mean invalidates Poisson: the negative binomial (Topic 04's own rescue) adds the missing freedom."}],"edge":["Heavy tails hide from histograms — compare empirical versus fitted quantiles beyond the 99th percentile, not just the bulk.","Bimodal data often needs a MIXTURE of two normals rather than a new single family: the histogram's second hump is a modeling instruction."],"related":["t04/distribution-parameters","t04/maximum-likelihood-estimation","t04/normal-and-standard-normal-distribution","t05/sampling-distributions"],"checklist":["I can shortlist families from support and skew cues.","I can fit a normal and a Poisson by the method of moments.","I can use a QQ plot to endorse or reject a family.","I can recognize overdispersion and name its rescue model.","Completed the knowledge-check quiz and reviewed the detailed solutions."],"quiz":[{"t":"num","q":"Poisson fit: sample mean 2.5. \\( \\hat{\\lambda} = \\) ?","a":2.5,"tol":0.01,"s":"The Poisson rate estimate is the sample mean itself."},{"t":"num","q":"Exponential fit: mean gap 0.5 hours. \\( \\hat{\\lambda} = \\) ?","a":2,"tol":0.01,"s":"\\( 1/0.5 = 2 \\) per hour — the reciprocal."},{"t":"mcq","q":"Count data with mean 3 but variance 25 suggests:","o":["Poisson fits perfectly","Overdispersion: try the negative binomial","A normal is best","A uniform is best"],"c":1,"s":"Variance 8 times the mean breaks equidispersion — the negbin adds dispersion freedom."},{"t":"mcq","q":"A QQ plot checks:","o":["Whether two means differ","Whether data quantiles match the fitted distribution (straight line = good fit)","Correlation between features","The number of parameters"],"c":1,"s":"Quantiles against quantiles: systematic curvature means the family is wrong, not just the parameters."}],"viz":"mv-fit-demo","viz_params":{},"prev":{"title":"Distribution Parameters","file":"distribution-parameters.html"},"next":{"title":"Maximum Likelihood Estimation","file":"maximum-likelihood-estimation.html"}}</script>
+<script src="../../../global/vendor/three/three.min.js?v=2"></script>
+<script src="../../../global/vendor/chartjs/chart.umd.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/katex.min.js?v=2"></script>
+<script src="../../../global/vendor/katex/contrib/auto-render.min.js?v=2"></script>
+<script src="../../../curriculum/concept-index.js?v=2"></script>
+<script src="../../../curriculum/curriculum.js?v=2"></script>
+<script src="../../../global/js/utilities.js?v=2"></script>
+<script src="../../../global/js/storage.js?v=2"></script>
+<script src="../../../global/js/theme.js?v=2"></script>
+<script src="../../../global/js/progress.js?v=2"></script>
+<script src="../../../global/js/navigation.js?v=2"></script>
+<script src="../../../global/js/search.js?v=2"></script>
+<script src="../../../global/js/quiz.js?v=2"></script>
+<script src="../../../global/js/viz-engine.js?v=2"></script>
+<script src="../visualizations/discrete.js?v=2"></script>
+<script src="../visualizations/continuous.js?v=2"></script>
+<script src="../visualizations/fitting.js?v=2"></script>
+<script src="../script.js?v=2"></script>
+<script src="../../../global/js/app.js?v=2"></script>
+<script src="../../../global/js/lesson.js?v=2"></script>
+</body>
+</html>
