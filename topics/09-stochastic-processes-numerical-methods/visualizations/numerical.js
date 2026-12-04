@@ -362,7 +362,7 @@
       cv.point(seq[seq.length - 1], seq[seq.length - 1], GOLD, 6);
       var rate = Math.abs((G.g(G.xs + 1e-6) - G.g(G.xs - 1e-6)) / 2e-6);
       var verdict = rate < 0.999
-        ? "<span style='color:" + JADE + "'>\\(|g'(x^*)| = " + MVU.fmt(rate, 3) + " < 1: converges" + (G.kind === "quadratic" ? " — g'(x*) = 0, so QUADRATIC (this rearrangement IS Newton)</span>" : " at linear rate " + MVU.fmt(rate, 3) + "</span>")
+        ? "<span style='color:" + JADE + "'>\\(|g'(x^*)| = " + MVU.fmt(rate, 3) + " < 1\\): converges" + (G.kind === "quadratic" ? " — g'(x*) = 0, so QUADRATIC (this rearrangement IS Newton)</span>" : " at linear rate " + MVU.fmt(rate, 3) + "</span>")
         : "<span style='color:" + CRIMSON + "'>\\(|g'| = 1\\) at the boundary: error never shrinks — \\(x\\) cycles forever</span>";
       var seqTxt = seq.slice(0, 7).map(function (v) { return MVU.fmt(v, 4); }).join(", ") + (seq.length > 7 ? ", …" : "");
       ro.set(G.name + " &nbsp;·&nbsp; fixed point \\(x^* = \\) <b>" + MVU.fmt(G.xs, 6) + "</b>" +

@@ -55,16 +55,39 @@
       return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
     },
 
+
+    /* ---- <option> text cannot hold rendered math: convert simple LaTeX to Unicode ---- */
+    latexToText: function (s) {
+      var M = { lnot: "¬", land: "∧", lor: "∨", rightarrow: "→", leftrightarrow: "↔", Rightarrow: "⇒", Leftrightarrow: "⇔", times: "×", cup: "∪", cap: "∩", le: "≤", leq: "≤", ge: "≥", geq: "≥", neq: "≠", gamma: "γ", eta: "η", lambda: "λ", mu: "μ", sigma: "σ", theta: "θ", pi: "π", alpha: "α", beta: "β", cdot: "·", infty: "∞", in: "∈", subseteq: "⊆", subset: "⊂", forall: "∀", exists: "∃", sum: "Σ", prod: "Π", sqrt: "√", mid: "|", emptyset: "∅", approx: "≈", oplus: "⊕", text: "", mathbb: "", vec: "", sin: "sin", cos: "cos", log: "log", ln: "ln", exp: "exp" };
+      var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "n": "ⁿ", "+": "⁺", "-": "⁻", "c": "ᶜ", "T": "ᵀ" };
+      var SUB = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉", "+": "₊", "-": "₋", "=": "₌", "n": "ₙ", "i": "ᵢ", "k": "ₖ", "j": "ⱼ" };
+      function map(str, tbl) { return str.split("").map(function (c) { return tbl[c] || c; }).join(""); }
+      return String(s)
+        .replace(/\\\(|\\\)/g, "")
+        .replace(/\\,|\\;|\\ /g, " ")
+        .replace(/\\([A-Za-z]+)/g, function (m, n) { return M.hasOwnProperty(n) ? M[n] : n; })
+        .replace(/\^\{([^}]*)\}/g, function (m, a) { return map(a, SUP); })
+        .replace(/\^(.)/g, function (m, a) { return map(a, SUP); })
+        .replace(/_\{([^}]*)\}/g, function (m, a) { return map(a, SUB); })
+        .replace(/_(.)/g, function (m, a) { return map(a, SUB); })
+        .replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
+    },
+    fixOptions: function (root) {
+      var r = root || document.body, list = [];
+      if (r.tagName === "OPTION") list.push(r);
+      if (r.querySelectorAll) Array.prototype.push.apply(list, r.querySelectorAll("option"));
+      list.forEach(function (o) { if (o.textContent.indexOf("\\(") > -1) o.textContent = window.MVU.latexToText(o.textContent); });
+    },
     /* ---- KaTeX rendering over a container ---- */
     renderMath: function (root) {
+      try { window.MVU.fixOptions(root); } catch (e) {}
       if (window.renderMathInElement) {
         try {
           window.renderMathInElement(root || document.body, {
             delimiters: [
               { left: "$$", right: "$$", display: true },
               { left: "\\[", right: "\\]", display: true },
-              { left: "\\(", right: "\\)", display: false },
-              { left: "$", right: "$", display: false }
+              { left: "\\(", right: "\\)", display: false }
             ],
             throwOnError: false,
             ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"]
@@ -156,4 +179,28 @@
   };
 
   window.MVU = MVU;
+})();
+
+/* ---- Auto-render math in dynamically inserted content (viz captions, readouts) ----
+   Visualizations insert text such as "\(a\) parts of \(u\)" after the page-level KaTeX pass,
+   so a lightweight observer renders any newly added node that still contains raw delimiters. */
+(function () {
+  if (!window.MutationObserver || !window.MVU) return;
+  var pending = [], timer = null;
+  function needsMath(s) { return s && (s.indexOf("\\(") > -1 || s.indexOf("$$") > -1); }
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) {
+      m.addedNodes.forEach(function (n) {
+        var el = n.nodeType === 1 ? n : n.parentElement;
+        if (!el || (el.closest && el.closest(".katex, script, style, textarea"))) return;
+        if (needsMath(el.textContent) && pending.indexOf(el) === -1) pending.push(el);
+      });
+    });
+    if (!pending.length) return;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var list = pending; pending = [];
+      list.forEach(function (el) { if (document.body.contains(el) && needsMath(el.textContent)) window.MVU.renderMath(el); });
+    }, 60);
+  }).observe(document.body || document.documentElement, { childList: true, subtree: true });
 })();

@@ -288,7 +288,7 @@
           yTitle: "probability", xTitle: "people", beginZero: true
         });
         var pHere = pv[Math.max(m2 - 1, 0)];
-        ro.set("\\( P\\text{(match among } " + m2 + " \\text{ people)} = 1 - \\prod_{i=0}^{" + m2 - 1 + "} \\frac{365-i}{365} = \\) <b>" + pHere.toFixed(4) + "</b>" +
+        ro.set("\\( P\\text{(match among } " + m2 + " \\text{ people)} = 1 - \\prod_{i=0}^{" + (m2 - 1) + "} \\frac{365-i}{365} = \\) <b>" + pHere.toFixed(4) + "</b>" +
           (m2 === 23 ? " — <b style='color:#58b98c'>past 50% at just 23 people!</b>" : m2 < 23 ? " — below 50%: keep adding people" : " — far past 50%: collisions are near-certain"));
       }
       MVU.renderMath(host);
